@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-| Date         : Fri Dec 25 04:39:10 2026
+| Date         : Fri Dec 25 09:52:14 2026
 | Host         : (removed)
 | Command      : report_timing_summary -file results/reports/board/timing_summary.rpt
 | Design       : board_top
@@ -173,7 +173,7 @@ clk                 0.423        0.000                      0                 56
 From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
 ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
 sck           clk                19.944        0.000                      0                   55        3.160        0.000                      0                   55  
-clk           sck                11.052        0.000                      0                    2        1.637        0.000                      0                    2  
+clk           sck                11.052        0.000                      0                    2        0.637        0.000                      0                    2  
 
 
 ------------------------------------------------------------------------------------------------
@@ -483,7 +483,7 @@ From Clock:  clk
   To Clock:  sck
 
 Setup :            0  Failing Endpoints,  Worst Slack       11.052ns,  Total Violation        0.000ns
-Hold  :            0  Failing Endpoints,  Worst Slack        1.637ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.637ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
 
 
@@ -552,7 +552,7 @@ Slack (MET) :             11.052ns  (required time - arrival time)
 
 Min Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             1.637ns  (arrival time - required time)
+Slack (MET) :             0.637ns  (arrival time - required time)
   Source:                 u_soc/u_soc/u_flash/u_read/cs_n_reg/C
                             (rising edge-triggered cell FDSE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
   Destination:            qspi_cs_n
@@ -562,7 +562,7 @@ Slack (MET) :             1.637ns  (arrival time - required time)
   Requirement:            -2.500ns  (sck rise@7.500ns - clk rise@10.000ns)
   Data Path Delay:        1.860ns  (logic 1.390ns (74.739%)  route 0.470ns (25.261%))
   Logic Levels:           1  (OBUF=1)
-  Output Delay:           -2.500ns
+  Output Delay:           -3.500ns
   Clock Path Skew:        0.188ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    2.167ns = ( 9.667 - 7.500 ) 
     Source Clock Delay      (SCD):    1.478ns = ( 11.478 - 10.000 ) 
@@ -602,12 +602,12 @@ Slack (MET) :             1.637ns  (arrival time - required time)
     SLICE_X9Y37          FDRE (Prop_fdre_C_Q)         0.175     9.667 r  u_soc/u_soc/u_flash/u_read/high_reg/Q
                          clock pessimism             -0.501     9.166    
                          clock uncertainty            0.035     9.202    
-                         output delay                 2.500    11.702    
+                         output delay                 3.500    12.702    
   -------------------------------------------------------------------
-                         required time                        -11.702    
+                         required time                        -12.702    
                          arrival time                          13.339    
   -------------------------------------------------------------------
-                         slack                                  1.637    
+                         slack                                  0.637    
 
 
 

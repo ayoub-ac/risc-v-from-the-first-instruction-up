@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-| Date         : Fri Dec 25 04:39:12 2026
+| Date         : Fri Dec 25 09:52:15 2026
 | Host         : (removed)
 | Command      : report_methodology -file results/reports/board/methodology.rpt
 | Design       : board_top
@@ -500,7 +500,7 @@ Related violations: <none>
 XDCB-5#1 Warning
 Runtime inefficient way to find pin objects  
 The option 'objects : [get_pins -hier -filter {NAME =~ *u_read/high_reg/Q}]' of constraint 'create_generated_clock' uses inefficient query to find pin objects (see constraint position '4' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
-Current XDC: rtl/board_top.xdc (Line: 42)
+Current XDC: rtl/board_top.xdc (Line: 43)
 Related violations: <none>
 
 

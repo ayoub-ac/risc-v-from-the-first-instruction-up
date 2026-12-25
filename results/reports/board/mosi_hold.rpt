@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-| Date         : Fri Dec 25 04:39:10 2026
+| Date         : Fri Dec 25 09:52:14 2026
 | Host         : (removed)
 | Command      : report_timing -to [get_ports qspi_mosi] -hold -file results/reports/board/mosi_hold.rpt
 | Design       : board_top
@@ -12,7 +12,7 @@ Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanc
 
 Timing Report
 
-Slack (MET) :             1.777ns  (arrival time - required time)
+Slack (MET) :             0.777ns  (arrival time - required time)
   Source:                 u_soc/u_soc/u_flash/u_read/sr_reg[31]_lopt_replica/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
   Destination:            qspi_mosi
@@ -22,7 +22,7 @@ Slack (MET) :             1.777ns  (arrival time - required time)
   Requirement:            -2.500ns  (sck rise@7.500ns - clk rise@10.000ns)
   Data Path Delay:        2.003ns  (logic 1.402ns (70.004%)  route 0.601ns (29.996%))
   Logic Levels:           1  (OBUF=1)
-  Output Delay:           -2.500ns
+  Output Delay:           -3.500ns
   Clock Path Skew:        0.191ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    2.167ns = ( 9.667 - 7.500 ) 
     Source Clock Delay      (SCD):    1.477ns = ( 11.477 - 10.000 ) 
@@ -62,12 +62,12 @@ Slack (MET) :             1.777ns  (arrival time - required time)
     SLICE_X9Y37          FDRE (Prop_fdre_C_Q)         0.175     9.667 r  u_soc/u_soc/u_flash/u_read/high_reg/Q
                          clock pessimism             -0.499     9.168    
                          clock uncertainty            0.035     9.204    
-                         output delay                 2.500    11.704    
+                         output delay                 3.500    12.704    
   -------------------------------------------------------------------
-                         required time                        -11.704    
+                         required time                        -12.704    
                          arrival time                          13.481    
   -------------------------------------------------------------------
-                         slack                                  1.777    
+                         slack                                  0.777    
 
 
 

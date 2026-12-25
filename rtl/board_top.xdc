@@ -51,10 +51,10 @@ set_input_delay -clock sck -clock_fall -max [expr 8.0 + 2 * $board] \
   [get_ports qspi_miso]
 set_input_delay -clock sck -clock_fall -min [expr 2.0 - $early] \
   [get_ports qspi_miso]
-# it needs its inputs 3 ns before and 2 ns after the rising edge
-set out [get_ports {qspi_mosi qspi_cs_n}]
-set_output_delay -clock sck -max [expr 3.0 + $board + $early] $out
-set_output_delay -clock sck -min [expr -2.0 - $board]         $out
+# CS# must be stable 3 ns before and after the rising edge, data less
+set inputs [get_ports {qspi_mosi qspi_cs_n}]
+set_output_delay -clock sck -max [expr 3.0 + $board + $early] $inputs
+set_output_delay -clock sck -min [expr -3.0 - $board]         $inputs
 # ]delays
 # [cycles
 set clk_c [get_clocks clk]
