@@ -1,0 +1,29 @@
+Disassembly of section .text:
+
+00000000 <_start>:
+0: 20000437  lui s0,0x20000
+4: 05000513  li a0,80
+
+00000008 <next>:
+8: 00054583  lbu a1,0(a0)
+c: 00058e63  beqz a1,28 <sent>
+
+00000010 <room>:
+10: 00842283  lw t0,8(s0) # 20000008 <_end+0x1fffff95>
+14: 0012f293  andi t0,t0,1
+18: fe028ce3  beqz t0,10 <room>
+1c: 00b42023  sw a1,0(s0)
+20: 00150513  addi a0,a0,1
+24: fe5ff06f  j 8 <next>
+
+00000028 <sent>:
+28: 00842283  lw t0,8(s0)
+2c: 0022f293  andi t0,t0,2
+30: fe028ce3  beqz t0,28 <sent>
+34: 00100513  li a0,1
+38: 400002b7  lui t0,0x40000
+3c: 00a2a023  sw a0,0(t0) # 40000000 <_end+0x3fffff8d>
+
+00000040 <stop>:
+40: 0000006f  j 40 <stop>
+

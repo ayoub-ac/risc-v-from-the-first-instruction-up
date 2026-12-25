@@ -1,0 +1,6 @@
+Disassembly of section .text:
+
+00000000 <_start>:
+0: 803002b7  lui t0,0x80300
+4: 00028067  jr t0 # 80300000 <_end+0x802ffff0>
+

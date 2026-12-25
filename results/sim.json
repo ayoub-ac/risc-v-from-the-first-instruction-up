@@ -1,0 +1,165 @@
+{
+"01-trace": {
+"failed": [],
+"passed": [
+"single"
+]
+},
+"04-loop": {
+"failed": [],
+"passed": [
+"single"
+]
+},
+"07-apart": {
+"failed": [],
+"passed": [
+"stages"
+]
+},
+"07-bus": {
+"failed": [],
+"passed": [
+"stages"
+]
+},
+"07-close": {
+"failed": [],
+"passed": [
+"stages"
+]
+},
+"08-close": {
+"failed": [],
+"passed": [
+"stages"
+]
+},
+"08-load": {
+"failed": [],
+"passed": [
+"stages"
+]
+},
+"09-guess": {
+"failed": [],
+"passed": [
+"stages"
+]
+},
+"09-late": {
+"failed": [],
+"passed": [
+"stages"
+]
+},
+"09-primes": {
+"failed": [],
+"passed": [
+"count"
+]
+},
+"09-sort-i": {
+"failed": [],
+"passed": [
+"count"
+]
+},
+"10-div": {
+"failed": [],
+"passed": [
+"stages"
+]
+},
+"10-mul": {
+"failed": [],
+"passed": [
+"stages"
+]
+},
+"10-primes-m": {
+"failed": [],
+"passed": [
+"count"
+]
+},
+"12-irq": {
+"failed": [],
+"passed": [
+"stages"
+]
+},
+"12-trap": {
+"failed": [],
+"passed": [
+"stages"
+]
+},
+"13-axi": {
+"failed": [],
+"passed": [
+"random_accesses",
+"figure"
+]
+},
+"13-back": {
+"failed": [],
+"passed": [
+"stages"
+]
+},
+"13-data": {
+"failed": [],
+"passed": [
+"stages"
+]
+},
+"13-fetch": {
+"failed": [],
+"passed": [
+"stages"
+]
+},
+"14-bus": {
+"failed": [],
+"passed": [
+"record"
+]
+},
+"14-gpio": {
+"failed": [],
+"passed": [
+"gpio"
+]
+},
+"14-hello": {
+"failed": [],
+"passed": [
+"record"
+]
+},
+"14-sys": {
+"failed": [],
+"passed": [
+"sys"
+]
+},
+"14-timer": {
+"failed": [],
+"passed": [
+"timer"
+]
+},
+"14-uart": {
+"failed": [],
+"passed": [
+"uart"
+]
+},
+"18-dot": {
+"failed": [],
+"passed": [
+"unit"
+]
+}
+}

@@ -1,0 +1,5289 @@
+Disassembly of section .text:
+
+00000000 <_start>:
+0: 00010117  auipc sp,0x10
+4: 00010113  mv sp,sp
+8: 00005297  auipc t0,0x5
+c: f2828293  addi t0,t0,-216 # 4f30 <_data_load>
+10: 00008317  auipc t1,0x8
+14: ff030313  addi t1,t1,-16 # 8000 <pxCriticalNesting>
+18: 00008397  auipc t2,0x8
+1c: ff438393  addi t2,t2,-12 # 800c <_data_end>
+20: 00730c63  beq t1,t2,38 <_start+0x38>
+24: 0002ae03  lw t3,0(t0)
+28: 01c32023  sw t3,0(t1)
+2c: 00428293  addi t0,t0,4
+30: 00430313  addi t1,t1,4
+34: fedff06f  j 20 <_start+0x20>
+38: 00008317  auipc t1,0x8
+3c: fd830313  addi t1,t1,-40 # 8010 <results>
+40: 0000a397  auipc t2,0xa
+44: 51038393  addi t2,t2,1296 # a550 <_bss_end>
+48: 00730863  beq t1,t2,58 <_start+0x58>
+4c: 00032023  sw zero,0(t1)
+50: 00430313  addi t1,t1,4
+54: ff5ff06f  j 48 <_start+0x48>
+58: 1a0000ef  jal 1f8 <main>
+5c: 00151513  slli a0,a0,0x1
+60: 00156513  ori a0,a0,1
+64: 400002b7  lui t0,0x40000
+68: 00a2a023  sw a0,0(t0) # 40000000 <_stack_top+0x3fff0000>
+6c: 0000006f  j 6c <_start+0x6c>
+
+00000070 <primes>:
+70: fe010113  addi sp,sp,-32 # ffe0 <_bss_end+0x5a90>
+74: 00912a23  sw s1,20(sp)
+78: 000084b7  lui s1,0x8
+7c: 00812c23  sw s0,24(sp)
+80: 00112e23  sw ra,28(sp)
+84: 3e800713  li a4,1000
+88: 01048493  addi s1,s1,16 # 8010 <results>
+8c: 00300413  li s0,3
+90: 00e12623  sw a4,12(sp)
+94: 02e47463  bgeu s0,a4,bc <primes+0x4c>
+98: 00177793  andi a5,a4,1
+9c: 02078c63  beqz a5,d4 <primes+0x64>
+a0: 00200793  li a5,2
+a4: 00c0006f  j b0 <primes+0x40>
+a8: 02f776b3  remu a3,a4,a5
+ac: 02068463  beqz a3,d4 <primes+0x64>
+b0: 00178793  addi a5,a5,1
+b4: 02f786b3  mul a3,a5,a5
+b8: fed778e3  bgeu a4,a3,a8 <primes+0x38>
+bc: 0004a503  lw a0,0(s1)
+c0: 00000693  li a3,0
+c4: fff00613  li a2,-1
+c8: 00c10593  addi a1,sp,12
+cc: 7a4020ef  jal 2870 <xQueueGenericSend>
+d0: 00c12703  lw a4,12(sp)
+d4: 00170713  addi a4,a4,1
+d8: fb9ff06f  j 90 <primes+0x20>
+
+000000dc <report>:
+dc: fe010113  addi sp,sp,-32
+e0: 00912a23  sw s1,20(sp)
+e4: 000084b7  lui s1,0x8
+e8: 00812c23  sw s0,24(sp)
+ec: 01212823  sw s2,16(sp)
+f0: 00112e23  sw ra,28(sp)
+f4: 00600413  li s0,6
+f8: 01048493  addi s1,s1,16 # 8010 <results>
+fc: 00005937  lui s2,0x5
+100: 0004a503  lw a0,0(s1)
+104: fff00613  li a2,-1
+108: 00c10593  addi a1,sp,12
+10c: 431020ef  jal 2d3c <xQueueReceive>
+110: 755000ef  jal 1064 <xTaskGetTickCount>
+114: 00c12603  lw a2,12(sp)
+118: 00050593  mv a1,a0
+11c: fff40413  addi s0,s0,-1
+120: c6c90513  addi a0,s2,-916 # 4c6c <__clzsi2+0x88>
+124: 37c000ef  jal 4a0 <print>
+128: fc041ce3  bnez s0,100 <report+0x24>
+12c: 00000513  li a0,0
+130: 714010ef  jal 1844 <uxTaskGetStackHighWaterMark>
+134: 00050593  mv a1,a0
+138: 00005537  lui a0,0x5
+13c: c8450513  addi a0,a0,-892 # 4c84 <__clzsi2+0xa0>
+140: 360000ef  jal 4a0 <print>
+144: 178000ef  jal 2bc <uart_finish>
+148: 400007b7  lui a5,0x40000
+14c: 00100713  li a4,1
+150: 00e7a023  sw a4,0(a5) # 40000000 <_stack_top+0x3fff0000>
+154: 0000006f  j 154 <report+0x78>
+
+00000158 <light>:
+158: fd010113  addi sp,sp,-48
+15c: 02812423  sw s0,40(sp)
+160: 02912223  sw s1,36(sp)
+164: 03212023  sw s2,32(sp)
+168: 01312e23  sw s3,28(sp)
+16c: 02112623  sw ra,44(sp)
+170: 6f5000ef  jal 1064 <xTaskGetTickCount>
+174: 100009b7  lui s3,0x10000
+178: 10000937  lui s2,0x10000
+17c: 00a12623  sw a0,12(sp)
+180: 00100413  li s0,1
+184: 00c98993  addi s3,s3,12 # 1000000c <_stack_top+0xfff000c>
+188: 00100493  li s1,1
+18c: 00890913  addi s2,s2,8 # 10000008 <_stack_top+0xfff0008>
+190: 00040e63  beqz s0,1ac <light+0x54>
+194: 00992023  sw s1,0(s2)
+198: 00200593  li a1,2
+19c: 00c10513  addi a0,sp,12
+1a0: 00144413  xori s0,s0,1
+1a4: 54d000ef  jal ef0 <xTaskDelayUntil>
+1a8: fe0416e3  bnez s0,194 <light+0x3c>
+1ac: 0099a023  sw s1,0(s3)
+1b0: fe9ff06f  j 198 <light+0x40>
+
+000001b4 <rtos_failed>:
+1b4: 00058613  mv a2,a1
+1b8: 00050593  mv a1,a0
+1bc: 00005537  lui a0,0x5
+1c0: ff010113  addi sp,sp,-16
+1c4: ca450513  addi a0,a0,-860 # 4ca4 <__clzsi2+0xc0>
+1c8: 00112623  sw ra,12(sp)
+1cc: 2d4000ef  jal 4a0 <print>
+1d0: 0ec000ef  jal 2bc <uart_finish>
+1d4: 400007b7  lui a5,0x40000
+1d8: 00300713  li a4,3
+1dc: 00e7a023  sw a4,0(a5) # 40000000 <_stack_top+0x3fff0000>
+1e0: 0000006f  j 1e0 <rtos_failed+0x2c>
+
+000001e4 <vApplicationStackOverflowHook>:
+1e4: ff010113  addi sp,sp,-16
+1e8: 00058513  mv a0,a1
+1ec: 00000593  li a1,0
+1f0: 00112623  sw ra,12(sp)
+1f4: fc1ff0ef  jal 1b4 <rtos_failed>
+
+000001f8 <main>:
+1f8: ff010113  addi sp,sp,-16
+1fc: 000047b7  lui a5,0x4
+200: 00112623  sw ra,12(sp)
+204: 10078793  addi a5,a5,256 # 4100 <freertos_risc_v_trap_handler>
+208: 30579073  csrw mtvec,a5
+20c: 00000613  li a2,0
+210: 00400593  li a1,4
+214: 00400513  li a0,4
+218: 594020ef  jal 27ac <xQueueGenericCreate>
+21c: 00050893  mv a7,a0
+220: 000055b7  lui a1,0x5
+224: 00008837  lui a6,0x8
+228: 00000793  li a5,0
+22c: 00300713  li a4,3
+230: 00000693  li a3,0
+234: 08000613  li a2,128
+238: cb458593  addi a1,a1,-844 # 4cb4 <__clzsi2+0xd0>
+23c: 15800513  li a0,344
+240: 01182823  sw a7,16(a6) # 8010 <results>
+244: 710000ef  jal 954 <xTaskCreate>
+248: 000055b7  lui a1,0x5
+24c: 00000793  li a5,0
+250: 00200713  li a4,2
+254: 00000693  li a3,0
+258: 0c000613  li a2,192
+25c: cbc58593  addi a1,a1,-836 # 4cbc <__clzsi2+0xd8>
+260: 0dc00513  li a0,220
+264: 6f0000ef  jal 954 <xTaskCreate>
+268: 000055b7  lui a1,0x5
+26c: 00000793  li a5,0
+270: 00100713  li a4,1
+274: 00000693  li a3,0
+278: 08000613  li a2,128
+27c: cc458593  addi a1,a1,-828 # 4cc4 <__clzsi2+0xe0>
+280: 07000513  li a0,112
+284: 6d0000ef  jal 954 <xTaskCreate>
+288: 181000ef  jal c08 <vTaskStartScheduler>
+28c: 00c12083  lw ra,12(sp)
+290: 00000513  li a0,0
+294: 01010113  addi sp,sp,16
+298: 00008067  ret
+
+0000029c <uart_put>:
+29c: 20000737  lui a4,0x20000
+2a0: 00870713  addi a4,a4,8 # 20000008 <_stack_top+0x1fff0008>
+2a4: 00072783  lw a5,0(a4)
+2a8: 0017f793  andi a5,a5,1
+2ac: fe078ce3  beqz a5,2a4 <uart_put+0x8>
+2b0: 200007b7  lui a5,0x20000
+2b4: 00a7a023  sw a0,0(a5) # 20000000 <_stack_top+0x1fff0000>
+2b8: 00008067  ret
+
+000002bc <uart_finish>:
+2bc: 20000737  lui a4,0x20000
+2c0: 00870713  addi a4,a4,8 # 20000008 <_stack_top+0x1fff0008>
+2c4: 00072783  lw a5,0(a4)
+2c8: 0027f793  andi a5,a5,2
+2cc: fe078ce3  beqz a5,2c4 <uart_finish+0x8>
+2d0: 00008067  ret
+
+000002d4 <uart_received>:
+2d4: 20000637  lui a2,0x20000
+2d8: 00008737  lui a4,0x8
+2dc: 00460613  addi a2,a2,4 # 20000004 <_stack_top+0x1fff0004>
+2e0: 01470713  addi a4,a4,20 # 8014 <in>
+2e4: 03f00513  li a0,63
+2e8: 0180006f  j 300 <uart_received+0x2c>
+2ec: 00062023  sw zero,0(a2)
+2f0: 00072783  lw a5,0(a4)
+2f4: 00472583  lw a1,4(a4)
+2f8: 40b787b3  sub a5,a5,a1
+2fc: 00f57863  bgeu a0,a5,30c <uart_received+0x38>
+300: 00062683  lw a3,0(a2)
+304: fe06d4e3  bgez a3,2ec <uart_received+0x18>
+308: 00008067  ret
+30c: 00072783  lw a5,0(a4)
+310: 0ff6f693  zext.b a3,a3
+314: 00178593  addi a1,a5,1
+318: 03f7f793  andi a5,a5,63
+31c: 00b72023  sw a1,0(a4)
+320: 00f707b3  add a5,a4,a5
+324: 00d78423  sb a3,8(a5)
+328: fd9ff06f  j 300 <uart_received+0x2c>
+
+0000032c <uart_get>:
+32c: 000087b7  lui a5,0x8
+330: 01478793  addi a5,a5,20 # 8014 <in>
+334: 0007a683  lw a3,0(a5)
+338: 0047a703  lw a4,4(a5)
+33c: 02e68263  beq a3,a4,360 <uart_get+0x34>
+340: 0047a703  lw a4,4(a5)
+344: 00170693  addi a3,a4,1
+348: 03f77713  andi a4,a4,63
+34c: 00d7a223  sw a3,4(a5)
+350: 00e787b3  add a5,a5,a4
+354: 0087c503  lbu a0,8(a5)
+358: 0ff57513  zext.b a0,a0
+35c: 00008067  ret
+360: fff00513  li a0,-1
+364: 00008067  ret
+
+00000368 <time_now>:
+368: 300007b7  lui a5,0x30000
+36c: 300006b7  lui a3,0x30000
+370: 00478793  addi a5,a5,4 # 30000004 <_stack_top+0x2fff0004>
+374: 0007a703  lw a4,0(a5)
+378: 0006a503  lw a0,0(a3) # 30000000 <_stack_top+0x2fff0000>
+37c: 0007a583  lw a1,0(a5)
+380: fee59ae3  bne a1,a4,374 <time_now+0xc>
+384: 00008067  ret
+
+00000388 <time_alarm>:
+388: 300007b7  lui a5,0x30000
+38c: fff00693  li a3,-1
+390: 00d7a423  sw a3,8(a5) # 30000008 <_stack_top+0x2fff0008>
+394: 30000737  lui a4,0x30000
+398: 00b72623  sw a1,12(a4) # 3000000c <_stack_top+0x2fff000c>
+39c: 00a7a423  sw a0,8(a5)
+3a0: 00008067  ret
+
+000003a4 <number>:
+3a4: fd010113  addi sp,sp,-48
+3a8: 01412c23  sw s4,24(sp)
+3ac: 00070a13  mv s4,a4
+3b0: 00005737  lui a4,0x5
+3b4: 02812423  sw s0,40(sp)
+3b8: 03212023  sw s2,32(sp)
+3bc: 01312e23  sw s3,28(sp)
+3c0: 01512a23  sw s5,20(sp)
+3c4: 02112623  sw ra,44(sp)
+3c8: 02912223  sw s1,36(sp)
+3cc: 01612823  sw s6,16(sp)
+3d0: 00060a93  mv s5,a2
+3d4: 00068993  mv s3,a3
+3d8: 00000413  li s0,0
+3dc: 00410913  addi s2,sp,4
+3e0: ccc70713  addi a4,a4,-820 # 4ccc <__clzsi2+0xe8>
+3e4: 02b577b3  remu a5,a0,a1
+3e8: 00040b13  mv s6,s0
+3ec: 00140413  addi s0,s0,1
+3f0: 008904b3  add s1,s2,s0
+3f4: 00050813  mv a6,a0
+3f8: 00f707b3  add a5,a4,a5
+3fc: 0007c783  lbu a5,0(a5)
+400: 02b55533  divu a0,a0,a1
+404: fef48fa3  sb a5,-1(s1)
+408: fcb87ee3  bgeu a6,a1,3e4 <number+0x40>
+40c: 060a8063  beqz s5,46c <number+0xc8>
+410: 03000793  li a5,48
+414: 04fa0663  beq s4,a5,460 <number+0xbc>
+418: 002b0413  addi s0,s6,2
+41c: 05344a63  blt s0,s3,470 <number+0xcc>
+420: 02d00513  li a0,45
+424: e79ff0ef  jal 29c <uart_put>
+428: fff4c503  lbu a0,-1(s1)
+42c: fff48493  addi s1,s1,-1
+430: e6dff0ef  jal 29c <uart_put>
+434: fe991ae3  bne s2,s1,428 <number+0x84>
+438: 02c12083  lw ra,44(sp)
+43c: 02812403  lw s0,40(sp)
+440: 02412483  lw s1,36(sp)
+444: 02012903  lw s2,32(sp)
+448: 01c12983  lw s3,28(sp)
+44c: 01812a03  lw s4,24(sp)
+450: 01412a83  lw s5,20(sp)
+454: 01012b03  lw s6,16(sp)
+458: 03010113  addi sp,sp,48
+45c: 00008067  ret
+460: 02d00513  li a0,45
+464: e39ff0ef  jal 29c <uart_put>
+468: 002b0413  addi s0,s6,2
+46c: fb345ee3  bge s0,s3,428 <number+0x84>
+470: 000a0513  mv a0,s4
+474: 00140413  addi s0,s0,1
+478: e25ff0ef  jal 29c <uart_put>
+47c: ff344ae3  blt s0,s3,470 <number+0xcc>
+480: fa0a84e3  beqz s5,428 <number+0x84>
+484: 02000793  li a5,32
+488: f8fa0ce3  beq s4,a5,420 <number+0x7c>
+48c: fff4c503  lbu a0,-1(s1)
+490: fff48493  addi s1,s1,-1
+494: e09ff0ef  jal 29c <uart_put>
+498: f89918e3  bne s2,s1,428 <number+0x84>
+49c: f9dff06f  j 438 <number+0x94>
+
+000004a0 <print>:
+4a0: fb010113  addi sp,sp,-80
+4a4: 02812423  sw s0,40(sp)
+4a8: 04f12223  sw a5,68(sp)
+4ac: 02112623  sw ra,44(sp)
+4b0: 02b12a23  sw a1,52(sp)
+4b4: 02c12c23  sw a2,56(sp)
+4b8: 02d12e23  sw a3,60(sp)
+4bc: 04e12023  sw a4,64(sp)
+4c0: 05012423  sw a6,72(sp)
+4c4: 05112623  sw a7,76(sp)
+4c8: 00050413  mv s0,a0
+4cc: 00054503  lbu a0,0(a0)
+4d0: 03410793  addi a5,sp,52
+4d4: 00f12623  sw a5,12(sp)
+4d8: 04050c63  beqz a0,530 <print+0x90>
+4dc: 03212023  sw s2,32(sp)
+4e0: 00005937  lui s2,0x5
+4e4: 02912223  sw s1,36(sp)
+4e8: 01312e23  sw s3,28(sp)
+4ec: 01412c23  sw s4,24(sp)
+4f0: 01512a23  sw s5,20(sp)
+4f4: 02500493  li s1,37
+4f8: 03000a13  li s4,48
+4fc: 01500993  li s3,21
+500: d9890913  addi s2,s2,-616 # 4d98 <__clzsi2+0x1b4>
+504: 00900a93  li s5,9
+508: 02950c63  beq a0,s1,540 <print+0xa0>
+50c: d91ff0ef  jal 29c <uart_put>
+510: 00144503  lbu a0,1(s0)
+514: 00140413  addi s0,s0,1
+518: fe0518e3  bnez a0,508 <print+0x68>
+51c: 02412483  lw s1,36(sp)
+520: 02012903  lw s2,32(sp)
+524: 01c12983  lw s3,28(sp)
+528: 01812a03  lw s4,24(sp)
+52c: 01412a83  lw s5,20(sp)
+530: 02c12083  lw ra,44(sp)
+534: 02812403  lw s0,40(sp)
+538: 05010113  addi sp,sp,80
+53c: 00008067  ret
+540: 00144503  lbu a0,1(s0)
+544: 11450263  beq a0,s4,648 <print+0x1a8>
+548: fd050793  addi a5,a0,-48
+54c: 0ff7f793  zext.b a5,a5
+550: 00140413  addi s0,s0,1
+554: 02000713  li a4,32
+558: 00000693  li a3,0
+55c: 02fae863  bltu s5,a5,58c <print+0xec>
+560: 00000693  li a3,0
+564: 00269793  slli a5,a3,0x2
+568: 00d787b3  add a5,a5,a3
+56c: 00140413  addi s0,s0,1
+570: 00179793  slli a5,a5,0x1
+574: 00a787b3  add a5,a5,a0
+578: 00044503  lbu a0,0(s0)
+57c: fd078693  addi a3,a5,-48
+580: fd050793  addi a5,a0,-48
+584: 0ff7f793  zext.b a5,a5
+588: fcfafee3  bgeu s5,a5,564 <print+0xc4>
+58c: f9d50793  addi a5,a0,-99
+590: 0ff7f793  zext.b a5,a5
+594: f6f9ece3  bltu s3,a5,50c <print+0x6c>
+598: 00279793  slli a5,a5,0x2
+59c: 012787b3  add a5,a5,s2
+5a0: 0007a783  lw a5,0(a5)
+5a4: 00078067  jr a5
+5a8: 00c12783  lw a5,12(sp)
+5ac: 00044803  lbu a6,0(s0)
+5b0: 07500613  li a2,117
+5b4: 00478593  addi a1,a5,4
+5b8: 00b12623  sw a1,12(sp)
+5bc: 0007a503  lw a0,0(a5)
+5c0: 01000593  li a1,16
+5c4: 08c80863  beq a6,a2,654 <print+0x1b4>
+5c8: 00000613  li a2,0
+5cc: dd9ff0ef  jal 3a4 <number>
+5d0: f41ff06f  j 510 <print+0x70>
+5d4: 00c12783  lw a5,12(sp)
+5d8: 01612823  sw s6,16(sp)
+5dc: 0007ab03  lw s6,0(a5)
+5e0: 00478793  addi a5,a5,4
+5e4: 00f12623  sw a5,12(sp)
+5e8: 000b4503  lbu a0,0(s6)
+5ec: 00050a63  beqz a0,600 <print+0x160>
+5f0: cadff0ef  jal 29c <uart_put>
+5f4: 001b4503  lbu a0,1(s6)
+5f8: 001b0b13  addi s6,s6,1
+5fc: fe051ae3  bnez a0,5f0 <print+0x150>
+600: 01012b03  lw s6,16(sp)
+604: f0dff06f  j 510 <print+0x70>
+608: 00c12783  lw a5,12(sp)
+60c: 00a00593  li a1,10
+610: 0007a603  lw a2,0(a5)
+614: 00478793  addi a5,a5,4
+618: 00f12623  sw a5,12(sp)
+61c: 41f65513  srai a0,a2,0x1f
+620: 00c54833  xor a6,a0,a2
+624: 40a80533  sub a0,a6,a0
+628: 01f65613  srli a2,a2,0x1f
+62c: d79ff0ef  jal 3a4 <number>
+630: ee1ff06f  j 510 <print+0x70>
+634: 00c12783  lw a5,12(sp)
+638: 0007c503  lbu a0,0(a5)
+63c: 00478793  addi a5,a5,4
+640: 00f12623  sw a5,12(sp)
+644: ec9ff06f  j 50c <print+0x6c>
+648: 00140413  addi s0,s0,1
+64c: 03000713  li a4,48
+650: f11ff06f  j 560 <print+0xc0>
+654: 00a00593  li a1,10
+658: 00000613  li a2,0
+65c: d49ff0ef  jal 3a4 <number>
+660: eb1ff06f  j 510 <print+0x70>
+
+00000664 <prvIdleTask>:
+664: 00008737  lui a4,0x8
+668: 05c70713  addi a4,a4,92 # 805c <pxReadyTasksLists>
+66c: 00100693  li a3,1
+670: 0080006f  j 678 <prvIdleTask+0x14>
+674: 00000073  ecall
+678: 00072783  lw a5,0(a4)
+67c: fef6ece3  bltu a3,a5,674 <prvIdleTask+0x10>
+680: 0000006f  j 680 <prvIdleTask+0x1c>
+
+00000684 <prvAddCurrentTaskToDelayedList.isra.0>:
+684: fe010113  addi sp,sp,-32
+688: 00812c23  sw s0,24(sp)
+68c: 00008437  lui s0,0x8
+690: 05c40413  addi s0,s0,92 # 805c <pxReadyTasksLists>
+694: 01212823  sw s2,16(sp)
+698: 01312623  sw s3,12(sp)
+69c: 05042903  lw s2,80(s0)
+6a0: 01412423  sw s4,8(sp)
+6a4: 05442983  lw s3,84(s0)
+6a8: 05842a03  lw s4,88(s0)
+6ac: 05c42783  lw a5,92(s0)
+6b0: 00912a23  sw s1,20(sp)
+6b4: 00050493  mv s1,a0
+6b8: 00478513  addi a0,a5,4
+6bc: 00112e23  sw ra,28(sp)
+6c0: 264030ef  jal 3924 <uxListRemove>
+6c4: 02051263  bnez a0,6e8 <prvAddCurrentTaskToDelayedList.isra.0+0x64>
+6c8: 05c42783  lw a5,92(s0)
+6cc: 06042703  lw a4,96(s0)
+6d0: 02c7a683  lw a3,44(a5)
+6d4: 00100793  li a5,1
+6d8: 00d797b3  sll a5,a5,a3
+6dc: fff7c793  not a5,a5
+6e0: 00e7f7b3  and a5,a5,a4
+6e4: 06f42023  sw a5,96(s0)
+6e8: 05c42783  lw a5,92(s0)
+6ec: 009904b3  add s1,s2,s1
+6f0: 05c42583  lw a1,92(s0)
+6f4: 0097a223  sw s1,4(a5)
+6f8: 0324f663  bgeu s1,s2,724 <prvAddCurrentTaskToDelayedList.isra.0+0xa0>
+6fc: 01812403  lw s0,24(sp)
+700: 01c12083  lw ra,28(sp)
+704: 01412483  lw s1,20(sp)
+708: 01012903  lw s2,16(sp)
+70c: 00c12983  lw s3,12(sp)
+710: 000a0513  mv a0,s4
+714: 00812a03  lw s4,8(sp)
+718: 00458593  addi a1,a1,4
+71c: 02010113  addi sp,sp,32
+720: 1b40306f  j 38d4 <vListInsert>
+724: 00098513  mv a0,s3
+728: 00458593  addi a1,a1,4
+72c: 1a8030ef  jal 38d4 <vListInsert>
+730: 06442783  lw a5,100(s0)
+734: 00f4f463  bgeu s1,a5,73c <prvAddCurrentTaskToDelayedList.isra.0+0xb8>
+738: 06942223  sw s1,100(s0)
+73c: 01c12083  lw ra,28(sp)
+740: 01812403  lw s0,24(sp)
+744: 01412483  lw s1,20(sp)
+748: 01012903  lw s2,16(sp)
+74c: 00c12983  lw s3,12(sp)
+750: 00812a03  lw s4,8(sp)
+754: 02010113  addi sp,sp,32
+758: 00008067  ret
+
+0000075c <xTaskIncrementTick.part.0>:
+75c: ff010113  addi sp,sp,-16
+760: 00812423  sw s0,8(sp)
+764: 00008437  lui s0,0x8
+768: 05c40413  addi s0,s0,92 # 805c <pxReadyTasksLists>
+76c: 00912223  sw s1,4(sp)
+770: 05042483  lw s1,80(s0)
+774: 00112623  sw ra,12(sp)
+778: 00148493  addi s1,s1,1
+77c: 04942823  sw s1,80(s0)
+780: 04049063  bnez s1,7c0 <xTaskIncrementTick.part.0+0x64>
+784: 05442783  lw a5,84(s0)
+788: 0007a783  lw a5,0(a5)
+78c: 1a079863  bnez a5,93c <xTaskIncrementTick.part.0+0x1e0>
+790: 05442783  lw a5,84(s0)
+794: 05842703  lw a4,88(s0)
+798: 04e42a23  sw a4,84(s0)
+79c: 04f42c23  sw a5,88(s0)
+7a0: 06842783  lw a5,104(s0)
+7a4: 00178793  addi a5,a5,1
+7a8: 06f42423  sw a5,104(s0)
+7ac: 05442783  lw a5,84(s0)
+7b0: 0007a783  lw a5,0(a5)
+7b4: 16079263  bnez a5,918 <xTaskIncrementTick.part.0+0x1bc>
+7b8: fff00793  li a5,-1
+7bc: 06f42223  sw a5,100(s0)
+7c0: 06442783  lw a5,100(s0)
+7c4: 00000513  li a0,0
+7c8: 10f4e463  bltu s1,a5,8d0 <xTaskIncrementTick.part.0+0x174>
+7cc: 05442783  lw a5,84(s0)
+7d0: 0007a783  lw a5,0(a5)
+7d4: 0e078a63  beqz a5,8c8 <xTaskIncrementTick.part.0+0x16c>
+7d8: 00100313  li t1,1
+7dc: 0b00006f  j 88c <xTaskIncrementTick.part.0+0x130>
+7e0: 0006a603  lw a2,0(a3)
+7e4: 0287a703  lw a4,40(a5)
+7e8: 0007aa23  sw zero,20(a5)
+7ec: fff60613  addi a2,a2,-1
+7f0: 00c6a023  sw a2,0(a3)
+7f4: 02070863  beqz a4,824 <xTaskIncrementTick.part.0+0xc8>
+7f8: 01c7a583  lw a1,28(a5)
+7fc: 0207a603  lw a2,32(a5)
+800: 00472883  lw a7,4(a4)
+804: 01878693  addi a3,a5,24
+808: 00c5a423  sw a2,8(a1)
+80c: 00b62223  sw a1,4(a2)
+810: 10d88e63  beq a7,a3,92c <xTaskIncrementTick.part.0+0x1d0>
+814: 00072683  lw a3,0(a4)
+818: 0207a423  sw zero,40(a5)
+81c: fff68693  addi a3,a3,-1
+820: 00d72023  sw a3,0(a4)
+824: 02c7a683  lw a3,44(a5)
+828: 06042883  lw a7,96(s0)
+82c: 00269713  slli a4,a3,0x2
+830: 00d70733  add a4,a4,a3
+834: 00271713  slli a4,a4,0x2
+838: 00e40733  add a4,s0,a4
+83c: 00472583  lw a1,4(a4)
+840: 00d31633  sll a2,t1,a3
+844: 01166633  or a2,a2,a7
+848: 0085a883  lw a7,8(a1)
+84c: 06c42023  sw a2,96(s0)
+850: 05c42e03  lw t3,92(s0)
+854: 00072603  lw a2,0(a4)
+858: 00b7a423  sw a1,8(a5)
+85c: 0117a623  sw a7,12(a5)
+860: 0108a223  sw a6,4(a7)
+864: 0105a423  sw a6,8(a1)
+868: 02ce2583  lw a1,44(t3)
+86c: 00e7aa23  sw a4,20(a5)
+870: 00160793  addi a5,a2,1
+874: 00f72023  sw a5,0(a4)
+878: 00d5f463  bgeu a1,a3,880 <xTaskIncrementTick.part.0+0x124>
+87c: 00100513  li a0,1
+880: 05442783  lw a5,84(s0)
+884: 0007a783  lw a5,0(a5)
+888: 04078063  beqz a5,8c8 <xTaskIncrementTick.part.0+0x16c>
+88c: 05442783  lw a5,84(s0)
+890: 00c7a783  lw a5,12(a5)
+894: 00c7a783  lw a5,12(a5)
+898: 0047a703  lw a4,4(a5)
+89c: 08e4ec63  bltu s1,a4,934 <xTaskIncrementTick.part.0+0x1d8>
+8a0: 0147a683  lw a3,20(a5)
+8a4: 0087a603  lw a2,8(a5)
+8a8: 00c7a703  lw a4,12(a5)
+8ac: 0046a583  lw a1,4(a3)
+8b0: 00478813  addi a6,a5,4
+8b4: 00e62423  sw a4,8(a2)
+8b8: 00c72223  sw a2,4(a4)
+8bc: f30592e3  bne a1,a6,7e0 <xTaskIncrementTick.part.0+0x84>
+8c0: 00e6a223  sw a4,4(a3)
+8c4: f1dff06f  j 7e0 <xTaskIncrementTick.part.0+0x84>
+8c8: fff00793  li a5,-1
+8cc: 06f42223  sw a5,100(s0)
+8d0: 05c42783  lw a5,92(s0)
+8d4: 00100693  li a3,1
+8d8: 02c7a703  lw a4,44(a5)
+8dc: 00271793  slli a5,a4,0x2
+8e0: 00e787b3  add a5,a5,a4
+8e4: 00279793  slli a5,a5,0x2
+8e8: 00f407b3  add a5,s0,a5
+8ec: 0007a783  lw a5,0(a5)
+8f0: 00f6f463  bgeu a3,a5,8f8 <xTaskIncrementTick.part.0+0x19c>
+8f4: 00100513  li a0,1
+8f8: 06c42783  lw a5,108(s0)
+8fc: 00078463  beqz a5,904 <xTaskIncrementTick.part.0+0x1a8>
+900: 00100513  li a0,1
+904: 00c12083  lw ra,12(sp)
+908: 00812403  lw s0,8(sp)
+90c: 00412483  lw s1,4(sp)
+910: 01010113  addi sp,sp,16
+914: 00008067  ret
+918: 05442783  lw a5,84(s0)
+91c: 00c7a783  lw a5,12(a5)
+920: 0007a783  lw a5,0(a5)
+924: 06f42223  sw a5,100(s0)
+928: e99ff06f  j 7c0 <xTaskIncrementTick.part.0+0x64>
+92c: 00c72223  sw a2,4(a4)
+930: ee5ff06f  j 814 <xTaskIncrementTick.part.0+0xb8>
+934: 06e42223  sw a4,100(s0)
+938: f99ff06f  j 8d0 <xTaskIncrementTick.part.0+0x174>
+93c: 000015b7  lui a1,0x1
+940: 00005537  lui a0,0x5
+944: 29258593  addi a1,a1,658 # 1292 <vTaskSwitchContext+0x10a>
+948: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+94c: 869ff0ef  jal 1b4 <rtos_failed>
+950: e41ff06f  j 790 <xTaskIncrementTick.part.0+0x34>
+
+00000954 <xTaskCreate>:
+954: fd010113  addi sp,sp,-48
+958: 03212023  sw s2,32(sp)
+95c: 00261913  slli s2,a2,0x2
+960: 01612823  sw s6,16(sp)
+964: 00050b13  mv s6,a0
+968: 00090513  mv a0,s2
+96c: 02912223  sw s1,36(sp)
+970: 01412c23  sw s4,24(sp)
+974: 01512a23  sw s5,20(sp)
+978: 01712623  sw s7,12(sp)
+97c: 02112623  sw ra,44(sp)
+980: 00058493  mv s1,a1
+984: 00068b93  mv s7,a3
+988: 00070a13  mv s4,a4
+98c: 00078a93  mv s5,a5
+990: 161030ef  jal 42f0 <pvPortMalloc>
+994: 1e050463  beqz a0,b7c <xTaskCreate+0x228>
+998: 01312e23  sw s3,28(sp)
+99c: 00050993  mv s3,a0
+9a0: 04400513  li a0,68
+9a4: 02812423  sw s0,40(sp)
+9a8: 149030ef  jal 42f0 <pvPortMalloc>
+9ac: 00050413  mv s0,a0
+9b0: 1a050e63  beqz a0,b6c <xTaskCreate+0x218>
+9b4: 04400613  li a2,68
+9b8: 00000593  li a1,0
+9bc: 7a9030ef  jal 4964 <memset>
+9c0: 00090613  mv a2,s2
+9c4: 03342823  sw s3,48(s0)
+9c8: 0a500593  li a1,165
+9cc: 00098513  mv a0,s3
+9d0: 795030ef  jal 4964 <memset>
+9d4: 03042783  lw a5,48(s0)
+9d8: ffc90913  addi s2,s2,-4
+9dc: 01278933  add s2,a5,s2
+9e0: ff097913  andi s2,s2,-16
+9e4: 02048663  beqz s1,a10 <xTaskCreate+0xbc>
+9e8: 00048593  mv a1,s1
+9ec: 03440813  addi a6,s0,52
+9f0: 00848793  addi a5,s1,8
+9f4: 0005c883  lbu a7,0(a1)
+9f8: 00180813  addi a6,a6,1
+9fc: 00158593  addi a1,a1,1
+a00: ff180fa3  sb a7,-1(a6)
+a04: 00088463  beqz a7,a0c <xTaskCreate+0xb8>
+a08: feb796e3  bne a5,a1,9f4 <xTaskCreate+0xa0>
+a0c: 02040da3  sb zero,59(s0)
+a10: 00300793  li a5,3
+a14: 1347e263  bltu a5,s4,b38 <xTaskCreate+0x1e4>
+a18: 00400493  li s1,4
+a1c: 414484b3  sub s1,s1,s4
+a20: 00440993  addi s3,s0,4
+a24: 00098513  mv a0,s3
+a28: 03442623  sw s4,44(s0)
+a2c: 675020ef  jal 38a0 <vListInitialiseItem>
+a30: 01840513  addi a0,s0,24
+a34: 66d020ef  jal 38a0 <vListInitialiseItem>
+a38: 000b8613  mv a2,s7
+a3c: 00842823  sw s0,16(s0)
+a40: 00942c23  sw s1,24(s0)
+a44: 02842223  sw s0,36(s0)
+a48: 000b0593  mv a1,s6
+a4c: 00090513  mv a0,s2
+a50: 7e9020ef  jal 3a38 <pxPortInitialiseStack>
+a54: 00a42023  sw a0,0(s0)
+a58: 000a8463  beqz s5,a60 <xTaskCreate+0x10c>
+a5c: 008aa023  sw s0,0(s5)
+a60: 30047073  csrci mstatus,8
+a64: 00008537  lui a0,0x8
+a68: 05c50493  addi s1,a0,92 # 805c <pxReadyTasksLists>
+a6c: 0704a783  lw a5,112(s1)
+a70: 00008937  lui s2,0x8
+a74: 00492603  lw a2,4(s2) # 8004 <xCriticalNesting>
+a78: 00178793  addi a5,a5,1
+a7c: 06f4a823  sw a5,112(s1)
+a80: 05c4a783  lw a5,92(s1)
+a84: 00160713  addi a4,a2,1
+a88: 00e92223  sw a4,4(s2)
+a8c: 10078663  beqz a5,b98 <xTaskCreate+0x244>
+a90: 0b04a783  lw a5,176(s1)
+a94: 02c42683  lw a3,44(s0)
+a98: 0e078663  beqz a5,b84 <xTaskCreate+0x230>
+a9c: 00269793  slli a5,a3,0x2
+aa0: 00d787b3  add a5,a5,a3
+aa4: 00279793  slli a5,a5,0x2
+aa8: 00f487b3  add a5,s1,a5
+aac: 0047a703  lw a4,4(a5)
+ab0: 0007a583  lw a1,0(a5)
+ab4: 0b44a503  lw a0,180(s1)
+ab8: 00872803  lw a6,8(a4)
+abc: 00e42423  sw a4,8(s0)
+ac0: 0604a883  lw a7,96(s1)
+ac4: 01042623  sw a6,12(s0)
+ac8: 01382223  sw s3,4(a6)
+acc: 01372423  sw s3,8(a4)
+ad0: 00100713  li a4,1
+ad4: 00d71733  sll a4,a4,a3
+ad8: 00150513  addi a0,a0,1
+adc: 01176733  or a4,a4,a7
+ae0: 00f42a23  sw a5,20(s0)
+ae4: 00158693  addi a3,a1,1
+ae8: 0aa4aa23  sw a0,180(s1)
+aec: 06e4a023  sw a4,96(s1)
+af0: 00d7a023  sw a3,0(a5)
+af4: 00c92223  sw a2,4(s2)
+af8: 00061463  bnez a2,b00 <xTaskCreate+0x1ac>
+afc: 30046073  csrsi mstatus,8
+b00: 0b04a783  lw a5,176(s1)
+b04: 04079863  bnez a5,b54 <xTaskCreate+0x200>
+b08: 02812403  lw s0,40(sp)
+b0c: 01c12983  lw s3,28(sp)
+b10: 00100513  li a0,1
+b14: 02c12083  lw ra,44(sp)
+b18: 02412483  lw s1,36(sp)
+b1c: 02012903  lw s2,32(sp)
+b20: 01812a03  lw s4,24(sp)
+b24: 01412a83  lw s5,20(sp)
+b28: 01012b03  lw s6,16(sp)
+b2c: 00c12b83  lw s7,12(sp)
+b30: 03010113  addi sp,sp,48
+b34: 00008067  ret
+b38: 00005537  lui a0,0x5
+b3c: 77a00593  li a1,1914
+b40: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+b44: e70ff0ef  jal 1b4 <rtos_failed>
+b48: 00100493  li s1,1
+b4c: 00300a13  li s4,3
+b50: ed1ff06f  j a20 <xTaskCreate+0xcc>
+b54: 05c4a703  lw a4,92(s1)
+b58: 02c42783  lw a5,44(s0)
+b5c: 02c72703  lw a4,44(a4)
+b60: faf774e3  bgeu a4,a5,b08 <xTaskCreate+0x1b4>
+b64: 00000073  ecall
+b68: fa1ff06f  j b08 <xTaskCreate+0x1b4>
+b6c: 00098513  mv a0,s3
+b70: 281030ef  jal 45f0 <vPortFree>
+b74: 02812403  lw s0,40(sp)
+b78: 01c12983  lw s3,28(sp)
+b7c: fff00513  li a0,-1
+b80: f95ff06f  j b14 <xTaskCreate+0x1c0>
+b84: 05c4a783  lw a5,92(s1)
+b88: 02c7a783  lw a5,44(a5)
+b8c: f0f6e8e3  bltu a3,a5,a9c <xTaskCreate+0x148>
+b90: 0484ae23  sw s0,92(s1)
+b94: f09ff06f  j a9c <xTaskCreate+0x148>
+b98: 0484ae23  sw s0,92(s1)
+b9c: 0704a703  lw a4,112(s1)
+ba0: 00100793  li a5,1
+ba4: 00f70663  beq a4,a5,bb0 <xTaskCreate+0x25c>
+ba8: 02c42683  lw a3,44(s0)
+bac: ef1ff06f  j a9c <xTaskCreate+0x148>
+bb0: 05c50513  addi a0,a0,92
+bb4: 4cd020ef  jal 3880 <vListInitialise>
+bb8: 01448513  addi a0,s1,20
+bbc: 4c5020ef  jal 3880 <vListInitialise>
+bc0: 02848513  addi a0,s1,40
+bc4: 4bd020ef  jal 3880 <vListInitialise>
+bc8: 03c48513  addi a0,s1,60
+bcc: 4b5020ef  jal 3880 <vListInitialise>
+bd0: 07448a93  addi s5,s1,116
+bd4: 000a8513  mv a0,s5
+bd8: 4a9020ef  jal 3880 <vListInitialise>
+bdc: 08848a13  addi s4,s1,136
+be0: 000a0513  mv a0,s4
+be4: 49d020ef  jal 3880 <vListInitialise>
+be8: 09c48513  addi a0,s1,156
+bec: 495020ef  jal 3880 <vListInitialise>
+bf0: 00492603  lw a2,4(s2)
+bf4: 0554aa23  sw s5,84(s1)
+bf8: 02c42683  lw a3,44(s0)
+bfc: 0544ac23  sw s4,88(s1)
+c00: fff60613  addi a2,a2,-1
+c04: e99ff06f  j a9c <xTaskCreate+0x148>
+
+00000c08 <vTaskStartScheduler>:
+c08: fe010113  addi sp,sp,-32
+c0c: 00812c23  sw s0,24(sp)
+c10: 00008437  lui s0,0x8
+c14: 05c40413  addi s0,s0,92 # 805c <pxReadyTasksLists>
+c18: 454c4837  lui a6,0x454c4
+c1c: 44980813  addi a6,a6,1097 # 454c4449 <_stack_top+0x454b4449>
+c20: 0b840793  addi a5,s0,184
+c24: 00000713  li a4,0
+c28: 00000693  li a3,0
+c2c: 06000613  li a2,96
+c30: 00810593  addi a1,sp,8
+c34: 66400513  li a0,1636
+c38: 00112e23  sw ra,28(sp)
+c3c: 00012623  sw zero,12(sp)
+c40: 01012423  sw a6,8(sp)
+c44: d11ff0ef  jal 954 <xTaskCreate>
+c48: 00100793  li a5,1
+c4c: 02f51a63  bne a0,a5,c80 <vTaskStartScheduler+0x78>
+c50: 30047073  csrci mstatus,8
+c54: fff00793  li a5,-1
+c58: 06f42223  sw a5,100(s0)
+c5c: 0aa42823  sw a0,176(s0)
+c60: 04042823  sw zero,80(s0)
+c64: 591020ef  jal 39f4 <xPortStartScheduler>
+c68: 01c12083  lw ra,28(sp)
+c6c: 01812403  lw s0,24(sp)
+c70: 000057b7  lui a5,0x5
+c74: e187a783  lw a5,-488(a5) # 4e18 <uxTopUsedPriority>
+c78: 02010113  addi sp,sp,32
+c7c: 00008067  ret
+c80: fff00793  li a5,-1
+c84: fef512e3  bne a0,a5,c68 <vTaskStartScheduler+0x60>
+c88: 000015b7  lui a1,0x1
+c8c: 00005537  lui a0,0x5
+c90: ec358593  addi a1,a1,-317 # ec3 <xTaskResumeAll+0x1e3>
+c94: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+c98: d1cff0ef  jal 1b4 <rtos_failed>
+c9c: 01c12083  lw ra,28(sp)
+ca0: 01812403  lw s0,24(sp)
+ca4: 000057b7  lui a5,0x5
+ca8: e187a783  lw a5,-488(a5) # 4e18 <uxTopUsedPriority>
+cac: 02010113  addi sp,sp,32
+cb0: 00008067  ret
+
+00000cb4 <vTaskEndScheduler>:
+cb4: 30047073  csrci mstatus,8
+cb8: 000087b7  lui a5,0x8
+cbc: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+cc0: 0a07a823  sw zero,176(a5)
+cc4: 5710206f  j 3a34 <vPortEndScheduler>
+
+00000cc8 <vTaskSuspendAll>:
+cc8: 000087b7  lui a5,0x8
+ccc: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+cd0: 0bc7a703  lw a4,188(a5)
+cd4: 00170713  addi a4,a4,1
+cd8: 0ae7ae23  sw a4,188(a5)
+cdc: 00008067  ret
+
+00000ce0 <xTaskResumeAll>:
+ce0: fe010113  addi sp,sp,-32
+ce4: 00112e23  sw ra,28(sp)
+ce8: 00812c23  sw s0,24(sp)
+cec: 00912a23  sw s1,20(sp)
+cf0: 30047073  csrci mstatus,8
+cf4: 000084b7  lui s1,0x8
+cf8: 0044a783  lw a5,4(s1) # 8004 <xCriticalNesting>
+cfc: 00008437  lui s0,0x8
+d00: 05c40413  addi s0,s0,92 # 805c <pxReadyTasksLists>
+d04: 0bc42703  lw a4,188(s0)
+d08: 00178793  addi a5,a5,1
+d0c: 00f4a223  sw a5,4(s1)
+d10: 14070663  beqz a4,e5c <xTaskResumeAll+0x17c>
+d14: 0bc42783  lw a5,188(s0)
+d18: fff78793  addi a5,a5,-1
+d1c: 0af42e23  sw a5,188(s0)
+d20: 0bc42783  lw a5,188(s0)
+d24: 10079263  bnez a5,e28 <xTaskResumeAll+0x148>
+d28: 07042783  lw a5,112(s0)
+d2c: 0e078e63  beqz a5,e28 <xTaskResumeAll+0x148>
+d30: 09c42783  lw a5,156(s0)
+d34: 01212823  sw s2,16(sp)
+d38: 14078c63  beqz a5,e90 <xTaskResumeAll+0x1b0>
+d3c: 00100e13  li t3,1
+d40: 0a40006f  j de4 <xTaskResumeAll+0x104>
+d44: 00072683  lw a3,0(a4)
+d48: 0207a423  sw zero,40(a5)
+d4c: fff68693  addi a3,a3,-1
+d50: 00d72023  sw a3,0(a4)
+d54: 0147a603  lw a2,20(a5)
+d58: 0087a683  lw a3,8(a5)
+d5c: 00c7a703  lw a4,12(a5)
+d60: 00462583  lw a1,4(a2)
+d64: 00478513  addi a0,a5,4
+d68: 00e6a423  sw a4,8(a3)
+d6c: 00d72223  sw a3,4(a4)
+d70: 0ea58263  beq a1,a0,e54 <xTaskResumeAll+0x174>
+d74: 02c7a683  lw a3,44(a5)
+d78: 06042303  lw t1,96(s0)
+d7c: 00062803  lw a6,0(a2)
+d80: 00269713  slli a4,a3,0x2
+d84: 00d70733  add a4,a4,a3
+d88: 00271713  slli a4,a4,0x2
+d8c: 00e40733  add a4,s0,a4
+d90: 00472583  lw a1,4(a4)
+d94: 00de18b3  sll a7,t3,a3
+d98: 0068e8b3  or a7,a7,t1
+d9c: 0085a303  lw t1,8(a1)
+da0: fff80813  addi a6,a6,-1
+da4: 07142023  sw a7,96(s0)
+da8: 01062023  sw a6,0(a2)
+dac: 05c42803  lw a6,92(s0)
+db0: 00072603  lw a2,0(a4)
+db4: 00b7a423  sw a1,8(a5)
+db8: 0067a623  sw t1,12(a5)
+dbc: 00a32223  sw a0,4(t1)
+dc0: 00a5a423  sw a0,8(a1)
+dc4: 02c82583  lw a1,44(a6)
+dc8: 00e7aa23  sw a4,20(a5)
+dcc: 00160793  addi a5,a2,1
+dd0: 00f72023  sw a5,0(a4)
+dd4: 00d5f463  bgeu a1,a3,ddc <xTaskResumeAll+0xfc>
+dd8: 07c42623  sw t3,108(s0)
+ddc: 09c42783  lw a5,156(s0)
+de0: 08078a63  beqz a5,e74 <xTaskResumeAll+0x194>
+de4: 0a842783  lw a5,168(s0)
+de8: 00c7a783  lw a5,12(a5)
+dec: 0287a703  lw a4,40(a5)
+df0: 01c7a603  lw a2,28(a5)
+df4: 0207a683  lw a3,32(a5)
+df8: 00472503  lw a0,4(a4)
+dfc: 01878593  addi a1,a5,24
+e00: 00d62423  sw a3,8(a2)
+e04: 00c6a223  sw a2,4(a3)
+e08: f2b51ee3  bne a0,a1,d44 <xTaskResumeAll+0x64>
+e0c: 00d72223  sw a3,4(a4)
+e10: f35ff06f  j d44 <xTaskResumeAll+0x64>
+e14: 00c12983  lw s3,12(sp)
+e18: 0c042023  sw zero,192(s0)
+e1c: 06c42783  lw a5,108(s0)
+e20: 0a079863  bnez a5,ed0 <xTaskResumeAll+0x1f0>
+e24: 01012903  lw s2,16(sp)
+e28: 00000513  li a0,0
+e2c: 0044a783  lw a5,4(s1)
+e30: fff78793  addi a5,a5,-1
+e34: 00f4a223  sw a5,4(s1)
+e38: 00079463  bnez a5,e40 <xTaskResumeAll+0x160>
+e3c: 30046073  csrsi mstatus,8
+e40: 01c12083  lw ra,28(sp)
+e44: 01812403  lw s0,24(sp)
+e48: 01412483  lw s1,20(sp)
+e4c: 02010113  addi sp,sp,32
+e50: 00008067  ret
+e54: 00e62223  sw a4,4(a2)
+e58: f1dff06f  j d74 <xTaskResumeAll+0x94>
+e5c: 000015b7  lui a1,0x1
+e60: 00005537  lui a0,0x5
+e64: fc158593  addi a1,a1,-63 # fc1 <xTaskDelayUntil+0xd1>
+e68: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+e6c: b48ff0ef  jal 1b4 <rtos_failed>
+e70: ea5ff06f  j d14 <xTaskResumeAll+0x34>
+e74: 05442783  lw a5,84(s0)
+e78: 0007a783  lw a5,0(a5)
+e7c: 06078463  beqz a5,ee4 <xTaskResumeAll+0x204>
+e80: 05442783  lw a5,84(s0)
+e84: 00c7a783  lw a5,12(a5)
+e88: 0007a783  lw a5,0(a5)
+e8c: 06f42223  sw a5,100(s0)
+e90: 0c042903  lw s2,192(s0)
+e94: f80904e3  beqz s2,e1c <xTaskResumeAll+0x13c>
+e98: 01312623  sw s3,12(sp)
+e9c: 00100993  li s3,1
+ea0: 0180006f  j eb8 <xTaskResumeAll+0x1d8>
+ea4: 8b9ff0ef  jal 75c <xTaskIncrementTick.part.0>
+ea8: 00050463  beqz a0,eb0 <xTaskResumeAll+0x1d0>
+eac: 07342623  sw s3,108(s0)
+eb0: fff90913  addi s2,s2,-1
+eb4: f60900e3  beqz s2,e14 <xTaskResumeAll+0x134>
+eb8: 0bc42783  lw a5,188(s0)
+ebc: fe0784e3  beqz a5,ea4 <xTaskResumeAll+0x1c4>
+ec0: 0c042783  lw a5,192(s0)
+ec4: 00178793  addi a5,a5,1
+ec8: 0cf42023  sw a5,192(s0)
+ecc: fe5ff06f  j eb0 <xTaskResumeAll+0x1d0>
+ed0: 05c42783  lw a5,92(s0)
+ed4: 00000073  ecall
+ed8: 00100513  li a0,1
+edc: 01012903  lw s2,16(sp)
+ee0: f4dff06f  j e2c <xTaskResumeAll+0x14c>
+ee4: fff00793  li a5,-1
+ee8: 06f42223  sw a5,100(s0)
+eec: fa5ff06f  j e90 <xTaskResumeAll+0x1b0>
+
+00000ef0 <xTaskDelayUntil>:
+ef0: ff010113  addi sp,sp,-16
+ef4: 00812423  sw s0,8(sp)
+ef8: 00912223  sw s1,4(sp)
+efc: 00112623  sw ra,12(sp)
+f00: 01212023  sw s2,0(sp)
+f04: 00050493  mv s1,a0
+f08: 00058413  mv s0,a1
+f0c: 0a050c63  beqz a0,fc4 <xTaskDelayUntil+0xd4>
+f10: 08040e63  beqz s0,fac <xTaskDelayUntil+0xbc>
+f14: 000087b7  lui a5,0x8
+f18: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+f1c: 0bc7a703  lw a4,188(a5)
+f20: 00170713  addi a4,a4,1
+f24: 0ae7ae23  sw a4,188(a5)
+f28: 0507a903  lw s2,80(a5)
+f2c: 0bc7a703  lw a4,188(a5)
+f30: 00100793  li a5,1
+f34: 00f70c63  beq a4,a5,f4c <xTaskDelayUntil+0x5c>
+f38: 000015b7  lui a1,0x1
+f3c: 00005537  lui a0,0x5
+f40: 94f58593  addi a1,a1,-1713 # 94f <xTaskIncrementTick.part.0+0x1f3>
+f44: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+f48: a6cff0ef  jal 1b4 <rtos_failed>
+f4c: 0004a783  lw a5,0(s1)
+f50: 00878433  add s0,a5,s0
+f54: 00f43733  sltu a4,s0,a5
+f58: 02f97c63  bgeu s2,a5,f90 <xTaskDelayUntil+0xa0>
+f5c: 02071c63  bnez a4,f94 <xTaskDelayUntil+0xa4>
+f60: 0084a023  sw s0,0(s1)
+f64: 00000413  li s0,0
+f68: d79ff0ef  jal ce0 <xTaskResumeAll>
+f6c: 00051463  bnez a0,f74 <xTaskDelayUntil+0x84>
+f70: 00000073  ecall
+f74: 00c12083  lw ra,12(sp)
+f78: 00040513  mv a0,s0
+f7c: 00812403  lw s0,8(sp)
+f80: 00412483  lw s1,4(sp)
+f84: 00012903  lw s2,0(sp)
+f88: 01010113  addi sp,sp,16
+f8c: 00008067  ret
+f90: 00071463  bnez a4,f98 <xTaskDelayUntil+0xa8>
+f94: fc8976e3  bgeu s2,s0,f60 <xTaskDelayUntil+0x70>
+f98: 0084a023  sw s0,0(s1)
+f9c: 41240533  sub a0,s0,s2
+fa0: ee4ff0ef  jal 684 <prvAddCurrentTaskToDelayedList.isra.0>
+fa4: 00100413  li s0,1
+fa8: fc1ff06f  j f68 <xTaskDelayUntil+0x78>
+fac: 000015b7  lui a1,0x1
+fb0: 00005537  lui a0,0x5
+fb4: 94758593  addi a1,a1,-1721 # 947 <xTaskIncrementTick.part.0+0x1eb>
+fb8: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+fbc: 9f8ff0ef  jal 1b4 <rtos_failed>
+fc0: f55ff06f  j f14 <xTaskDelayUntil+0x24>
+fc4: 000015b7  lui a1,0x1
+fc8: 00005537  lui a0,0x5
+fcc: 94658593  addi a1,a1,-1722 # 946 <xTaskIncrementTick.part.0+0x1ea>
+fd0: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+fd4: 9e0ff0ef  jal 1b4 <rtos_failed>
+fd8: f39ff06f  j f10 <xTaskDelayUntil+0x20>
+
+00000fdc <vTaskDelay>:
+fdc: 00051663  bnez a0,fe8 <vTaskDelay+0xc>
+fe0: 00000073  ecall
+fe4: 00008067  ret
+fe8: 000087b7  lui a5,0x8
+fec: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+ff0: 0bc7a703  lw a4,188(a5)
+ff4: ff010113  addi sp,sp,-16
+ff8: 00812423  sw s0,8(sp)
+ffc: 00112623  sw ra,12(sp)
+1000: 00170713  addi a4,a4,1
+1004: 00050413  mv s0,a0
+1008: 0ae7ae23  sw a4,188(a5)
+100c: 0bc7a703  lw a4,188(a5)
+1010: 00100793  li a5,1
+1014: 02f71463  bne a4,a5,103c <vTaskDelay+0x60>
+1018: 00040513  mv a0,s0
+101c: e68ff0ef  jal 684 <prvAddCurrentTaskToDelayedList.isra.0>
+1020: cc1ff0ef  jal ce0 <xTaskResumeAll>
+1024: 00051463  bnez a0,102c <vTaskDelay+0x50>
+1028: 00000073  ecall
+102c: 00c12083  lw ra,12(sp)
+1030: 00812403  lw s0,8(sp)
+1034: 01010113  addi sp,sp,16
+1038: 00008067  ret
+103c: 000015b7  lui a1,0x1
+1040: 00005537  lui a0,0x5
+1044: 9a558593  addi a1,a1,-1627 # 9a5 <xTaskCreate+0x51>
+1048: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+104c: 968ff0ef  jal 1b4 <rtos_failed>
+1050: 00040513  mv a0,s0
+1054: e30ff0ef  jal 684 <prvAddCurrentTaskToDelayedList.isra.0>
+1058: c89ff0ef  jal ce0 <xTaskResumeAll>
+105c: fc0506e3  beqz a0,1028 <vTaskDelay+0x4c>
+1060: fcdff06f  j 102c <vTaskDelay+0x50>
+
+00001064 <xTaskGetTickCount>:
+1064: 000087b7  lui a5,0x8
+1068: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+106c: 0507a503  lw a0,80(a5)
+1070: 00008067  ret
+
+00001074 <xTaskGetTickCountFromISR>:
+1074: 000087b7  lui a5,0x8
+1078: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+107c: 0507a503  lw a0,80(a5)
+1080: 00008067  ret
+
+00001084 <uxTaskGetNumberOfTasks>:
+1084: 000087b7  lui a5,0x8
+1088: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+108c: 0707a503  lw a0,112(a5)
+1090: 00008067  ret
+
+00001094 <pcTaskGetName>:
+1094: ff010113  addi sp,sp,-16
+1098: 00812423  sw s0,8(sp)
+109c: 00112623  sw ra,12(sp)
+10a0: 00050413  mv s0,a0
+10a4: 00050c63  beqz a0,10bc <pcTaskGetName+0x28>
+10a8: 00c12083  lw ra,12(sp)
+10ac: 03440513  addi a0,s0,52
+10b0: 00812403  lw s0,8(sp)
+10b4: 01010113  addi sp,sp,16
+10b8: 00008067  ret
+10bc: 000087b7  lui a5,0x8
+10c0: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+10c4: 05c7a403  lw s0,92(a5)
+10c8: fe0410e3  bnez s0,10a8 <pcTaskGetName+0x14>
+10cc: 000015b7  lui a1,0x1
+10d0: 00005537  lui a0,0x5
+10d4: 08b58593  addi a1,a1,139 # 108b <uxTaskGetNumberOfTasks+0x7>
+10d8: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+10dc: 8d8ff0ef  jal 1b4 <rtos_failed>
+10e0: fc9ff06f  j 10a8 <pcTaskGetName+0x14>
+
+000010e4 <xTaskCatchUpTicks>:
+10e4: ff010113  addi sp,sp,-16
+10e8: 00812423  sw s0,8(sp)
+10ec: 00008437  lui s0,0x8
+10f0: 05c40413  addi s0,s0,92 # 805c <pxReadyTasksLists>
+10f4: 0bc42783  lw a5,188(s0)
+10f8: 00912223  sw s1,4(sp)
+10fc: 00112623  sw ra,12(sp)
+1100: 00050493  mv s1,a0
+1104: 04079263  bnez a5,1148 <xTaskCatchUpTicks+0x64>
+1108: 0bc42783  lw a5,188(s0)
+110c: 00178793  addi a5,a5,1
+1110: 0af42e23  sw a5,188(s0)
+1114: 30047073  csrci mstatus,8
+1118: 0c042783  lw a5,192(s0)
+111c: 00008737  lui a4,0x8
+1120: 00472703  lw a4,4(a4) # 8004 <xCriticalNesting>
+1124: 00978533  add a0,a5,s1
+1128: 0ca42023  sw a0,192(s0)
+112c: 00071463  bnez a4,1134 <xTaskCatchUpTicks+0x50>
+1130: 30046073  csrsi mstatus,8
+1134: 00812403  lw s0,8(sp)
+1138: 00c12083  lw ra,12(sp)
+113c: 00412483  lw s1,4(sp)
+1140: 01010113  addi sp,sp,16
+1144: b9dff06f  j ce0 <xTaskResumeAll>
+1148: 000015b7  lui a1,0x1
+114c: 00005537  lui a0,0x5
+1150: 20158593  addi a1,a1,513 # 1201 <vTaskSwitchContext+0x79>
+1154: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1158: 85cff0ef  jal 1b4 <rtos_failed>
+115c: fadff06f  j 1108 <xTaskCatchUpTicks+0x24>
+
+00001160 <xTaskIncrementTick>:
+1160: 000087b7  lui a5,0x8
+1164: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+1168: 0bc7a703  lw a4,188(a5)
+116c: 00071463  bnez a4,1174 <xTaskIncrementTick+0x14>
+1170: decff06f  j 75c <xTaskIncrementTick.part.0>
+1174: 0c07a703  lw a4,192(a5)
+1178: 00000513  li a0,0
+117c: 00170713  addi a4,a4,1
+1180: 0ce7a023  sw a4,192(a5)
+1184: 00008067  ret
+
+00001188 <vTaskSwitchContext>:
+1188: ff010113  addi sp,sp,-16
+118c: 00812423  sw s0,8(sp)
+1190: 00008437  lui s0,0x8
+1194: 05c40413  addi s0,s0,92 # 805c <pxReadyTasksLists>
+1198: 0bc42783  lw a5,188(s0)
+119c: 00112623  sw ra,12(sp)
+11a0: 00078e63  beqz a5,11bc <vTaskSwitchContext+0x34>
+11a4: 00100793  li a5,1
+11a8: 00c12083  lw ra,12(sp)
+11ac: 06f42623  sw a5,108(s0)
+11b0: 00812403  lw s0,8(sp)
+11b4: 01010113  addi sp,sp,16
+11b8: 00008067  ret
+11bc: 00912223  sw s1,4(sp)
+11c0: 01212023  sw s2,0(sp)
+11c4: 06042623  sw zero,108(s0)
+11c8: 05c42683  lw a3,92(s0)
+11cc: 05c42703  lw a4,92(s0)
+11d0: 05c42783  lw a5,92(s0)
+11d4: 0306a683  lw a3,48(a3)
+11d8: 00072703  lw a4,0(a4)
+11dc: 0307a783  lw a5,48(a5)
+11e0: 00e7fa63  bgeu a5,a4,11f4 <vTaskSwitchContext+0x6c>
+11e4: 0006a703  lw a4,0(a3)
+11e8: a5a5a7b7  lui a5,0xa5a5a
+11ec: 5a578793  addi a5,a5,1445 # a5a5a5a5 <_stack_top+0xa5a4a5a5>
+11f0: 0af70463  beq a4,a5,1298 <vTaskSwitchContext+0x110>
+11f4: 05c42583  lw a1,92(s0)
+11f8: 05c42503  lw a0,92(s0)
+11fc: 03458593  addi a1,a1,52
+1200: fe5fe0ef  jal 1e4 <vApplicationStackOverflowHook>
+1204: 06042503  lw a0,96(s0)
+1208: 01f00913  li s2,31
+120c: 1d9030ef  jal 4be4 <__clzsi2>
+1210: 40a90933  sub s2,s2,a0
+1214: 00291493  slli s1,s2,0x2
+1218: 012487b3  add a5,s1,s2
+121c: 00279793  slli a5,a5,0x2
+1220: 00f407b3  add a5,s0,a5
+1224: 0007a783  lw a5,0(a5)
+1228: 04078663  beqz a5,1274 <vTaskSwitchContext+0xec>
+122c: 012484b3  add s1,s1,s2
+1230: 00249493  slli s1,s1,0x2
+1234: 00940733  add a4,s0,s1
+1238: 00472783  lw a5,4(a4)
+123c: 00848493  addi s1,s1,8
+1240: 009404b3  add s1,s0,s1
+1244: 0047a783  lw a5,4(a5)
+1248: 00f72223  sw a5,4(a4)
+124c: 04978063  beq a5,s1,128c <vTaskSwitchContext+0x104>
+1250: 00c7a783  lw a5,12(a5)
+1254: 00c12083  lw ra,12(sp)
+1258: 00412483  lw s1,4(sp)
+125c: 04f42e23  sw a5,92(s0)
+1260: 05c42783  lw a5,92(s0)
+1264: 00812403  lw s0,8(sp)
+1268: 00012903  lw s2,0(sp)
+126c: 01010113  addi sp,sp,16
+1270: 00008067  ret
+1274: 000015b7  lui a1,0x1
+1278: 00005537  lui a0,0x5
+127c: 42f58593  addi a1,a1,1071 # 142f <xTaskRemoveFromEventList+0x3b>
+1280: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1284: f31fe0ef  jal 1b4 <rtos_failed>
+1288: fa5ff06f  j 122c <vTaskSwitchContext+0xa4>
+128c: 00c72783  lw a5,12(a4)
+1290: 00f72223  sw a5,4(a4)
+1294: fbdff06f  j 1250 <vTaskSwitchContext+0xc8>
+1298: 0046a783  lw a5,4(a3)
+129c: f4e79ce3  bne a5,a4,11f4 <vTaskSwitchContext+0x6c>
+12a0: 0086a703  lw a4,8(a3)
+12a4: f4f718e3  bne a4,a5,11f4 <vTaskSwitchContext+0x6c>
+12a8: 00c6a783  lw a5,12(a3)
+12ac: f4e794e3  bne a5,a4,11f4 <vTaskSwitchContext+0x6c>
+12b0: f55ff06f  j 1204 <vTaskSwitchContext+0x7c>
+
+000012b4 <vTaskPlaceOnEventList>:
+12b4: ff010113  addi sp,sp,-16
+12b8: 00812423  sw s0,8(sp)
+12bc: 00912223  sw s1,4(sp)
+12c0: 00112623  sw ra,12(sp)
+12c4: 00050413  mv s0,a0
+12c8: 00058493  mv s1,a1
+12cc: 02050a63  beqz a0,1300 <vTaskPlaceOnEventList+0x4c>
+12d0: 000087b7  lui a5,0x8
+12d4: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+12d8: 05c7a583  lw a1,92(a5)
+12dc: 00040513  mv a0,s0
+12e0: 01858593  addi a1,a1,24
+12e4: 5f0020ef  jal 38d4 <vListInsert>
+12e8: 00812403  lw s0,8(sp)
+12ec: 00c12083  lw ra,12(sp)
+12f0: 00048513  mv a0,s1
+12f4: 00412483  lw s1,4(sp)
+12f8: 01010113  addi sp,sp,16
+12fc: b88ff06f  j 684 <prvAddCurrentTaskToDelayedList.isra.0>
+1300: 000015b7  lui a1,0x1
+1304: 00005537  lui a0,0x5
+1308: 4b558593  addi a1,a1,1205 # 14b5 <xTaskRemoveFromEventList+0xc1>
+130c: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1310: ea5fe0ef  jal 1b4 <rtos_failed>
+1314: fbdff06f  j 12d0 <vTaskPlaceOnEventList+0x1c>
+
+00001318 <vTaskPlaceOnUnorderedEventList>:
+1318: fe010113  addi sp,sp,-32
+131c: 00912a23  sw s1,20(sp)
+1320: 01212823  sw s2,16(sp)
+1324: 01312623  sw s3,12(sp)
+1328: 00112e23  sw ra,28(sp)
+132c: 00812c23  sw s0,24(sp)
+1330: 00050493  mv s1,a0
+1334: 00058913  mv s2,a1
+1338: 00060993  mv s3,a2
+133c: 0a050063  beqz a0,13dc <vTaskPlaceOnUnorderedEventList+0xc4>
+1340: 00008437  lui s0,0x8
+1344: 05c40413  addi s0,s0,92 # 805c <pxReadyTasksLists>
+1348: 0bc42783  lw a5,188(s0)
+134c: 06078c63  beqz a5,13c4 <vTaskPlaceOnUnorderedEventList+0xac>
+1350: 0044a703  lw a4,4(s1)
+1354: 05c42683  lw a3,92(s0)
+1358: 80000637  lui a2,0x80000
+135c: 05c42503  lw a0,92(s0)
+1360: 00872583  lw a1,8(a4)
+1364: 05c42783  lw a5,92(s0)
+1368: 00c96933  or s2,s2,a2
+136c: 05c42603  lw a2,92(s0)
+1370: 0126ac23  sw s2,24(a3)
+1374: 05c42683  lw a3,92(s0)
+1378: 00e52e23  sw a4,28(a0)
+137c: 02b7a023  sw a1,32(a5)
+1380: 05c42503  lw a0,92(s0)
+1384: 0004a783  lw a5,0(s1)
+1388: 01860613  addi a2,a2,24 # 80000018 <_stack_top+0x7fff0018>
+138c: 00c5a223  sw a2,4(a1)
+1390: 01868693  addi a3,a3,24
+1394: 00d72423  sw a3,8(a4)
+1398: 02952423  sw s1,40(a0)
+139c: 01812403  lw s0,24(sp)
+13a0: 00178793  addi a5,a5,1
+13a4: 01c12083  lw ra,28(sp)
+13a8: 01012903  lw s2,16(sp)
+13ac: 00f4a023  sw a5,0(s1)
+13b0: 00098513  mv a0,s3
+13b4: 01412483  lw s1,20(sp)
+13b8: 00c12983  lw s3,12(sp)
+13bc: 02010113  addi sp,sp,32
+13c0: ac4ff06f  j 684 <prvAddCurrentTaskToDelayedList.isra.0>
+13c4: 000015b7  lui a1,0x1
+13c8: 00005537  lui a0,0x5
+13cc: 4d758593  addi a1,a1,1239 # 14d7 <xTaskRemoveFromEventList+0xe3>
+13d0: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+13d4: de1fe0ef  jal 1b4 <rtos_failed>
+13d8: f79ff06f  j 1350 <vTaskPlaceOnUnorderedEventList+0x38>
+13dc: 000015b7  lui a1,0x1
+13e0: 00005537  lui a0,0x5
+13e4: 4d358593  addi a1,a1,1235 # 14d3 <xTaskRemoveFromEventList+0xdf>
+13e8: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+13ec: dc9fe0ef  jal 1b4 <rtos_failed>
+13f0: f51ff06f  j 1340 <vTaskPlaceOnUnorderedEventList+0x28>
+
+000013f4 <xTaskRemoveFromEventList>:
+13f4: 00c52783  lw a5,12(a0)
+13f8: ff010113  addi sp,sp,-16
+13fc: 00812423  sw s0,8(sp)
+1400: 00c7a403  lw s0,12(a5)
+1404: 00112623  sw ra,12(sp)
+1408: 12040663  beqz s0,1534 <xTaskRemoveFromEventList+0x140>
+140c: 02842703  lw a4,40(s0)
+1410: 01c42683  lw a3,28(s0)
+1414: 02042783  lw a5,32(s0)
+1418: 00472583  lw a1,4(a4)
+141c: 01840613  addi a2,s0,24
+1420: 00f6a423  sw a5,8(a3)
+1424: 00d7a223  sw a3,4(a5)
+1428: 0ec58e63  beq a1,a2,1524 <xTaskRemoveFromEventList+0x130>
+142c: 00072683  lw a3,0(a4)
+1430: 000087b7  lui a5,0x8
+1434: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+1438: 0bc7a583  lw a1,188(a5)
+143c: fff68693  addi a3,a3,-1
+1440: 02042423  sw zero,40(s0)
+1444: 00d72023  sw a3,0(a4)
+1448: 02c42683  lw a3,44(s0)
+144c: 0a059463  bnez a1,14f4 <xTaskRemoveFromEventList+0x100>
+1450: 01442603  lw a2,20(s0)
+1454: 00842583  lw a1,8(s0)
+1458: 00c42703  lw a4,12(s0)
+145c: 00462503  lw a0,4(a2)
+1460: 00440813  addi a6,s0,4
+1464: 00e5a423  sw a4,8(a1)
+1468: 00b72223  sw a1,4(a4)
+146c: 0d050063  beq a0,a6,152c <xTaskRemoveFromEventList+0x138>
+1470: 00269713  slli a4,a3,0x2
+1474: 00d70733  add a4,a4,a3
+1478: 00271713  slli a4,a4,0x2
+147c: 00e78733  add a4,a5,a4
+1480: 00472503  lw a0,4(a4)
+1484: 00062583  lw a1,0(a2)
+1488: 0607a303  lw t1,96(a5)
+148c: 00852883  lw a7,8(a0)
+1490: fff58593  addi a1,a1,-1
+1494: 00b62023  sw a1,0(a2)
+1498: 00072583  lw a1,0(a4)
+149c: 00a42423  sw a0,8(s0)
+14a0: 01142623  sw a7,12(s0)
+14a4: 0108a223  sw a6,4(a7)
+14a8: 00100613  li a2,1
+14ac: 01052423  sw a6,8(a0)
+14b0: 00d61633  sll a2,a2,a3
+14b4: 00666633  or a2,a2,t1
+14b8: 00e42a23  sw a4,20(s0)
+14bc: 00158593  addi a1,a1,1
+14c0: 06c7a023  sw a2,96(a5)
+14c4: 00b72023  sw a1,0(a4)
+14c8: 05c7a703  lw a4,92(a5)
+14cc: 00000513  li a0,0
+14d0: 02c72703  lw a4,44(a4)
+14d4: 00d77863  bgeu a4,a3,14e4 <xTaskRemoveFromEventList+0xf0>
+14d8: 00100713  li a4,1
+14dc: 06e7a623  sw a4,108(a5)
+14e0: 00100513  li a0,1
+14e4: 00c12083  lw ra,12(sp)
+14e8: 00812403  lw s0,8(sp)
+14ec: 01010113  addi sp,sp,16
+14f0: 00008067  ret
+14f4: 0a07a583  lw a1,160(a5)
+14f8: 09c7a703  lw a4,156(a5)
+14fc: 09c78813  addi a6,a5,156
+1500: 0085a503  lw a0,8(a1)
+1504: 00b42e23  sw a1,28(s0)
+1508: 00170713  addi a4,a4,1
+150c: 02a42023  sw a0,32(s0)
+1510: 00c52223  sw a2,4(a0)
+1514: 00c5a423  sw a2,8(a1)
+1518: 03042423  sw a6,40(s0)
+151c: 08e7ae23  sw a4,156(a5)
+1520: fa9ff06f  j 14c8 <xTaskRemoveFromEventList+0xd4>
+1524: 00f72223  sw a5,4(a4)
+1528: f05ff06f  j 142c <xTaskRemoveFromEventList+0x38>
+152c: 00e62223  sw a4,4(a2)
+1530: f41ff06f  j 1470 <xTaskRemoveFromEventList+0x7c>
+1534: 000015b7  lui a1,0x1
+1538: 00005537  lui a0,0x5
+153c: 52a58593  addi a1,a1,1322 # 152a <xTaskRemoveFromEventList+0x136>
+1540: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1544: c71fe0ef  jal 1b4 <rtos_failed>
+1548: ec5ff06f  j 140c <xTaskRemoveFromEventList+0x18>
+
+0000154c <vTaskRemoveFromUnorderedEventList>:
+154c: fe010113  addi sp,sp,-32
+1550: 01212823  sw s2,16(sp)
+1554: 00008937  lui s2,0x8
+1558: 05c90913  addi s2,s2,92 # 805c <pxReadyTasksLists>
+155c: 0bc92783  lw a5,188(s2)
+1560: 00912a23  sw s1,20(sp)
+1564: 01312623  sw s3,12(sp)
+1568: 00112e23  sw ra,28(sp)
+156c: 00812c23  sw s0,24(sp)
+1570: 00050493  mv s1,a0
+1574: 00058993  mv s3,a1
+1578: 0e078663  beqz a5,1664 <vTaskRemoveFromUnorderedEventList+0x118>
+157c: 800007b7  lui a5,0x80000
+1580: 00c4a403  lw s0,12(s1)
+1584: 00f9e9b3  or s3,s3,a5
+1588: 0134a023  sw s3,0(s1)
+158c: 10040063  beqz s0,168c <vTaskRemoveFromUnorderedEventList+0x140>
+1590: 0104a783  lw a5,16(s1)
+1594: 0044a683  lw a3,4(s1)
+1598: 0084a703  lw a4,8(s1)
+159c: 0047a603  lw a2,4(a5) # 80000004 <_stack_top+0x7fff0004>
+15a0: 00e6a423  sw a4,8(a3)
+15a4: 00d72223  sw a3,4(a4)
+15a8: 10960a63  beq a2,s1,16bc <vTaskRemoveFromUnorderedEventList+0x170>
+15ac: 0007a703  lw a4,0(a5)
+15b0: 0004a823  sw zero,16(s1)
+15b4: 01442683  lw a3,20(s0)
+15b8: 00842583  lw a1,8(s0)
+15bc: 00c42603  lw a2,12(s0)
+15c0: fff70713  addi a4,a4,-1
+15c4: 00e7a023  sw a4,0(a5)
+15c8: 0046a783  lw a5,4(a3)
+15cc: 00c5a423  sw a2,8(a1)
+15d0: 00b62223  sw a1,4(a2)
+15d4: 00440593  addi a1,s0,4
+15d8: 0eb78663  beq a5,a1,16c4 <vTaskRemoveFromUnorderedEventList+0x178>
+15dc: 02c42703  lw a4,44(s0)
+15e0: 06092e03  lw t3,96(s2)
+15e4: 0006a503  lw a0,0(a3)
+15e8: 00271793  slli a5,a4,0x2
+15ec: 00e787b3  add a5,a5,a4
+15f0: 00279793  slli a5,a5,0x2
+15f4: 00f907b3  add a5,s2,a5
+15f8: 0047a603  lw a2,4(a5)
+15fc: 00100313  li t1,1
+1600: 00e31833  sll a6,t1,a4
+1604: 00862883  lw a7,8(a2)
+1608: 01c86833  or a6,a6,t3
+160c: fff50513  addi a0,a0,-1
+1610: 07092023  sw a6,96(s2)
+1614: 00a6a023  sw a0,0(a3)
+1618: 05c92503  lw a0,92(s2)
+161c: 0007a683  lw a3,0(a5)
+1620: 00c42423  sw a2,8(s0)
+1624: 01142623  sw a7,12(s0)
+1628: 00b8a223  sw a1,4(a7)
+162c: 00b62423  sw a1,8(a2)
+1630: 02c52603  lw a2,44(a0)
+1634: 00168693  addi a3,a3,1
+1638: 00f42a23  sw a5,20(s0)
+163c: 00d7a023  sw a3,0(a5)
+1640: 00e67463  bgeu a2,a4,1648 <vTaskRemoveFromUnorderedEventList+0xfc>
+1644: 06692623  sw t1,108(s2)
+1648: 01c12083  lw ra,28(sp)
+164c: 01812403  lw s0,24(sp)
+1650: 01412483  lw s1,20(sp)
+1654: 01012903  lw s2,16(sp)
+1658: 00c12983  lw s3,12(sp)
+165c: 02010113  addi sp,sp,32
+1660: 00008067  ret
+1664: 000015b7  lui a1,0x1
+1668: 00005537  lui a0,0x5
+166c: 57858593  addi a1,a1,1400 # 1578 <vTaskRemoveFromUnorderedEventList+0x2c>
+1670: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1674: b41fe0ef  jal 1b4 <rtos_failed>
+1678: 800007b7  lui a5,0x80000
+167c: 00c4a403  lw s0,12(s1)
+1680: 00f9e9b3  or s3,s3,a5
+1684: 0134a023  sw s3,0(s1)
+1688: f00414e3  bnez s0,1590 <vTaskRemoveFromUnorderedEventList+0x44>
+168c: 000015b7  lui a1,0x1
+1690: 00005537  lui a0,0x5
+1694: 58358593  addi a1,a1,1411 # 1583 <vTaskRemoveFromUnorderedEventList+0x37>
+1698: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+169c: b19fe0ef  jal 1b4 <rtos_failed>
+16a0: 0104a783  lw a5,16(s1)
+16a4: 0044a683  lw a3,4(s1)
+16a8: 0084a703  lw a4,8(s1)
+16ac: 0047a603  lw a2,4(a5) # 80000004 <_stack_top+0x7fff0004>
+16b0: 00e6a423  sw a4,8(a3)
+16b4: 00d72223  sw a3,4(a4)
+16b8: ee961ae3  bne a2,s1,15ac <vTaskRemoveFromUnorderedEventList+0x60>
+16bc: 00e7a223  sw a4,4(a5)
+16c0: eedff06f  j 15ac <vTaskRemoveFromUnorderedEventList+0x60>
+16c4: 00c6a223  sw a2,4(a3)
+16c8: f15ff06f  j 15dc <vTaskRemoveFromUnorderedEventList+0x90>
+
+000016cc <vTaskSetTimeOutState>:
+16cc: ff010113  addi sp,sp,-16
+16d0: 00812423  sw s0,8(sp)
+16d4: 00112623  sw ra,12(sp)
+16d8: 00050413  mv s0,a0
+16dc: 04050263  beqz a0,1720 <vTaskSetTimeOutState+0x54>
+16e0: 30047073  csrci mstatus,8
+16e4: 000087b7  lui a5,0x8
+16e8: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+16ec: 0687a603  lw a2,104(a5)
+16f0: 000086b7  lui a3,0x8
+16f4: 0046a703  lw a4,4(a3) # 8004 <xCriticalNesting>
+16f8: 0507a783  lw a5,80(a5)
+16fc: 00c42023  sw a2,0(s0)
+1700: 00e6a223  sw a4,4(a3)
+1704: 00f42223  sw a5,4(s0)
+1708: 00071463  bnez a4,1710 <vTaskSetTimeOutState+0x44>
+170c: 30046073  csrsi mstatus,8
+1710: 00c12083  lw ra,12(sp)
+1714: 00812403  lw s0,8(sp)
+1718: 01010113  addi sp,sp,16
+171c: 00008067  ret
+1720: 000015b7  lui a1,0x1
+1724: 00005537  lui a0,0x5
+1728: 5bb58593  addi a1,a1,1467 # 15bb <vTaskRemoveFromUnorderedEventList+0x6f>
+172c: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1730: a85fe0ef  jal 1b4 <rtos_failed>
+1734: fadff06f  j 16e0 <vTaskSetTimeOutState+0x14>
+
+00001738 <vTaskInternalSetTimeOutState>:
+1738: 000087b7  lui a5,0x8
+173c: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+1740: 0687a703  lw a4,104(a5)
+1744: 0507a783  lw a5,80(a5)
+1748: 00e52023  sw a4,0(a0)
+174c: 00f52223  sw a5,4(a0)
+1750: 00008067  ret
+
+00001754 <xTaskCheckForTimeOut>:
+1754: ff010113  addi sp,sp,-16
+1758: 00812423  sw s0,8(sp)
+175c: 00912223  sw s1,4(sp)
+1760: 00112623  sw ra,12(sp)
+1764: 00050413  mv s0,a0
+1768: 00058493  mv s1,a1
+176c: 08050a63  beqz a0,1800 <xTaskCheckForTimeOut+0xac>
+1770: 0a048463  beqz s1,1818 <xTaskCheckForTimeOut+0xc4>
+1774: 30047073  csrci mstatus,8
+1778: 000086b7  lui a3,0x8
+177c: 0046a703  lw a4,4(a3) # 8004 <xCriticalNesting>
+1780: 000087b7  lui a5,0x8
+1784: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+1788: 0507a503  lw a0,80(a5)
+178c: 00042803  lw a6,0(s0)
+1790: 0687a603  lw a2,104(a5)
+1794: 00170593  addi a1,a4,1
+1798: 00b6a223  sw a1,4(a3)
+179c: 00442583  lw a1,4(s0)
+17a0: 02c80863  beq a6,a2,17d0 <xTaskCheckForTimeOut+0x7c>
+17a4: 02b56663  bltu a0,a1,17d0 <xTaskCheckForTimeOut+0x7c>
+17a8: 0004a023  sw zero,0(s1)
+17ac: 00100513  li a0,1
+17b0: 00e6a223  sw a4,4(a3)
+17b4: 00071463  bnez a4,17bc <xTaskCheckForTimeOut+0x68>
+17b8: 30046073  csrsi mstatus,8
+17bc: 00c12083  lw ra,12(sp)
+17c0: 00812403  lw s0,8(sp)
+17c4: 00412483  lw s1,4(sp)
+17c8: 01010113  addi sp,sp,16
+17cc: 00008067  ret
+17d0: 0004a603  lw a2,0(s1)
+17d4: 40b50833  sub a6,a0,a1
+17d8: fcc878e3  bgeu a6,a2,17a8 <xTaskCheckForTimeOut+0x54>
+17dc: 0687a803  lw a6,104(a5)
+17e0: 40a60633  sub a2,a2,a0
+17e4: 0507a783  lw a5,80(a5)
+17e8: 00b60633  add a2,a2,a1
+17ec: 00c4a023  sw a2,0(s1)
+17f0: 01042023  sw a6,0(s0)
+17f4: 00f42223  sw a5,4(s0)
+17f8: 00000513  li a0,0
+17fc: fb5ff06f  j 17b0 <xTaskCheckForTimeOut+0x5c>
+1800: 000015b7  lui a1,0x1
+1804: 00005537  lui a0,0x5
+1808: 5da58593  addi a1,a1,1498 # 15da <vTaskRemoveFromUnorderedEventList+0x8e>
+180c: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1810: 9a5fe0ef  jal 1b4 <rtos_failed>
+1814: f60490e3  bnez s1,1774 <xTaskCheckForTimeOut+0x20>
+1818: 000015b7  lui a1,0x1
+181c: 00005537  lui a0,0x5
+1820: 5db58593  addi a1,a1,1499 # 15db <vTaskRemoveFromUnorderedEventList+0x8f>
+1824: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1828: 98dfe0ef  jal 1b4 <rtos_failed>
+182c: f49ff06f  j 1774 <xTaskCheckForTimeOut+0x20>
+
+00001830 <vTaskMissedYield>:
+1830: 000087b7  lui a5,0x8
+1834: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+1838: 00100713  li a4,1
+183c: 06e7a623  sw a4,108(a5)
+1840: 00008067  ret
+
+00001844 <uxTaskGetStackHighWaterMark>:
+1844: 02050a63  beqz a0,1878 <uxTaskGetStackHighWaterMark+0x34>
+1848: 03052703  lw a4,48(a0)
+184c: 0a500793  li a5,165
+1850: 00000513  li a0,0
+1854: 00074683  lbu a3,0(a4)
+1858: 04f69a63  bne a3,a5,18ac <uxTaskGetStackHighWaterMark+0x68>
+185c: 0a500693  li a3,165
+1860: 00150513  addi a0,a0,1
+1864: 00a707b3  add a5,a4,a0
+1868: 0007c783  lbu a5,0(a5)
+186c: fed78ae3  beq a5,a3,1860 <uxTaskGetStackHighWaterMark+0x1c>
+1870: 00255513  srli a0,a0,0x2
+1874: 00008067  ret
+1878: 000087b7  lui a5,0x8
+187c: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+1880: 05c7a503  lw a0,92(a5)
+1884: fc0512e3  bnez a0,1848 <uxTaskGetStackHighWaterMark+0x4>
+1888: 000025b7  lui a1,0x2
+188c: 00005537  lui a0,0x5
+1890: ff010113  addi sp,sp,-16
+1894: 92658593  addi a1,a1,-1754 # 1926 <ulTaskGenericNotifyTake+0x1e>
+1898: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+189c: 00112623  sw ra,12(sp)
+18a0: 915fe0ef  jal 1b4 <rtos_failed>
+18a4: 03002783  lw a5,48(zero) # 30 <_start+0x30>
+18a8: 00100073  ebreak
+18ac: 00008067  ret
+
+000018b0 <xTaskGetCurrentTaskHandle>:
+18b0: 000087b7  lui a5,0x8
+18b4: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+18b8: 05c7a503  lw a0,92(a5)
+18bc: 00008067  ret
+
+000018c0 <xTaskGetCurrentTaskHandleForCore>:
+18c0: 00051a63  bnez a0,18d4 <xTaskGetCurrentTaskHandleForCore+0x14>
+18c4: 000087b7  lui a5,0x8
+18c8: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+18cc: 05c7a503  lw a0,92(a5)
+18d0: 00008067  ret
+18d4: 00000513  li a0,0
+18d8: 00008067  ret
+
+000018dc <uxTaskResetEventItemValue>:
+18dc: 000087b7  lui a5,0x8
+18e0: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+18e4: 05c7a603  lw a2,92(a5)
+18e8: 05c7a683  lw a3,92(a5)
+18ec: 05c7a703  lw a4,92(a5)
+18f0: 00400793  li a5,4
+18f4: 02c6a683  lw a3,44(a3)
+18f8: 01862503  lw a0,24(a2)
+18fc: 40d787b3  sub a5,a5,a3
+1900: 00f72c23  sw a5,24(a4)
+1904: 00008067  ret
+
+00001908 <ulTaskGenericNotifyTake>:
+1908: fe010113  addi sp,sp,-32
+190c: 01212823  sw s2,16(sp)
+1910: 01412423  sw s4,8(sp)
+1914: 01512223  sw s5,4(sp)
+1918: 00112e23  sw ra,28(sp)
+191c: 00812c23  sw s0,24(sp)
+1920: 00912a23  sw s1,20(sp)
+1924: 01312623  sw s3,12(sp)
+1928: 00050a13  mv s4,a0
+192c: 00058a93  mv s5,a1
+1930: 00060913  mv s2,a2
+1934: 0e051c63  bnez a0,1a2c <ulTaskGenericNotifyTake+0x124>
+1938: 00008437  lui s0,0x8
+193c: 05c40413  addi s0,s0,92 # 805c <pxReadyTasksLists>
+1940: 05c42783  lw a5,92(s0)
+1944: 00ca0493  addi s1,s4,12
+1948: 00249713  slli a4,s1,0x2
+194c: 00e787b3  add a5,a5,a4
+1950: 00c7a783  lw a5,12(a5)
+1954: 00079463  bnez a5,195c <ulTaskGenericNotifyTake+0x54>
+1958: 06091e63  bnez s2,19d4 <ulTaskGenericNotifyTake+0xcc>
+195c: 000089b7  lui s3,0x8
+1960: 30047073  csrci mstatus,8
+1964: 05c42783  lw a5,92(s0)
+1968: 00249493  slli s1,s1,0x2
+196c: 0049a703  lw a4,4(s3) # 8004 <xCriticalNesting>
+1970: 009787b3  add a5,a5,s1
+1974: 00c7a503  lw a0,12(a5)
+1978: 00050a63  beqz a0,198c <ulTaskGenericNotifyTake+0x84>
+197c: 05c42783  lw a5,92(s0)
+1980: 040a8263  beqz s5,19c4 <ulTaskGenericNotifyTake+0xbc>
+1984: 009787b3  add a5,a5,s1
+1988: 0007a623  sw zero,12(a5)
+198c: 05c42783  lw a5,92(s0)
+1990: 014787b3  add a5,a5,s4
+1994: 04078023  sb zero,64(a5)
+1998: 00071463  bnez a4,19a0 <ulTaskGenericNotifyTake+0x98>
+199c: 30046073  csrsi mstatus,8
+19a0: 01c12083  lw ra,28(sp)
+19a4: 01812403  lw s0,24(sp)
+19a8: 01412483  lw s1,20(sp)
+19ac: 01012903  lw s2,16(sp)
+19b0: 00c12983  lw s3,12(sp)
+19b4: 00812a03  lw s4,8(sp)
+19b8: 00412a83  lw s5,4(sp)
+19bc: 02010113  addi sp,sp,32
+19c0: 00008067  ret
+19c4: fff50693  addi a3,a0,-1
+19c8: 009787b3  add a5,a5,s1
+19cc: 00d7a623  sw a3,12(a5)
+19d0: fbdff06f  j 198c <ulTaskGenericNotifyTake+0x84>
+19d4: 0bc42783  lw a5,188(s0)
+19d8: 00178793  addi a5,a5,1
+19dc: 0af42e23  sw a5,188(s0)
+19e0: 30047073  csrci mstatus,8
+19e4: 05c42783  lw a5,92(s0)
+19e8: 000089b7  lui s3,0x8
+19ec: 0049a683  lw a3,4(s3) # 8004 <xCriticalNesting>
+19f0: 00e787b3  add a5,a5,a4
+19f4: 00c7a783  lw a5,12(a5)
+19f8: 04079663  bnez a5,1a44 <ulTaskGenericNotifyTake+0x13c>
+19fc: 05c42783  lw a5,92(s0)
+1a00: 00100713  li a4,1
+1a04: 014787b3  add a5,a5,s4
+1a08: 04e78023  sb a4,64(a5)
+1a0c: 00069463  bnez a3,1a14 <ulTaskGenericNotifyTake+0x10c>
+1a10: 30046073  csrsi mstatus,8
+1a14: 00090513  mv a0,s2
+1a18: c6dfe0ef  jal 684 <prvAddCurrentTaskToDelayedList.isra.0>
+1a1c: ac4ff0ef  jal ce0 <xTaskResumeAll>
+1a20: f40510e3  bnez a0,1960 <ulTaskGenericNotifyTake+0x58>
+1a24: 00000073  ecall
+1a28: f39ff06f  j 1960 <ulTaskGenericNotifyTake+0x58>
+1a2c: 000025b7  lui a1,0x2
+1a30: 00005537  lui a0,0x5
+1a34: e1458593  addi a1,a1,-492 # 1e14 <xTaskGenericNotify+0x214>
+1a38: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1a3c: f78fe0ef  jal 1b4 <rtos_failed>
+1a40: ef9ff06f  j 1938 <ulTaskGenericNotifyTake+0x30>
+1a44: 00068663  beqz a3,1a50 <ulTaskGenericNotifyTake+0x148>
+1a48: a98ff0ef  jal ce0 <xTaskResumeAll>
+1a4c: f15ff06f  j 1960 <ulTaskGenericNotifyTake+0x58>
+1a50: 30046073  csrsi mstatus,8
+1a54: a8cff0ef  jal ce0 <xTaskResumeAll>
+1a58: f09ff06f  j 1960 <ulTaskGenericNotifyTake+0x58>
+
+00001a5c <xTaskGenericNotifyWait>:
+1a5c: fe010113  addi sp,sp,-32
+1a60: 00812c23  sw s0,24(sp)
+1a64: 01212823  sw s2,16(sp)
+1a68: 01312623  sw s3,12(sp)
+1a6c: 01412423  sw s4,8(sp)
+1a70: 01512223  sw s5,4(sp)
+1a74: 00112e23  sw ra,28(sp)
+1a78: 00912a23  sw s1,20(sp)
+1a7c: 01612023  sw s6,0(sp)
+1a80: 00050413  mv s0,a0
+1a84: 00058a13  mv s4,a1
+1a88: 00060913  mv s2,a2
+1a8c: 00068993  mv s3,a3
+1a90: 00070a93  mv s5,a4
+1a94: 12051a63  bnez a0,1bc8 <xTaskGenericNotifyWait+0x16c>
+1a98: 000084b7  lui s1,0x8
+1a9c: 05c48493  addi s1,s1,92 # 805c <pxReadyTasksLists>
+1aa0: 05c4a783  lw a5,92(s1)
+1aa4: 00200693  li a3,2
+1aa8: 008787b3  add a5,a5,s0
+1aac: 0407c783  lbu a5,64(a5)
+1ab0: 00d78463  beq a5,a3,1ab8 <xTaskGenericNotifyWait+0x5c>
+1ab4: 0a0a9263  bnez s5,1b58 <xTaskGenericNotifyWait+0xfc>
+1ab8: 00008b37  lui s6,0x8
+1abc: 30047073  csrci mstatus,8
+1ac0: 004b2703  lw a4,4(s6) # 8004 <xCriticalNesting>
+1ac4: 00098e63  beqz s3,1ae0 <xTaskGenericNotifyWait+0x84>
+1ac8: 05c4a783  lw a5,92(s1)
+1acc: 00c40693  addi a3,s0,12
+1ad0: 00269693  slli a3,a3,0x2
+1ad4: 00d787b3  add a5,a5,a3
+1ad8: 00c7a783  lw a5,12(a5)
+1adc: 00f9a023  sw a5,0(s3)
+1ae0: 05c4a783  lw a5,92(s1)
+1ae4: 00200693  li a3,2
+1ae8: 00000513  li a0,0
+1aec: 008787b3  add a5,a5,s0
+1af0: 0407c783  lbu a5,64(a5)
+1af4: 02d79263  bne a5,a3,1b18 <xTaskGenericNotifyWait+0xbc>
+1af8: 05c4a783  lw a5,92(s1)
+1afc: 00241693  slli a3,s0,0x2
+1b00: fff94913  not s2,s2
+1b04: 00d787b3  add a5,a5,a3
+1b08: 03c7a683  lw a3,60(a5)
+1b0c: 00100513  li a0,1
+1b10: 00d97933  and s2,s2,a3
+1b14: 0327ae23  sw s2,60(a5)
+1b18: 05c4a783  lw a5,92(s1)
+1b1c: 00eb2223  sw a4,4(s6)
+1b20: 008787b3  add a5,a5,s0
+1b24: 04078023  sb zero,64(a5)
+1b28: 00071463  bnez a4,1b30 <xTaskGenericNotifyWait+0xd4>
+1b2c: 30046073  csrsi mstatus,8
+1b30: 01c12083  lw ra,28(sp)
+1b34: 01812403  lw s0,24(sp)
+1b38: 01412483  lw s1,20(sp)
+1b3c: 01012903  lw s2,16(sp)
+1b40: 00c12983  lw s3,12(sp)
+1b44: 00812a03  lw s4,8(sp)
+1b48: 00412a83  lw s5,4(sp)
+1b4c: 00012b03  lw s6,0(sp)
+1b50: 02010113  addi sp,sp,32
+1b54: 00008067  ret
+1b58: 0bc4a783  lw a5,188(s1)
+1b5c: 00178793  addi a5,a5,1
+1b60: 0af4ae23  sw a5,188(s1)
+1b64: 30047073  csrci mstatus,8
+1b68: 05c4a783  lw a5,92(s1)
+1b6c: 00008b37  lui s6,0x8
+1b70: 004b2603  lw a2,4(s6) # 8004 <xCriticalNesting>
+1b74: 008787b3  add a5,a5,s0
+1b78: 0407c783  lbu a5,64(a5)
+1b7c: 06d78663  beq a5,a3,1be8 <xTaskGenericNotifyWait+0x18c>
+1b80: 05c4a783  lw a5,92(s1)
+1b84: 00241713  slli a4,s0,0x2
+1b88: fffa4593  not a1,s4
+1b8c: 00e787b3  add a5,a5,a4
+1b90: 03c7a703  lw a4,60(a5)
+1b94: 00e5f5b3  and a1,a1,a4
+1b98: 02b7ae23  sw a1,60(a5)
+1b9c: 05c4a783  lw a5,92(s1)
+1ba0: 00100713  li a4,1
+1ba4: 008787b3  add a5,a5,s0
+1ba8: 04e78023  sb a4,64(a5)
+1bac: 02060a63  beqz a2,1be0 <xTaskGenericNotifyWait+0x184>
+1bb0: 000a8513  mv a0,s5
+1bb4: ad1fe0ef  jal 684 <prvAddCurrentTaskToDelayedList.isra.0>
+1bb8: 928ff0ef  jal ce0 <xTaskResumeAll>
+1bbc: f00510e3  bnez a0,1abc <xTaskGenericNotifyWait+0x60>
+1bc0: 00000073  ecall
+1bc4: ef9ff06f  j 1abc <xTaskGenericNotifyWait+0x60>
+1bc8: 000025b7  lui a1,0x2
+1bcc: 00005537  lui a0,0x5
+1bd0: e7b58593  addi a1,a1,-389 # 1e7b <xTaskGenericNotifyFromISR+0x37>
+1bd4: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1bd8: ddcfe0ef  jal 1b4 <rtos_failed>
+1bdc: ebdff06f  j 1a98 <xTaskGenericNotifyWait+0x3c>
+1be0: 30046073  csrsi mstatus,8
+1be4: fcdff06f  j 1bb0 <xTaskGenericNotifyWait+0x154>
+1be8: 00060663  beqz a2,1bf4 <xTaskGenericNotifyWait+0x198>
+1bec: 8f4ff0ef  jal ce0 <xTaskResumeAll>
+1bf0: ecdff06f  j 1abc <xTaskGenericNotifyWait+0x60>
+1bf4: 30046073  csrsi mstatus,8
+1bf8: 8e8ff0ef  jal ce0 <xTaskResumeAll>
+1bfc: ec1ff06f  j 1abc <xTaskGenericNotifyWait+0x60>
+
+00001c00 <xTaskGenericNotify>:
+1c00: fe010113  addi sp,sp,-32
+1c04: 00812c23  sw s0,24(sp)
+1c08: 00912a23  sw s1,20(sp)
+1c0c: 01212823  sw s2,16(sp)
+1c10: 01412423  sw s4,8(sp)
+1c14: 01512223  sw s5,4(sp)
+1c18: 00112e23  sw ra,28(sp)
+1c1c: 01312623  sw s3,12(sp)
+1c20: 00058413  mv s0,a1
+1c24: 00050913  mv s2,a0
+1c28: 00060a93  mv s5,a2
+1c2c: 00068493  mv s1,a3
+1c30: 00070a13  mv s4,a4
+1c34: 0c059463  bnez a1,1cfc <xTaskGenericNotify+0xfc>
+1c38: 0c090e63  beqz s2,1d14 <xTaskGenericNotify+0x114>
+1c3c: 30047073  csrci mstatus,8
+1c40: 000089b7  lui s3,0x8
+1c44: 0049a783  lw a5,4(s3) # 8004 <xCriticalNesting>
+1c48: 00178713  addi a4,a5,1
+1c4c: 00e9a223  sw a4,4(s3)
+1c50: 000a0c63  beqz s4,1c68 <xTaskGenericNotify+0x68>
+1c54: 00c40713  addi a4,s0,12
+1c58: 00271713  slli a4,a4,0x2
+1c5c: 00e90733  add a4,s2,a4
+1c60: 00c72703  lw a4,12(a4)
+1c64: 00ea2023  sw a4,0(s4)
+1c68: 00890733  add a4,s2,s0
+1c6c: 04074a03  lbu s4,64(a4)
+1c70: 00200693  li a3,2
+1c74: 04d70023  sb a3,64(a4)
+1c78: 00400713  li a4,4
+1c7c: 0ffa7a13  zext.b s4,s4
+1c80: 18976a63  bltu a4,s1,1e14 <xTaskGenericNotify+0x214>
+1c84: 00005737  lui a4,0x5
+1c88: df070713  addi a4,a4,-528 # 4df0 <__clzsi2+0x20c>
+1c8c: 00249493  slli s1,s1,0x2
+1c90: 00e484b3  add s1,s1,a4
+1c94: 0004a703  lw a4,0(s1)
+1c98: 00070067  jr a4
+1c9c: 00200713  li a4,2
+1ca0: 00000513  li a0,0
+1ca4: 02ea0463  beq s4,a4,1ccc <xTaskGenericNotify+0xcc>
+1ca8: 00c40413  addi s0,s0,12
+1cac: 00241413  slli s0,s0,0x2
+1cb0: 00890433  add s0,s2,s0
+1cb4: 01542623  sw s5,12(s0)
+1cb8: 00100793  li a5,1
+1cbc: 06fa0863  beq s4,a5,1d2c <xTaskGenericNotify+0x12c>
+1cc0: 0049a783  lw a5,4(s3)
+1cc4: 00100513  li a0,1
+1cc8: fff78793  addi a5,a5,-1
+1ccc: 00f9a223  sw a5,4(s3)
+1cd0: 00079463  bnez a5,1cd8 <xTaskGenericNotify+0xd8>
+1cd4: 30046073  csrsi mstatus,8
+1cd8: 01c12083  lw ra,28(sp)
+1cdc: 01812403  lw s0,24(sp)
+1ce0: 01412483  lw s1,20(sp)
+1ce4: 01012903  lw s2,16(sp)
+1ce8: 00c12983  lw s3,12(sp)
+1cec: 00812a03  lw s4,8(sp)
+1cf0: 00412a83  lw s5,4(sp)
+1cf4: 02010113  addi sp,sp,32
+1cf8: 00008067  ret
+1cfc: 000025b7  lui a1,0x2
+1d00: 00005537  lui a0,0x5
+1d04: eef58593  addi a1,a1,-273 # 1eef <xTaskGenericNotifyFromISR+0xab>
+1d08: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1d0c: ca8fe0ef  jal 1b4 <rtos_failed>
+1d10: f20916e3  bnez s2,1c3c <xTaskGenericNotify+0x3c>
+1d14: 000025b7  lui a1,0x2
+1d18: 00005537  lui a0,0x5
+1d1c: ef058593  addi a1,a1,-272 # 1ef0 <xTaskGenericNotifyFromISR+0xac>
+1d20: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1d24: c90fe0ef  jal 1b4 <rtos_failed>
+1d28: f15ff06f  j 1c3c <xTaskGenericNotify+0x3c>
+1d2c: 01492703  lw a4,20(s2)
+1d30: 00892683  lw a3,8(s2)
+1d34: 00c92783  lw a5,12(s2)
+1d38: 00472603  lw a2,4(a4)
+1d3c: 00490513  addi a0,s2,4
+1d40: 00f6a423  sw a5,8(a3)
+1d44: 00d7a223  sw a3,4(a5)
+1d48: 0ea60a63  beq a2,a0,1e3c <xTaskGenericNotify+0x23c>
+1d4c: 02c92683  lw a3,44(s2)
+1d50: 00008437  lui s0,0x8
+1d54: 05c40413  addi s0,s0,92 # 805c <pxReadyTasksLists>
+1d58: 00269793  slli a5,a3,0x2
+1d5c: 00d787b3  add a5,a5,a3
+1d60: 00279793  slli a5,a5,0x2
+1d64: 00f407b3  add a5,s0,a5
+1d68: 0047a583  lw a1,4(a5)
+1d6c: 00072603  lw a2,0(a4)
+1d70: 06042883  lw a7,96(s0)
+1d74: 0085a803  lw a6,8(a1)
+1d78: fff60613  addi a2,a2,-1
+1d7c: 00c72023  sw a2,0(a4)
+1d80: 0007a603  lw a2,0(a5)
+1d84: 00b92423  sw a1,8(s2)
+1d88: 01092623  sw a6,12(s2)
+1d8c: 00a82223  sw a0,4(a6)
+1d90: 00100713  li a4,1
+1d94: 00a5a423  sw a0,8(a1)
+1d98: 00d71733  sll a4,a4,a3
+1d9c: 02892583  lw a1,40(s2)
+1da0: 01176733  or a4,a4,a7
+1da4: 00f92a23  sw a5,20(s2)
+1da8: 00160613  addi a2,a2,1
+1dac: 06e42023  sw a4,96(s0)
+1db0: 00c7a023  sw a2,0(a5)
+1db4: 00058e63  beqz a1,1dd0 <xTaskGenericNotify+0x1d0>
+1db8: 000025b7  lui a1,0x2
+1dbc: 00005537  lui a0,0x5
+1dc0: f3458593  addi a1,a1,-204 # 1f34 <xTaskGenericNotifyFromISR+0xf0>
+1dc4: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1dc8: becfe0ef  jal 1b4 <rtos_failed>
+1dcc: 02c92683  lw a3,44(s2)
+1dd0: 05c42783  lw a5,92(s0)
+1dd4: 02c7a783  lw a5,44(a5)
+1dd8: eed7f4e3  bgeu a5,a3,1cc0 <xTaskGenericNotify+0xc0>
+1ddc: 00000073  ecall
+1de0: ee1ff06f  j 1cc0 <xTaskGenericNotify+0xc0>
+1de4: 00241413  slli s0,s0,0x2
+1de8: 00890433  add s0,s2,s0
+1dec: 03c42783  lw a5,60(s0)
+1df0: 0157e7b3  or a5,a5,s5
+1df4: 02f42e23  sw a5,60(s0)
+1df8: ec1ff06f  j 1cb8 <xTaskGenericNotify+0xb8>
+1dfc: 00241413  slli s0,s0,0x2
+1e00: 00890433  add s0,s2,s0
+1e04: 03c42783  lw a5,60(s0)
+1e08: 00178793  addi a5,a5,1
+1e0c: 02f42e23  sw a5,60(s0)
+1e10: ea9ff06f  j 1cb8 <xTaskGenericNotify+0xb8>
+1e14: 000087b7  lui a5,0x8
+1e18: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+1e1c: 0507a783  lw a5,80(a5)
+1e20: e8078ce3  beqz a5,1cb8 <xTaskGenericNotify+0xb8>
+1e24: 000025b7  lui a1,0x2
+1e28: 00005537  lui a0,0x5
+1e2c: f2558593  addi a1,a1,-219 # 1f25 <xTaskGenericNotifyFromISR+0xe1>
+1e30: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1e34: b80fe0ef  jal 1b4 <rtos_failed>
+1e38: e81ff06f  j 1cb8 <xTaskGenericNotify+0xb8>
+1e3c: 00f72223  sw a5,4(a4)
+1e40: f0dff06f  j 1d4c <xTaskGenericNotify+0x14c>
+
+00001e44 <xTaskGenericNotifyFromISR>:
+1e44: fe010113  addi sp,sp,-32
+1e48: 00812c23  sw s0,24(sp)
+1e4c: 00912a23  sw s1,20(sp)
+1e50: 01212823  sw s2,16(sp)
+1e54: 01312623  sw s3,12(sp)
+1e58: 01412423  sw s4,8(sp)
+1e5c: 01512223  sw s5,4(sp)
+1e60: 00112e23  sw ra,28(sp)
+1e64: 00050913  mv s2,a0
+1e68: 00058413  mv s0,a1
+1e6c: 00060a93  mv s5,a2
+1e70: 00068493  mv s1,a3
+1e74: 00070993  mv s3,a4
+1e78: 00078a13  mv s4,a5
+1e7c: 1c050263  beqz a0,2040 <xTaskGenericNotifyFromISR+0x1fc>
+1e80: 08041e63  bnez s0,1f1c <xTaskGenericNotifyFromISR+0xd8>
+1e84: 00098c63  beqz s3,1e9c <xTaskGenericNotifyFromISR+0x58>
+1e88: 00c40713  addi a4,s0,12
+1e8c: 00271713  slli a4,a4,0x2
+1e90: 00e90733  add a4,s2,a4
+1e94: 00c72783  lw a5,12(a4)
+1e98: 00f9a023  sw a5,0(s3)
+1e9c: 008907b3  add a5,s2,s0
+1ea0: 0407c703  lbu a4,64(a5)
+1ea4: 00200693  li a3,2
+1ea8: 04d78023  sb a3,64(a5)
+1eac: 00400793  li a5,4
+1eb0: 0ff77993  zext.b s3,a4
+1eb4: 1c97ee63  bltu a5,s1,2090 <xTaskGenericNotifyFromISR+0x24c>
+1eb8: 000057b7  lui a5,0x5
+1ebc: e0478793  addi a5,a5,-508 # 4e04 <__clzsi2+0x220>
+1ec0: 00249493  slli s1,s1,0x2
+1ec4: 00f484b3  add s1,s1,a5
+1ec8: 0004a783  lw a5,0(s1)
+1ecc: 00078067  jr a5
+1ed0: 00200793  li a5,2
+1ed4: 00000513  li a0,0
+1ed8: 02f98063  beq s3,a5,1ef8 <xTaskGenericNotifyFromISR+0xb4>
+1edc: 00c40413  addi s0,s0,12
+1ee0: 00241413  slli s0,s0,0x2
+1ee4: 00890433  add s0,s2,s0
+1ee8: 01542623  sw s5,12(s0)
+1eec: 00100793  li a5,1
+1ef0: 04f98263  beq s3,a5,1f34 <xTaskGenericNotifyFromISR+0xf0>
+1ef4: 00100513  li a0,1
+1ef8: 01c12083  lw ra,28(sp)
+1efc: 01812403  lw s0,24(sp)
+1f00: 01412483  lw s1,20(sp)
+1f04: 01012903  lw s2,16(sp)
+1f08: 00c12983  lw s3,12(sp)
+1f0c: 00812a03  lw s4,8(sp)
+1f10: 00412a83  lw s5,4(sp)
+1f14: 02010113  addi sp,sp,32
+1f18: 00008067  ret
+1f1c: 000025b7  lui a1,0x2
+1f20: 00005537  lui a0,0x5
+1f24: f6a58593  addi a1,a1,-150 # 1f6a <xTaskGenericNotifyFromISR+0x126>
+1f28: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1f2c: a88fe0ef  jal 1b4 <rtos_failed>
+1f30: f55ff06f  j 1e84 <xTaskGenericNotifyFromISR+0x40>
+1f34: 02892783  lw a5,40(s2)
+1f38: 00078c63  beqz a5,1f50 <xTaskGenericNotifyFromISR+0x10c>
+1f3c: 000025b7  lui a1,0x2
+1f40: 00005537  lui a0,0x5
+1f44: fbf58593  addi a1,a1,-65 # 1fbf <xTaskGenericNotifyFromISR+0x17b>
+1f48: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+1f4c: a68fe0ef  jal 1b4 <rtos_failed>
+1f50: 000087b7  lui a5,0x8
+1f54: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+1f58: 0bc7a703  lw a4,188(a5)
+1f5c: 02c92803  lw a6,44(s2)
+1f60: 0e071e63  bnez a4,205c <xTaskGenericNotifyFromISR+0x218>
+1f64: 01492683  lw a3,20(s2)
+1f68: 00892603  lw a2,8(s2)
+1f6c: 00c92703  lw a4,12(s2)
+1f70: 0046a583  lw a1,4(a3)
+1f74: 00490513  addi a0,s2,4
+1f78: 00e62423  sw a4,8(a2)
+1f7c: 00c72223  sw a2,4(a4)
+1f80: 12a58c63  beq a1,a0,20b8 <xTaskGenericNotifyFromISR+0x274>
+1f84: 00281713  slli a4,a6,0x2
+1f88: 01070733  add a4,a4,a6
+1f8c: 00271713  slli a4,a4,0x2
+1f90: 00e78733  add a4,a5,a4
+1f94: 00472583  lw a1,4(a4)
+1f98: 0006a603  lw a2,0(a3)
+1f9c: 0607a303  lw t1,96(a5)
+1fa0: 0085a883  lw a7,8(a1)
+1fa4: fff60613  addi a2,a2,-1
+1fa8: 00c6a023  sw a2,0(a3)
+1fac: 00072603  lw a2,0(a4)
+1fb0: 00b92423  sw a1,8(s2)
+1fb4: 01192623  sw a7,12(s2)
+1fb8: 00a8a223  sw a0,4(a7)
+1fbc: 00100693  li a3,1
+1fc0: 00a5a423  sw a0,8(a1)
+1fc4: 010696b3  sll a3,a3,a6
+1fc8: 0066e6b3  or a3,a3,t1
+1fcc: 00e92a23  sw a4,20(s2)
+1fd0: 00160613  addi a2,a2,1
+1fd4: 06d7a023  sw a3,96(a5)
+1fd8: 00c72023  sw a2,0(a4)
+1fdc: 05c7a703  lw a4,92(a5)
+1fe0: 02c72703  lw a4,44(a4)
+1fe4: f10778e3  bgeu a4,a6,1ef4 <xTaskGenericNotifyFromISR+0xb0>
+1fe8: 000a0663  beqz s4,1ff4 <xTaskGenericNotifyFromISR+0x1b0>
+1fec: 00100713  li a4,1
+1ff0: 00ea2023  sw a4,0(s4)
+1ff4: 00100713  li a4,1
+1ff8: 06e7a623  sw a4,108(a5)
+1ffc: ef9ff06f  j 1ef4 <xTaskGenericNotifyFromISR+0xb0>
+2000: 00241413  slli s0,s0,0x2
+2004: 00890433  add s0,s2,s0
+2008: 03c42783  lw a5,60(s0)
+200c: 0157e7b3  or a5,a5,s5
+2010: 02f42e23  sw a5,60(s0)
+2014: 00100793  li a5,1
+2018: ecf99ee3  bne s3,a5,1ef4 <xTaskGenericNotifyFromISR+0xb0>
+201c: f19ff06f  j 1f34 <xTaskGenericNotifyFromISR+0xf0>
+2020: 00241413  slli s0,s0,0x2
+2024: 00890433  add s0,s2,s0
+2028: 03c42783  lw a5,60(s0)
+202c: 00178793  addi a5,a5,1
+2030: 02f42e23  sw a5,60(s0)
+2034: 00100793  li a5,1
+2038: eaf99ee3  bne s3,a5,1ef4 <xTaskGenericNotifyFromISR+0xb0>
+203c: ef9ff06f  j 1f34 <xTaskGenericNotifyFromISR+0xf0>
+2040: 000025b7  lui a1,0x2
+2044: 00005537  lui a0,0x5
+2048: f6958593  addi a1,a1,-151 # 1f69 <xTaskGenericNotifyFromISR+0x125>
+204c: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+2050: 964fe0ef  jal 1b4 <rtos_failed>
+2054: e20408e3  beqz s0,1e84 <xTaskGenericNotifyFromISR+0x40>
+2058: ec5ff06f  j 1f1c <xTaskGenericNotifyFromISR+0xd8>
+205c: 0a07a683  lw a3,160(a5)
+2060: 09c7a703  lw a4,156(a5)
+2064: 01890613  addi a2,s2,24
+2068: 0086a583  lw a1,8(a3)
+206c: 00d92e23  sw a3,28(s2)
+2070: 09c78513  addi a0,a5,156
+2074: 02b92023  sw a1,32(s2)
+2078: 00c5a223  sw a2,4(a1)
+207c: 00c6a423  sw a2,8(a3)
+2080: 00170713  addi a4,a4,1
+2084: 02a92423  sw a0,40(s2)
+2088: 08e7ae23  sw a4,156(a5)
+208c: f51ff06f  j 1fdc <xTaskGenericNotifyFromISR+0x198>
+2090: 000087b7  lui a5,0x8
+2094: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+2098: 0507a783  lw a5,80(a5)
+209c: e40788e3  beqz a5,1eec <xTaskGenericNotifyFromISR+0xa8>
+20a0: 000025b7  lui a1,0x2
+20a4: 00005537  lui a0,0x5
+20a8: fb458593  addi a1,a1,-76 # 1fb4 <xTaskGenericNotifyFromISR+0x170>
+20ac: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+20b0: 904fe0ef  jal 1b4 <rtos_failed>
+20b4: e39ff06f  j 1eec <xTaskGenericNotifyFromISR+0xa8>
+20b8: 00e6a223  sw a4,4(a3)
+20bc: ec9ff06f  j 1f84 <xTaskGenericNotifyFromISR+0x140>
+
+000020c0 <vTaskGenericNotifyGiveFromISR>:
+20c0: ff010113  addi sp,sp,-16
+20c4: 00812423  sw s0,8(sp)
+20c8: 00912223  sw s1,4(sp)
+20cc: 01212023  sw s2,0(sp)
+20d0: 00112623  sw ra,12(sp)
+20d4: 00050493  mv s1,a0
+20d8: 00058413  mv s0,a1
+20dc: 00060913  mv s2,a2
+20e0: 0e050e63  beqz a0,21dc <vTaskGenericNotifyGiveFromISR+0x11c>
+20e4: 0e041063  bnez s0,21c4 <vTaskGenericNotifyGiveFromISR+0x104>
+20e8: 008487b3  add a5,s1,s0
+20ec: 00200713  li a4,2
+20f0: 00241413  slli s0,s0,0x2
+20f4: 0407c683  lbu a3,64(a5)
+20f8: 00848433  add s0,s1,s0
+20fc: 04e78023  sb a4,64(a5)
+2100: 03c42783  lw a5,60(s0)
+2104: 00100713  li a4,1
+2108: 00178793  addi a5,a5,1
+210c: 02f42e23  sw a5,60(s0)
+2110: 00e68e63  beq a3,a4,212c <vTaskGenericNotifyGiveFromISR+0x6c>
+2114: 00c12083  lw ra,12(sp)
+2118: 00812403  lw s0,8(sp)
+211c: 00412483  lw s1,4(sp)
+2120: 00012903  lw s2,0(sp)
+2124: 01010113  addi sp,sp,16
+2128: 00008067  ret
+212c: 0284a783  lw a5,40(s1)
+2130: 00078c63  beqz a5,2148 <vTaskGenericNotifyGiveFromISR+0x88>
+2134: 000025b7  lui a1,0x2
+2138: 00005537  lui a0,0x5
+213c: 04558593  addi a1,a1,69 # 2045 <xTaskGenericNotifyFromISR+0x201>
+2140: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+2144: 870fe0ef  jal 1b4 <rtos_failed>
+2148: 000087b7  lui a5,0x8
+214c: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+2150: 0bc7a703  lw a4,188(a5)
+2154: 02c4a803  lw a6,44(s1)
+2158: 08070e63  beqz a4,21f4 <vTaskGenericNotifyGiveFromISR+0x134>
+215c: 0a07a683  lw a3,160(a5)
+2160: 09c7a703  lw a4,156(a5)
+2164: 01848613  addi a2,s1,24
+2168: 0086a583  lw a1,8(a3)
+216c: 00d4ae23  sw a3,28(s1)
+2170: 09c78513  addi a0,a5,156
+2174: 02b4a023  sw a1,32(s1)
+2178: 00c5a223  sw a2,4(a1)
+217c: 00c6a423  sw a2,8(a3)
+2180: 00170713  addi a4,a4,1
+2184: 02a4a423  sw a0,40(s1)
+2188: 08e7ae23  sw a4,156(a5)
+218c: 05c7a703  lw a4,92(a5)
+2190: 02c72703  lw a4,44(a4)
+2194: f90770e3  bgeu a4,a6,2114 <vTaskGenericNotifyGiveFromISR+0x54>
+2198: 00090663  beqz s2,21a4 <vTaskGenericNotifyGiveFromISR+0xe4>
+219c: 00100713  li a4,1
+21a0: 00e92023  sw a4,0(s2)
+21a4: 00c12083  lw ra,12(sp)
+21a8: 00812403  lw s0,8(sp)
+21ac: 00100713  li a4,1
+21b0: 06e7a623  sw a4,108(a5)
+21b4: 00412483  lw s1,4(sp)
+21b8: 00012903  lw s2,0(sp)
+21bc: 01010113  addi sp,sp,16
+21c0: 00008067  ret
+21c4: 000025b7  lui a1,0x2
+21c8: 00005537  lui a0,0x5
+21cc: 01c58593  addi a1,a1,28 # 201c <xTaskGenericNotifyFromISR+0x1d8>
+21d0: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+21d4: fe1fd0ef  jal 1b4 <rtos_failed>
+21d8: f11ff06f  j 20e8 <vTaskGenericNotifyGiveFromISR+0x28>
+21dc: 000025b7  lui a1,0x2
+21e0: 00005537  lui a0,0x5
+21e4: 01b58593  addi a1,a1,27 # 201b <xTaskGenericNotifyFromISR+0x1d7>
+21e8: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+21ec: fc9fd0ef  jal 1b4 <rtos_failed>
+21f0: ef5ff06f  j 20e4 <vTaskGenericNotifyGiveFromISR+0x24>
+21f4: 0144a683  lw a3,20(s1)
+21f8: 0084a603  lw a2,8(s1)
+21fc: 00c4a703  lw a4,12(s1)
+2200: 0046a583  lw a1,4(a3)
+2204: 00448513  addi a0,s1,4
+2208: 00e62423  sw a4,8(a2)
+220c: 00c72223  sw a2,4(a4)
+2210: 06a58063  beq a1,a0,2270 <vTaskGenericNotifyGiveFromISR+0x1b0>
+2214: 00281713  slli a4,a6,0x2
+2218: 01070733  add a4,a4,a6
+221c: 00271713  slli a4,a4,0x2
+2220: 00e78733  add a4,a5,a4
+2224: 00472583  lw a1,4(a4)
+2228: 0006a603  lw a2,0(a3)
+222c: 0607a303  lw t1,96(a5)
+2230: 0085a883  lw a7,8(a1)
+2234: fff60613  addi a2,a2,-1
+2238: 00c6a023  sw a2,0(a3)
+223c: 00072603  lw a2,0(a4)
+2240: 00b4a423  sw a1,8(s1)
+2244: 0114a623  sw a7,12(s1)
+2248: 00a8a223  sw a0,4(a7)
+224c: 00100693  li a3,1
+2250: 00a5a423  sw a0,8(a1)
+2254: 010696b3  sll a3,a3,a6
+2258: 0066e6b3  or a3,a3,t1
+225c: 00e4aa23  sw a4,20(s1)
+2260: 00160613  addi a2,a2,1
+2264: 06d7a023  sw a3,96(a5)
+2268: 00c72023  sw a2,0(a4)
+226c: f21ff06f  j 218c <vTaskGenericNotifyGiveFromISR+0xcc>
+2270: 00e6a223  sw a4,4(a3)
+2274: fa1ff06f  j 2214 <vTaskGenericNotifyGiveFromISR+0x154>
+
+00002278 <xTaskGenericNotifyStateClear>:
+2278: ff010113  addi sp,sp,-16
+227c: 00812423  sw s0,8(sp)
+2280: 00912223  sw s1,4(sp)
+2284: 00112623  sw ra,12(sp)
+2288: 00058493  mv s1,a1
+228c: 00050413  mv s0,a0
+2290: 04059263  bnez a1,22d4 <xTaskGenericNotifyStateClear+0x5c>
+2294: 04040c63  beqz s0,22ec <xTaskGenericNotifyStateClear+0x74>
+2298: 30047073  csrci mstatus,8
+229c: 00940433  add s0,s0,s1
+22a0: 04044683  lbu a3,64(s0)
+22a4: 000087b7  lui a5,0x8
+22a8: 00200713  li a4,2
+22ac: 0047a783  lw a5,4(a5) # 8004 <xCriticalNesting>
+22b0: 00000513  li a0,0
+22b4: 06e68463  beq a3,a4,231c <xTaskGenericNotifyStateClear+0xa4>
+22b8: 00079463  bnez a5,22c0 <xTaskGenericNotifyStateClear+0x48>
+22bc: 30046073  csrsi mstatus,8
+22c0: 00c12083  lw ra,12(sp)
+22c4: 00812403  lw s0,8(sp)
+22c8: 00412483  lw s1,4(sp)
+22cc: 01010113  addi sp,sp,16
+22d0: 00008067  ret
+22d4: 000025b7  lui a1,0x2
+22d8: 00005537  lui a0,0x5
+22dc: 09d58593  addi a1,a1,157 # 209d <xTaskGenericNotifyFromISR+0x259>
+22e0: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+22e4: ed1fd0ef  jal 1b4 <rtos_failed>
+22e8: fa0418e3  bnez s0,2298 <xTaskGenericNotifyStateClear+0x20>
+22ec: 000087b7  lui a5,0x8
+22f0: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+22f4: 05c7a403  lw s0,92(a5)
+22f8: fa0410e3  bnez s0,2298 <xTaskGenericNotifyStateClear+0x20>
+22fc: 000025b7  lui a1,0x2
+2300: 00005537  lui a0,0x5
+2304: 0a258593  addi a1,a1,162 # 20a2 <xTaskGenericNotifyFromISR+0x25e>
+2308: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+230c: ea9fd0ef  jal 1b4 <rtos_failed>
+2310: 30047073  csrci mstatus,8
+2314: 0404c783  lbu a5,64(s1)
+2318: 00100073  ebreak
+231c: 04040023  sb zero,64(s0)
+2320: 00100513  li a0,1
+2324: f95ff06f  j 22b8 <xTaskGenericNotifyStateClear+0x40>
+
+00002328 <ulTaskGenericNotifyValueClear>:
+2328: ff010113  addi sp,sp,-16
+232c: 00812423  sw s0,8(sp)
+2330: 00912223  sw s1,4(sp)
+2334: 01212023  sw s2,0(sp)
+2338: 00112623  sw ra,12(sp)
+233c: 00058913  mv s2,a1
+2340: 00050413  mv s0,a0
+2344: 00060493  mv s1,a2
+2348: 04059863  bnez a1,2398 <ulTaskGenericNotifyValueClear+0x70>
+234c: 06040263  beqz s0,23b0 <ulTaskGenericNotifyValueClear+0x88>
+2350: 30047073  csrci mstatus,8
+2354: 00291913  slli s2,s2,0x2
+2358: 012407b3  add a5,s0,s2
+235c: 03c7a503  lw a0,60(a5)
+2360: 03c7a683  lw a3,60(a5)
+2364: 00008737  lui a4,0x8
+2368: fff4c613  not a2,s1
+236c: 00472703  lw a4,4(a4) # 8004 <xCriticalNesting>
+2370: 00d67633  and a2,a2,a3
+2374: 02c7ae23  sw a2,60(a5)
+2378: 00071463  bnez a4,2380 <ulTaskGenericNotifyValueClear+0x58>
+237c: 30046073  csrsi mstatus,8
+2380: 00c12083  lw ra,12(sp)
+2384: 00812403  lw s0,8(sp)
+2388: 00412483  lw s1,4(sp)
+238c: 00012903  lw s2,0(sp)
+2390: 01010113  addi sp,sp,16
+2394: 00008067  ret
+2398: 000025b7  lui a1,0x2
+239c: 00005537  lui a0,0x5
+23a0: 0c558593  addi a1,a1,197 # 20c5 <vTaskGenericNotifyGiveFromISR+0x5>
+23a4: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+23a8: e0dfd0ef  jal 1b4 <rtos_failed>
+23ac: fa0412e3  bnez s0,2350 <ulTaskGenericNotifyValueClear+0x28>
+23b0: 000087b7  lui a5,0x8
+23b4: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+23b8: 05c7a403  lw s0,92(a5)
+23bc: f8041ae3  bnez s0,2350 <ulTaskGenericNotifyValueClear+0x28>
+23c0: 000025b7  lui a1,0x2
+23c4: 00005537  lui a0,0x5
+23c8: 0ca58593  addi a1,a1,202 # 20ca <vTaskGenericNotifyGiveFromISR+0xa>
+23cc: ce050513  addi a0,a0,-800 # 4ce0 <__clzsi2+0xfc>
+23d0: de5fd0ef  jal 1b4 <rtos_failed>
+23d4: 30047073  csrci mstatus,8
+23d8: 00c90793  addi a5,s2,12
+23dc: 00279793  slli a5,a5,0x2
+23e0: 00c7a783  lw a5,12(a5)
+23e4: 00100073  ebreak
+
+000023e8 <vTaskResetState>:
+23e8: 000087b7  lui a5,0x8
+23ec: 05c78793  addi a5,a5,92 # 805c <pxReadyTasksLists>
+23f0: 0407ae23  sw zero,92(a5)
+23f4: 0607a823  sw zero,112(a5)
+23f8: 0407a823  sw zero,80(a5)
+23fc: 0607a023  sw zero,96(a5)
+2400: 0a07a823  sw zero,176(a5)
+2404: 0c07a023  sw zero,192(a5)
+2408: 0607a623  sw zero,108(a5)
+240c: 0607a423  sw zero,104(a5)
+2410: 0607a223  sw zero,100(a5)
+2414: 0a07aa23  sw zero,180(a5)
+2418: 0a07ae23  sw zero,188(a5)
+241c: 00008067  ret
+
+00002420 <prvCopyDataToQueue>:
+2420: ff010113  addi sp,sp,-16
+2424: 04052783  lw a5,64(a0)
+2428: 00912223  sw s1,4(sp)
+242c: 03852483  lw s1,56(a0)
+2430: 00812423  sw s0,8(sp)
+2434: 00112623  sw ra,12(sp)
+2438: 00050413  mv s0,a0
+243c: 02079263  bnez a5,2460 <prvCopyDataToQueue+0x40>
+2440: 00148793  addi a5,s1,1
+2444: 00c12083  lw ra,12(sp)
+2448: 02f42c23  sw a5,56(s0)
+244c: 00812403  lw s0,8(sp)
+2450: 00412483  lw s1,4(sp)
+2454: 00000513  li a0,0
+2458: 01010113  addi sp,sp,16
+245c: 00008067  ret
+2460: 01212023  sw s2,0(sp)
+2464: 00060913  mv s2,a2
+2468: 04061a63  bnez a2,24bc <prvCopyDataToQueue+0x9c>
+246c: 00452503  lw a0,4(a0)
+2470: 00078613  mv a2,a5
+2474: 5cc020ef  jal 4a40 <memcpy>
+2478: 00442703  lw a4,4(s0)
+247c: 04042603  lw a2,64(s0)
+2480: 00842683  lw a3,8(s0)
+2484: 00148793  addi a5,s1,1
+2488: 00c70733  add a4,a4,a2
+248c: 00e42223  sw a4,4(s0)
+2490: 08d76a63  bltu a4,a3,2524 <prvCopyDataToQueue+0x104>
+2494: 00042703  lw a4,0(s0)
+2498: 00012903  lw s2,0(sp)
+249c: 00c12083  lw ra,12(sp)
+24a0: 00e42223  sw a4,4(s0)
+24a4: 02f42c23  sw a5,56(s0)
+24a8: 00812403  lw s0,8(sp)
+24ac: 00412483  lw s1,4(sp)
+24b0: 00000513  li a0,0
+24b4: 01010113  addi sp,sp,16
+24b8: 00008067  ret
+24bc: 00c52503  lw a0,12(a0)
+24c0: 00078613  mv a2,a5
+24c4: 57c020ef  jal 4a40 <memcpy>
+24c8: 04042703  lw a4,64(s0)
+24cc: 00c42783  lw a5,12(s0)
+24d0: 00042683  lw a3,0(s0)
+24d4: 40e00633  neg a2,a4
+24d8: 40e787b3  sub a5,a5,a4
+24dc: 00f42623  sw a5,12(s0)
+24e0: 00d7f863  bgeu a5,a3,24f0 <prvCopyDataToQueue+0xd0>
+24e4: 00842783  lw a5,8(s0)
+24e8: 00c787b3  add a5,a5,a2
+24ec: 00f42623  sw a5,12(s0)
+24f0: 00200793  li a5,2
+24f4: 02f90463  beq s2,a5,251c <prvCopyDataToQueue+0xfc>
+24f8: 00148793  addi a5,s1,1
+24fc: 00012903  lw s2,0(sp)
+2500: 00c12083  lw ra,12(sp)
+2504: 02f42c23  sw a5,56(s0)
+2508: 00812403  lw s0,8(sp)
+250c: 00412483  lw s1,4(sp)
+2510: 00000513  li a0,0
+2514: 01010113  addi sp,sp,16
+2518: 00008067  ret
+251c: 00048793  mv a5,s1
+2520: 02048263  beqz s1,2544 <prvCopyDataToQueue+0x124>
+2524: 00012903  lw s2,0(sp)
+2528: 00c12083  lw ra,12(sp)
+252c: 02f42c23  sw a5,56(s0)
+2530: 00812403  lw s0,8(sp)
+2534: 00412483  lw s1,4(sp)
+2538: 00000513  li a0,0
+253c: 01010113  addi sp,sp,16
+2540: 00008067  ret
+2544: 00012903  lw s2,0(sp)
+2548: 00100793  li a5,1
+254c: ef9ff06f  j 2444 <prvCopyDataToQueue+0x24>
+
+00002550 <prvUnlockQueue>:
+2550: fe010113  addi sp,sp,-32
+2554: 00912a23  sw s1,20(sp)
+2558: 00112e23  sw ra,28(sp)
+255c: 00812c23  sw s0,24(sp)
+2560: 01212823  sw s2,16(sp)
+2564: 01312623  sw s3,12(sp)
+2568: 00050493  mv s1,a0
+256c: 30047073  csrci mstatus,8
+2570: 00008937  lui s2,0x8
+2574: 00492703  lw a4,4(s2) # 8004 <xCriticalNesting>
+2578: 04554783  lbu a5,69(a0)
+257c: 00170693  addi a3,a4,1
+2580: 01879413  slli s0,a5,0x18
+2584: 00d92223  sw a3,4(s2)
+2588: 41845413  srai s0,s0,0x18
+258c: 04805a63  blez s0,25e0 <prvUnlockQueue+0x90>
+2590: 02450993  addi s3,a0,36
+2594: 0180006f  j 25ac <prvUnlockQueue+0x5c>
+2598: fff40793  addi a5,s0,-1
+259c: 01879413  slli s0,a5,0x18
+25a0: 0ff7f713  zext.b a4,a5
+25a4: 41845413  srai s0,s0,0x18
+25a8: 02070863  beqz a4,25d8 <prvUnlockQueue+0x88>
+25ac: 0244a783  lw a5,36(s1)
+25b0: 00098513  mv a0,s3
+25b4: 02078263  beqz a5,25d8 <prvUnlockQueue+0x88>
+25b8: e3dfe0ef  jal 13f4 <xTaskRemoveFromEventList>
+25bc: fc050ee3  beqz a0,2598 <prvUnlockQueue+0x48>
+25c0: a70ff0ef  jal 1830 <vTaskMissedYield>
+25c4: fff40793  addi a5,s0,-1
+25c8: 01879413  slli s0,a5,0x18
+25cc: 0ff7f713  zext.b a4,a5
+25d0: 41845413  srai s0,s0,0x18
+25d4: fc071ce3  bnez a4,25ac <prvUnlockQueue+0x5c>
+25d8: 00492703  lw a4,4(s2)
+25dc: fff70713  addi a4,a4,-1
+25e0: fff00793  li a5,-1
+25e4: 04f482a3  sb a5,69(s1)
+25e8: 00e92223  sw a4,4(s2)
+25ec: 00071463  bnez a4,25f4 <prvUnlockQueue+0xa4>
+25f0: 30046073  csrsi mstatus,8
+25f4: 30047073  csrci mstatus,8
+25f8: 00492703  lw a4,4(s2)
+25fc: 0444c783  lbu a5,68(s1)
+2600: 00170693  addi a3,a4,1
+2604: 01879413  slli s0,a5,0x18
+2608: 00d92223  sw a3,4(s2)
+260c: 41845413  srai s0,s0,0x18
+2610: 04805a63  blez s0,2664 <prvUnlockQueue+0x114>
+2614: 01048993  addi s3,s1,16
+2618: 0180006f  j 2630 <prvUnlockQueue+0xe0>
+261c: fff40793  addi a5,s0,-1
+2620: 01879413  slli s0,a5,0x18
+2624: 0ff7f713  zext.b a4,a5
+2628: 41845413  srai s0,s0,0x18
+262c: 02070863  beqz a4,265c <prvUnlockQueue+0x10c>
+2630: 0104a783  lw a5,16(s1)
+2634: 00098513  mv a0,s3
+2638: 02078263  beqz a5,265c <prvUnlockQueue+0x10c>
+263c: db9fe0ef  jal 13f4 <xTaskRemoveFromEventList>
+2640: fc050ee3  beqz a0,261c <prvUnlockQueue+0xcc>
+2644: 9ecff0ef  jal 1830 <vTaskMissedYield>
+2648: fff40793  addi a5,s0,-1
+264c: 01879413  slli s0,a5,0x18
+2650: 0ff7f713  zext.b a4,a5
+2654: 41845413  srai s0,s0,0x18
+2658: fc071ce3  bnez a4,2630 <prvUnlockQueue+0xe0>
+265c: 00492703  lw a4,4(s2)
+2660: fff70713  addi a4,a4,-1
+2664: fff00793  li a5,-1
+2668: 04f48223  sb a5,68(s1)
+266c: 00e92223  sw a4,4(s2)
+2670: 00071463  bnez a4,2678 <prvUnlockQueue+0x128>
+2674: 30046073  csrsi mstatus,8
+2678: 01c12083  lw ra,28(sp)
+267c: 01812403  lw s0,24(sp)
+2680: 01412483  lw s1,20(sp)
+2684: 01012903  lw s2,16(sp)
+2688: 00c12983  lw s3,12(sp)
+268c: 02010113  addi sp,sp,32
+2690: 00008067  ret
+
+00002694 <xQueueGenericReset>:
+2694: ff010113  addi sp,sp,-16
+2698: 00112623  sw ra,12(sp)
+269c: 00812423  sw s0,8(sp)
+26a0: 0c050e63  beqz a0,277c <xQueueGenericReset+0xe8>
+26a4: 03c52783  lw a5,60(a0)
+26a8: 00050413  mv s0,a0
+26ac: 02079463  bnez a5,26d4 <xQueueGenericReset+0x40>
+26b0: 00005437  lui s0,0x5
+26b4: d1840513  addi a0,s0,-744 # 4d18 <__clzsi2+0x134>
+26b8: 16c00593  li a1,364
+26bc: af9fd0ef  jal 1b4 <rtos_failed>
+26c0: 00c12083  lw ra,12(sp)
+26c4: 00812403  lw s0,8(sp)
+26c8: 00000513  li a0,0
+26cc: 01010113  addi sp,sp,16
+26d0: 00008067  ret
+26d4: 04052703  lw a4,64(a0)
+26d8: 02e7b7b3  mulhu a5,a5,a4
+26dc: fc079ae3  bnez a5,26b0 <xQueueGenericReset+0x1c>
+26e0: 00912223  sw s1,4(sp)
+26e4: 30047073  csrci mstatus,8
+26e8: 04052603  lw a2,64(a0)
+26ec: 03c52783  lw a5,60(a0)
+26f0: 000084b7  lui s1,0x8
+26f4: 00052703  lw a4,0(a0)
+26f8: 02f607b3  mul a5,a2,a5
+26fc: 0044a683  lw a3,4(s1) # 8004 <xCriticalNesting>
+2700: 02052c23  sw zero,56(a0)
+2704: fff00513  li a0,-1
+2708: 00168813  addi a6,a3,1
+270c: 04a40223  sb a0,68(s0)
+2710: 00e42223  sw a4,4(s0)
+2714: 0104a223  sw a6,4(s1)
+2718: 04a402a3  sb a0,69(s0)
+271c: 40c78633  sub a2,a5,a2
+2720: 00f707b3  add a5,a4,a5
+2724: 00c70733  add a4,a4,a2
+2728: 00f42423  sw a5,8(s0)
+272c: 00e42623  sw a4,12(s0)
+2730: 02059863  bnez a1,2760 <xQueueGenericReset+0xcc>
+2734: 01042783  lw a5,16(s0)
+2738: 04079c63  bnez a5,2790 <xQueueGenericReset+0xfc>
+273c: 00d4a223  sw a3,4(s1)
+2740: 00069463  bnez a3,2748 <xQueueGenericReset+0xb4>
+2744: 30046073  csrsi mstatus,8
+2748: 00c12083  lw ra,12(sp)
+274c: 00812403  lw s0,8(sp)
+2750: 00412483  lw s1,4(sp)
+2754: 00100513  li a0,1
+2758: 01010113  addi sp,sp,16
+275c: 00008067  ret
+2760: 01040513  addi a0,s0,16
+2764: 11c010ef  jal 3880 <vListInitialise>
+2768: 02440513  addi a0,s0,36
+276c: 114010ef  jal 3880 <vListInitialise>
+2770: 0044a683  lw a3,4(s1)
+2774: fff68693  addi a3,a3,-1
+2778: fc5ff06f  j 273c <xQueueGenericReset+0xa8>
+277c: 00005437  lui s0,0x5
+2780: 13700593  li a1,311
+2784: d1840513  addi a0,s0,-744 # 4d18 <__clzsi2+0x134>
+2788: a2dfd0ef  jal 1b4 <rtos_failed>
+278c: f29ff06f  j 26b4 <xQueueGenericReset+0x20>
+2790: 01040513  addi a0,s0,16
+2794: c61fe0ef  jal 13f4 <xTaskRemoveFromEventList>
+2798: fc050ce3  beqz a0,2770 <xQueueGenericReset+0xdc>
+279c: 00000073  ecall
+27a0: 0044a683  lw a3,4(s1)
+27a4: fff68693  addi a3,a3,-1
+27a8: f95ff06f  j 273c <xQueueGenericReset+0xa8>
+
+000027ac <xQueueGenericCreate>:
+27ac: ff010113  addi sp,sp,-16
+27b0: 00112623  sw ra,12(sp)
+27b4: 01212023  sw s2,0(sp)
+27b8: 06050e63  beqz a0,2834 <xQueueGenericCreate+0x88>
+27bc: 02b537b3  mulhu a5,a0,a1
+27c0: 00812423  sw s0,8(sp)
+27c4: 00912223  sw s1,4(sp)
+27c8: 00050413  mv s0,a0
+27cc: 00058493  mv s1,a1
+27d0: 04079e63  bnez a5,282c <xQueueGenericCreate+0x80>
+27d4: 02b50533  mul a0,a0,a1
+27d8: fb700793  li a5,-73
+27dc: 04a7e863  bltu a5,a0,282c <xQueueGenericCreate+0x80>
+27e0: 04850513  addi a0,a0,72
+27e4: 30d010ef  jal 42f0 <pvPortMalloc>
+27e8: 00050913  mv s2,a0
+27ec: 06050c63  beqz a0,2864 <xQueueGenericCreate+0xb8>
+27f0: 00050793  mv a5,a0
+27f4: 06049463  bnez s1,285c <xQueueGenericCreate+0xb0>
+27f8: 02892e23  sw s0,60(s2)
+27fc: 04992023  sw s1,64(s2)
+2800: 00f92023  sw a5,0(s2)
+2804: 00090513  mv a0,s2
+2808: 00100593  li a1,1
+280c: e89ff0ef  jal 2694 <xQueueGenericReset>
+2810: 00c12083  lw ra,12(sp)
+2814: 00812403  lw s0,8(sp)
+2818: 00412483  lw s1,4(sp)
+281c: 00090513  mv a0,s2
+2820: 00012903  lw s2,0(sp)
+2824: 01010113  addi sp,sp,16
+2828: 00008067  ret
+282c: 00812403  lw s0,8(sp)
+2830: 00412483  lw s1,4(sp)
+2834: 00005537  lui a0,0x5
+2838: 22d00593  li a1,557
+283c: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+2840: 975fd0ef  jal 1b4 <rtos_failed>
+2844: 00c12083  lw ra,12(sp)
+2848: 00000913  li s2,0
+284c: 00090513  mv a0,s2
+2850: 00012903  lw s2,0(sp)
+2854: 01010113  addi sp,sp,16
+2858: 00008067  ret
+285c: 04850793  addi a5,a0,72
+2860: f99ff06f  j 27f8 <xQueueGenericCreate+0x4c>
+2864: 00812403  lw s0,8(sp)
+2868: 00412483  lw s1,4(sp)
+286c: fd9ff06f  j 2844 <xQueueGenericCreate+0x98>
+
+00002870 <xQueueGenericSend>:
+2870: fc010113  addi sp,sp,-64
+2874: 02812c23  sw s0,56(sp)
+2878: 03412423  sw s4,40(sp)
+287c: 03512223  sw s5,36(sp)
+2880: 02112e23  sw ra,60(sp)
+2884: 02912a23  sw s1,52(sp)
+2888: 00c12623  sw a2,12(sp)
+288c: 00050413  mv s0,a0
+2890: 00058a93  mv s5,a1
+2894: 00068a13  mv s4,a3
+2898: 22050663  beqz a0,2ac4 <xQueueGenericSend+0x254>
+289c: 1e0a8863  beqz s5,2a8c <xQueueGenericSend+0x21c>
+28a0: 00200793  li a5,2
+28a4: 1cfa0463  beq s4,a5,2a6c <xQueueGenericSend+0x1fc>
+28a8: 30047073  csrci mstatus,8
+28ac: 000084b7  lui s1,0x8
+28b0: 0044a783  lw a5,4(s1) # 8004 <xCriticalNesting>
+28b4: 03842703  lw a4,56(s0)
+28b8: 03c42683  lw a3,60(s0)
+28bc: 00178613  addi a2,a5,1
+28c0: 00c4a223  sw a2,4(s1)
+28c4: 14d76263  bltu a4,a3,2a08 <xQueueGenericSend+0x198>
+28c8: 00200713  li a4,2
+28cc: 12ea0e63  beq s4,a4,2a08 <xQueueGenericSend+0x198>
+28d0: 00c12703  lw a4,12(sp)
+28d4: 03212823  sw s2,48(sp)
+28d8: 03312623  sw s3,44(sp)
+28dc: 0a070e63  beqz a4,2998 <xQueueGenericSend+0x128>
+28e0: 01810513  addi a0,sp,24
+28e4: e55fe0ef  jal 1738 <vTaskInternalSetTimeOutState>
+28e8: fff00913  li s2,-1
+28ec: 01040993  addi s3,s0,16
+28f0: 0044a783  lw a5,4(s1)
+28f4: fff78793  addi a5,a5,-1
+28f8: 00f4a223  sw a5,4(s1)
+28fc: 00079463  bnez a5,2904 <xQueueGenericSend+0x94>
+2900: 30046073  csrsi mstatus,8
+2904: bc4fe0ef  jal cc8 <vTaskSuspendAll>
+2908: 30047073  csrci mstatus,8
+290c: 04444783  lbu a5,68(s0)
+2910: 0044a703  lw a4,4(s1)
+2914: 01879793  slli a5,a5,0x18
+2918: 4187d793  srai a5,a5,0x18
+291c: 01279463  bne a5,s2,2924 <xQueueGenericSend+0xb4>
+2920: 04040223  sb zero,68(s0)
+2924: 04544783  lbu a5,69(s0)
+2928: 01879793  slli a5,a5,0x18
+292c: 4187d793  srai a5,a5,0x18
+2930: 09278e63  beq a5,s2,29cc <xQueueGenericSend+0x15c>
+2934: 00071463  bnez a4,293c <xQueueGenericSend+0xcc>
+2938: 30046073  csrsi mstatus,8
+293c: 00c10593  addi a1,sp,12
+2940: 01810513  addi a0,sp,24
+2944: e11fe0ef  jal 1754 <xTaskCheckForTimeOut>
+2948: 16051063  bnez a0,2aa8 <xQueueGenericSend+0x238>
+294c: 30047073  csrci mstatus,8
+2950: 03842683  lw a3,56(s0)
+2954: 03c42703  lw a4,60(s0)
+2958: 0044a783  lw a5,4(s1)
+295c: 06e68c63  beq a3,a4,29d4 <xQueueGenericSend+0x164>
+2960: 00079463  bnez a5,2968 <xQueueGenericSend+0xf8>
+2964: 30046073  csrsi mstatus,8
+2968: 00040513  mv a0,s0
+296c: be5ff0ef  jal 2550 <prvUnlockQueue>
+2970: b70fe0ef  jal ce0 <xTaskResumeAll>
+2974: 30047073  csrci mstatus,8
+2978: 0044a783  lw a5,4(s1)
+297c: 03842683  lw a3,56(s0)
+2980: 03c42703  lw a4,60(s0)
+2984: 00178613  addi a2,a5,1
+2988: 00c4a223  sw a2,4(s1)
+298c: 06e6ea63  bltu a3,a4,2a00 <xQueueGenericSend+0x190>
+2990: 00c12703  lw a4,12(sp)
+2994: f4071ee3  bnez a4,28f0 <xQueueGenericSend+0x80>
+2998: 00f4a223  sw a5,4(s1)
+299c: 00079463  bnez a5,29a4 <xQueueGenericSend+0x134>
+29a0: 30046073  csrsi mstatus,8
+29a4: 03012903  lw s2,48(sp)
+29a8: 02c12983  lw s3,44(sp)
+29ac: 00000513  li a0,0
+29b0: 03c12083  lw ra,60(sp)
+29b4: 03812403  lw s0,56(sp)
+29b8: 03412483  lw s1,52(sp)
+29bc: 02812a03  lw s4,40(sp)
+29c0: 02412a83  lw s5,36(sp)
+29c4: 04010113  addi sp,sp,64
+29c8: 00008067  ret
+29cc: 040402a3  sb zero,69(s0)
+29d0: f65ff06f  j 2934 <xQueueGenericSend+0xc4>
+29d4: 00079463  bnez a5,29dc <xQueueGenericSend+0x16c>
+29d8: 30046073  csrsi mstatus,8
+29dc: 00c12583  lw a1,12(sp)
+29e0: 00098513  mv a0,s3
+29e4: 8d1fe0ef  jal 12b4 <vTaskPlaceOnEventList>
+29e8: 00040513  mv a0,s0
+29ec: b65ff0ef  jal 2550 <prvUnlockQueue>
+29f0: af0fe0ef  jal ce0 <xTaskResumeAll>
+29f4: f80510e3  bnez a0,2974 <xQueueGenericSend+0x104>
+29f8: 00000073  ecall
+29fc: f79ff06f  j 2974 <xQueueGenericSend+0x104>
+2a00: 03012903  lw s2,48(sp)
+2a04: 02c12983  lw s3,44(sp)
+2a08: 000a0613  mv a2,s4
+2a0c: 000a8593  mv a1,s5
+2a10: 00040513  mv a0,s0
+2a14: a0dff0ef  jal 2420 <prvCopyDataToQueue>
+2a18: 02442783  lw a5,36(s0)
+2a1c: 02079e63  bnez a5,2a58 <xQueueGenericSend+0x1e8>
+2a20: 04051263  bnez a0,2a64 <xQueueGenericSend+0x1f4>
+2a24: 0044a783  lw a5,4(s1)
+2a28: fff78793  addi a5,a5,-1
+2a2c: 00f4a223  sw a5,4(s1)
+2a30: 00079463  bnez a5,2a38 <xQueueGenericSend+0x1c8>
+2a34: 30046073  csrsi mstatus,8
+2a38: 03c12083  lw ra,60(sp)
+2a3c: 03812403  lw s0,56(sp)
+2a40: 03412483  lw s1,52(sp)
+2a44: 02812a03  lw s4,40(sp)
+2a48: 02412a83  lw s5,36(sp)
+2a4c: 00100513  li a0,1
+2a50: 04010113  addi sp,sp,64
+2a54: 00008067  ret
+2a58: 02440513  addi a0,s0,36
+2a5c: 999fe0ef  jal 13f4 <xTaskRemoveFromEventList>
+2a60: fc0502e3  beqz a0,2a24 <xQueueGenericSend+0x1b4>
+2a64: 00000073  ecall
+2a68: fbdff06f  j 2a24 <xQueueGenericSend+0x1b4>
+2a6c: 03c42703  lw a4,60(s0)
+2a70: 00100793  li a5,1
+2a74: e2f70ae3  beq a4,a5,28a8 <xQueueGenericSend+0x38>
+2a78: 00005537  lui a0,0x5
+2a7c: 3bb00593  li a1,955
+2a80: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+2a84: f30fd0ef  jal 1b4 <rtos_failed>
+2a88: e21ff06f  j 28a8 <xQueueGenericSend+0x38>
+2a8c: 04042783  lw a5,64(s0)
+2a90: e00788e3  beqz a5,28a0 <xQueueGenericSend+0x30>
+2a94: 00005537  lui a0,0x5
+2a98: 3ba00593  li a1,954
+2a9c: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+2aa0: f14fd0ef  jal 1b4 <rtos_failed>
+2aa4: dfdff06f  j 28a0 <xQueueGenericSend+0x30>
+2aa8: 00040513  mv a0,s0
+2aac: aa5ff0ef  jal 2550 <prvUnlockQueue>
+2ab0: a30fe0ef  jal ce0 <xTaskResumeAll>
+2ab4: 00000513  li a0,0
+2ab8: 03012903  lw s2,48(sp)
+2abc: 02c12983  lw s3,44(sp)
+2ac0: ef1ff06f  j 29b0 <xQueueGenericSend+0x140>
+2ac4: 00005537  lui a0,0x5
+2ac8: 3b900593  li a1,953
+2acc: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+2ad0: ee4fd0ef  jal 1b4 <rtos_failed>
+2ad4: dc9ff06f  j 289c <xQueueGenericSend+0x2c>
+
+00002ad8 <xQueueGenericSendFromISR>:
+2ad8: fe010113  addi sp,sp,-32
+2adc: 00812c23  sw s0,24(sp)
+2ae0: 00912a23  sw s1,20(sp)
+2ae4: 01212823  sw s2,16(sp)
+2ae8: 01312623  sw s3,12(sp)
+2aec: 00112e23  sw ra,28(sp)
+2af0: 00050413  mv s0,a0
+2af4: 00058493  mv s1,a1
+2af8: 00060993  mv s3,a2
+2afc: 00068913  mv s2,a3
+2b00: 0c050263  beqz a0,2bc4 <xQueueGenericSendFromISR+0xec>
+2b04: 0a048263  beqz s1,2ba8 <xQueueGenericSendFromISR+0xd0>
+2b08: 00200713  li a4,2
+2b0c: 03c42783  lw a5,60(s0)
+2b10: 02e90663  beq s2,a4,2b3c <xQueueGenericSendFromISR+0x64>
+2b14: 03842703  lw a4,56(s0)
+2b18: 00000513  li a0,0
+2b1c: 02f76663  bltu a4,a5,2b48 <xQueueGenericSendFromISR+0x70>
+2b20: 01c12083  lw ra,28(sp)
+2b24: 01812403  lw s0,24(sp)
+2b28: 01412483  lw s1,20(sp)
+2b2c: 01012903  lw s2,16(sp)
+2b30: 00c12983  lw s3,12(sp)
+2b34: 02010113  addi sp,sp,32
+2b38: 00008067  ret
+2b3c: 00100713  li a4,1
+2b40: 08e79c63  bne a5,a4,2bd8 <xQueueGenericSendFromISR+0x100>
+2b44: 03842783  lw a5,56(s0)
+2b48: 04544783  lbu a5,69(s0)
+2b4c: 03842703  lw a4,56(s0)
+2b50: 00048593  mv a1,s1
+2b54: 00090613  mv a2,s2
+2b58: 00040513  mv a0,s0
+2b5c: 01879493  slli s1,a5,0x18
+2b60: 8c1ff0ef  jal 2420 <prvCopyDataToQueue>
+2b64: 4184d493  srai s1,s1,0x18
+2b68: fff00793  li a5,-1
+2b6c: 00f49a63  bne s1,a5,2b80 <xQueueGenericSendFromISR+0xa8>
+2b70: 02442783  lw a5,36(s0)
+2b74: 06079e63  bnez a5,2bf0 <xQueueGenericSendFromISR+0x118>
+2b78: 00100513  li a0,1
+2b7c: fa5ff06f  j 2b20 <xQueueGenericSendFromISR+0x48>
+2b80: d04fe0ef  jal 1084 <uxTaskGetNumberOfTasks>
+2b84: fea4fae3  bgeu s1,a0,2b78 <xQueueGenericSendFromISR+0xa0>
+2b88: 07f00793  li a5,127
+2b8c: 08f48263  beq s1,a5,2c10 <xQueueGenericSendFromISR+0x138>
+2b90: 00148493  addi s1,s1,1
+2b94: 01849493  slli s1,s1,0x18
+2b98: 4184d493  srai s1,s1,0x18
+2b9c: 049402a3  sb s1,69(s0)
+2ba0: 00100513  li a0,1
+2ba4: f7dff06f  j 2b20 <xQueueGenericSendFromISR+0x48>
+2ba8: 04042783  lw a5,64(s0)
+2bac: f4078ee3  beqz a5,2b08 <xQueueGenericSendFromISR+0x30>
+2bb0: 00005537  lui a0,0x5
+2bb4: 49400593  li a1,1172
+2bb8: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+2bbc: df8fd0ef  jal 1b4 <rtos_failed>
+2bc0: f49ff06f  j 2b08 <xQueueGenericSendFromISR+0x30>
+2bc4: 00005537  lui a0,0x5
+2bc8: 49300593  li a1,1171
+2bcc: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+2bd0: de4fd0ef  jal 1b4 <rtos_failed>
+2bd4: f31ff06f  j 2b04 <xQueueGenericSendFromISR+0x2c>
+2bd8: 00005537  lui a0,0x5
+2bdc: 49500593  li a1,1173
+2be0: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+2be4: dd0fd0ef  jal 1b4 <rtos_failed>
+2be8: 03842783  lw a5,56(s0)
+2bec: f5dff06f  j 2b48 <xQueueGenericSendFromISR+0x70>
+2bf0: 02440513  addi a0,s0,36
+2bf4: 801fe0ef  jal 13f4 <xTaskRemoveFromEventList>
+2bf8: f80500e3  beqz a0,2b78 <xQueueGenericSendFromISR+0xa0>
+2bfc: f6098ee3  beqz s3,2b78 <xQueueGenericSendFromISR+0xa0>
+2c00: 00100793  li a5,1
+2c04: 00f9a023  sw a5,0(s3)
+2c08: 00100513  li a0,1
+2c0c: f15ff06f  j 2b20 <xQueueGenericSendFromISR+0x48>
+2c10: 00005537  lui a0,0x5
+2c14: 52100593  li a1,1313
+2c18: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+2c1c: d98fd0ef  jal 1b4 <rtos_failed>
+2c20: f71ff06f  j 2b90 <xQueueGenericSendFromISR+0xb8>
+
+00002c24 <xQueueGiveFromISR>:
+2c24: ff010113  addi sp,sp,-16
+2c28: 00812423  sw s0,8(sp)
+2c2c: 01212023  sw s2,0(sp)
+2c30: 00112623  sw ra,12(sp)
+2c34: 00050413  mv s0,a0
+2c38: 00058913  mv s2,a1
+2c3c: 0c050c63  beqz a0,2d14 <xQueueGiveFromISR+0xf0>
+2c40: 04042783  lw a5,64(s0)
+2c44: 08079e63  bnez a5,2ce0 <xQueueGiveFromISR+0xbc>
+2c48: 00042783  lw a5,0(s0)
+2c4c: 0a078663  beqz a5,2cf8 <xQueueGiveFromISR+0xd4>
+2c50: 03842783  lw a5,56(s0)
+2c54: 03c42703  lw a4,60(s0)
+2c58: 00000513  li a0,0
+2c5c: 06e7f863  bgeu a5,a4,2ccc <xQueueGiveFromISR+0xa8>
+2c60: 00912223  sw s1,4(sp)
+2c64: 04544483  lbu s1,69(s0)
+2c68: 00178793  addi a5,a5,1
+2c6c: 02f42c23  sw a5,56(s0)
+2c70: 01849493  slli s1,s1,0x18
+2c74: 4184d493  srai s1,s1,0x18
+2c78: fff00793  li a5,-1
+2c7c: 02f49463  bne s1,a5,2ca4 <xQueueGiveFromISR+0x80>
+2c80: 02442783  lw a5,36(s0)
+2c84: 04078063  beqz a5,2cc4 <xQueueGiveFromISR+0xa0>
+2c88: 02440513  addi a0,s0,36
+2c8c: f68fe0ef  jal 13f4 <xTaskRemoveFromEventList>
+2c90: 02050a63  beqz a0,2cc4 <xQueueGiveFromISR+0xa0>
+2c94: 02090863  beqz s2,2cc4 <xQueueGiveFromISR+0xa0>
+2c98: 00100793  li a5,1
+2c9c: 00f92023  sw a5,0(s2)
+2ca0: 0240006f  j 2cc4 <xQueueGiveFromISR+0xa0>
+2ca4: be0fe0ef  jal 1084 <uxTaskGetNumberOfTasks>
+2ca8: 00a4fe63  bgeu s1,a0,2cc4 <xQueueGiveFromISR+0xa0>
+2cac: 07f00793  li a5,127
+2cb0: 06f48c63  beq s1,a5,2d28 <xQueueGiveFromISR+0x104>
+2cb4: 00148493  addi s1,s1,1
+2cb8: 01849493  slli s1,s1,0x18
+2cbc: 4184d493  srai s1,s1,0x18
+2cc0: 049402a3  sb s1,69(s0)
+2cc4: 00412483  lw s1,4(sp)
+2cc8: 00100513  li a0,1
+2ccc: 00c12083  lw ra,12(sp)
+2cd0: 00812403  lw s0,8(sp)
+2cd4: 00012903  lw s2,0(sp)
+2cd8: 01010113  addi sp,sp,16
+2cdc: 00008067  ret
+2ce0: 00005537  lui a0,0x5
+2ce4: 54700593  li a1,1351
+2ce8: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+2cec: cc8fd0ef  jal 1b4 <rtos_failed>
+2cf0: 00042783  lw a5,0(s0)
+2cf4: f4079ee3  bnez a5,2c50 <xQueueGiveFromISR+0x2c>
+2cf8: 00842783  lw a5,8(s0)
+2cfc: f4078ae3  beqz a5,2c50 <xQueueGiveFromISR+0x2c>
+2d00: 00005537  lui a0,0x5
+2d04: 54c00593  li a1,1356
+2d08: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+2d0c: ca8fd0ef  jal 1b4 <rtos_failed>
+2d10: f41ff06f  j 2c50 <xQueueGiveFromISR+0x2c>
+2d14: 00005537  lui a0,0x5
+2d18: 54300593  li a1,1347
+2d1c: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+2d20: c94fd0ef  jal 1b4 <rtos_failed>
+2d24: f1dff06f  j 2c40 <xQueueGiveFromISR+0x1c>
+2d28: 00005537  lui a0,0x5
+2d2c: 5ce00593  li a1,1486
+2d30: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+2d34: c80fd0ef  jal 1b4 <rtos_failed>
+2d38: f7dff06f  j 2cb4 <xQueueGiveFromISR+0x90>
+
+00002d3c <xQueueReceive>:
+2d3c: fc010113  addi sp,sp,-64
+2d40: 02812c23  sw s0,56(sp)
+2d44: 03412423  sw s4,40(sp)
+2d48: 02112e23  sw ra,60(sp)
+2d4c: 02912a23  sw s1,52(sp)
+2d50: 03312623  sw s3,44(sp)
+2d54: 00c12623  sw a2,12(sp)
+2d58: 00050413  mv s0,a0
+2d5c: 00058a13  mv s4,a1
+2d60: 20050663  beqz a0,2f6c <xQueueReceive+0x230>
+2d64: 1e0a0663  beqz s4,2f50 <xQueueReceive+0x214>
+2d68: 30047073  csrci mstatus,8
+2d6c: 000084b7  lui s1,0x8
+2d70: 0044a783  lw a5,4(s1) # 8004 <xCriticalNesting>
+2d74: 03842983  lw s3,56(s0)
+2d78: 00178713  addi a4,a5,1
+2d7c: 00e4a223  sw a4,4(s1)
+2d80: 10099c63  bnez s3,2e98 <xQueueReceive+0x15c>
+2d84: 00c12703  lw a4,12(sp)
+2d88: 03212823  sw s2,48(sp)
+2d8c: 0c070263  beqz a4,2e50 <xQueueReceive+0x114>
+2d90: 01810513  addi a0,sp,24
+2d94: 9a5fe0ef  jal 1738 <vTaskInternalSetTimeOutState>
+2d98: fff00913  li s2,-1
+2d9c: 0044a783  lw a5,4(s1)
+2da0: fff78793  addi a5,a5,-1
+2da4: 00f4a223  sw a5,4(s1)
+2da8: 00079463  bnez a5,2db0 <xQueueReceive+0x74>
+2dac: 30046073  csrsi mstatus,8
+2db0: f19fd0ef  jal cc8 <vTaskSuspendAll>
+2db4: 30047073  csrci mstatus,8
+2db8: 04444783  lbu a5,68(s0)
+2dbc: 0044a703  lw a4,4(s1)
+2dc0: 01879793  slli a5,a5,0x18
+2dc4: 4187d793  srai a5,a5,0x18
+2dc8: 01279463  bne a5,s2,2dd0 <xQueueReceive+0x94>
+2dcc: 04040223  sb zero,68(s0)
+2dd0: 04544783  lbu a5,69(s0)
+2dd4: 01879793  slli a5,a5,0x18
+2dd8: 4187d793  srai a5,a5,0x18
+2ddc: 09278263  beq a5,s2,2e60 <xQueueReceive+0x124>
+2de0: 00071463  bnez a4,2de8 <xQueueReceive+0xac>
+2de4: 30046073  csrsi mstatus,8
+2de8: 00c10593  addi a1,sp,12
+2dec: 01810513  addi a0,sp,24
+2df0: 965fe0ef  jal 1754 <xTaskCheckForTimeOut>
+2df4: 10051663  bnez a0,2f00 <xQueueReceive+0x1c4>
+2df8: 30047073  csrci mstatus,8
+2dfc: 03842783  lw a5,56(s0)
+2e00: 0044a703  lw a4,4(s1)
+2e04: 06079263  bnez a5,2e68 <xQueueReceive+0x12c>
+2e08: 00071463  bnez a4,2e10 <xQueueReceive+0xd4>
+2e0c: 30046073  csrsi mstatus,8
+2e10: 00c12583  lw a1,12(sp)
+2e14: 02440513  addi a0,s0,36
+2e18: c9cfe0ef  jal 12b4 <vTaskPlaceOnEventList>
+2e1c: 00040513  mv a0,s0
+2e20: f30ff0ef  jal 2550 <prvUnlockQueue>
+2e24: ebdfd0ef  jal ce0 <xTaskResumeAll>
+2e28: 00051463  bnez a0,2e30 <xQueueReceive+0xf4>
+2e2c: 00000073  ecall
+2e30: 30047073  csrci mstatus,8
+2e34: 0044a783  lw a5,4(s1)
+2e38: 03842983  lw s3,56(s0)
+2e3c: 00178713  addi a4,a5,1
+2e40: 00e4a223  sw a4,4(s1)
+2e44: 04099863  bnez s3,2e94 <xQueueReceive+0x158>
+2e48: 00c12703  lw a4,12(sp)
+2e4c: f40718e3  bnez a4,2d9c <xQueueReceive+0x60>
+2e50: 00f4a223  sw a5,4(s1)
+2e54: 0c079c63  bnez a5,2f2c <xQueueReceive+0x1f0>
+2e58: 30046073  csrsi mstatus,8
+2e5c: 0d00006f  j 2f2c <xQueueReceive+0x1f0>
+2e60: 040402a3  sb zero,69(s0)
+2e64: f7dff06f  j 2de0 <xQueueReceive+0xa4>
+2e68: 00071463  bnez a4,2e70 <xQueueReceive+0x134>
+2e6c: 30046073  csrsi mstatus,8
+2e70: 00040513  mv a0,s0
+2e74: edcff0ef  jal 2550 <prvUnlockQueue>
+2e78: e69fd0ef  jal ce0 <xTaskResumeAll>
+2e7c: 30047073  csrci mstatus,8
+2e80: 0044a783  lw a5,4(s1)
+2e84: 03842983  lw s3,56(s0)
+2e88: 00178713  addi a4,a5,1
+2e8c: 00e4a223  sw a4,4(s1)
+2e90: fa098ce3  beqz s3,2e48 <xQueueReceive+0x10c>
+2e94: 03012903  lw s2,48(sp)
+2e98: 04042603  lw a2,64(s0)
+2e9c: 02060063  beqz a2,2ebc <xQueueReceive+0x180>
+2ea0: 00c42583  lw a1,12(s0)
+2ea4: 00842783  lw a5,8(s0)
+2ea8: 00c585b3  add a1,a1,a2
+2eac: 00b42623  sw a1,12(s0)
+2eb0: 0cf5f863  bgeu a1,a5,2f80 <xQueueReceive+0x244>
+2eb4: 000a0513  mv a0,s4
+2eb8: 389010ef  jal 4a40 <memcpy>
+2ebc: 01042783  lw a5,16(s0)
+2ec0: fff98993  addi s3,s3,-1
+2ec4: 03342c23  sw s3,56(s0)
+2ec8: 0c079263  bnez a5,2f8c <xQueueReceive+0x250>
+2ecc: 0044a783  lw a5,4(s1)
+2ed0: fff78793  addi a5,a5,-1
+2ed4: 00f4a223  sw a5,4(s1)
+2ed8: 00079463  bnez a5,2ee0 <xQueueReceive+0x1a4>
+2edc: 30046073  csrsi mstatus,8
+2ee0: 03c12083  lw ra,60(sp)
+2ee4: 03812403  lw s0,56(sp)
+2ee8: 03412483  lw s1,52(sp)
+2eec: 02c12983  lw s3,44(sp)
+2ef0: 02812a03  lw s4,40(sp)
+2ef4: 00100513  li a0,1
+2ef8: 04010113  addi sp,sp,64
+2efc: 00008067  ret
+2f00: 00040513  mv a0,s0
+2f04: e4cff0ef  jal 2550 <prvUnlockQueue>
+2f08: dd9fd0ef  jal ce0 <xTaskResumeAll>
+2f0c: 30047073  csrci mstatus,8
+2f10: 03842703  lw a4,56(s0)
+2f14: 0044a783  lw a5,4(s1)
+2f18: 00070863  beqz a4,2f28 <xQueueReceive+0x1ec>
+2f1c: f0079ae3  bnez a5,2e30 <xQueueReceive+0xf4>
+2f20: 30046073  csrsi mstatus,8
+2f24: f0dff06f  j 2e30 <xQueueReceive+0xf4>
+2f28: f20788e3  beqz a5,2e58 <xQueueReceive+0x11c>
+2f2c: 03c12083  lw ra,60(sp)
+2f30: 03812403  lw s0,56(sp)
+2f34: 03012903  lw s2,48(sp)
+2f38: 03412483  lw s1,52(sp)
+2f3c: 02c12983  lw s3,44(sp)
+2f40: 02812a03  lw s4,40(sp)
+2f44: 00000513  li a0,0
+2f48: 04010113  addi sp,sp,64
+2f4c: 00008067  ret
+2f50: 04042783  lw a5,64(s0)
+2f54: e0078ae3  beqz a5,2d68 <xQueueReceive+0x2c>
+2f58: 00005537  lui a0,0x5
+2f5c: 5f000593  li a1,1520
+2f60: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+2f64: a50fd0ef  jal 1b4 <rtos_failed>
+2f68: e01ff06f  j 2d68 <xQueueReceive+0x2c>
+2f6c: 00005537  lui a0,0x5
+2f70: 5ec00593  li a1,1516
+2f74: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+2f78: a3cfd0ef  jal 1b4 <rtos_failed>
+2f7c: de9ff06f  j 2d64 <xQueueReceive+0x28>
+2f80: 00042583  lw a1,0(s0)
+2f84: 00b42623  sw a1,12(s0)
+2f88: f2dff06f  j 2eb4 <xQueueReceive+0x178>
+2f8c: 01040513  addi a0,s0,16
+2f90: c64fe0ef  jal 13f4 <xTaskRemoveFromEventList>
+2f94: f2050ce3  beqz a0,2ecc <xQueueReceive+0x190>
+2f98: 00000073  ecall
+2f9c: f31ff06f  j 2ecc <xQueueReceive+0x190>
+
+00002fa0 <xQueueSemaphoreTake>:
+2fa0: fd010113  addi sp,sp,-48
+2fa4: 02812423  sw s0,40(sp)
+2fa8: 02112623  sw ra,44(sp)
+2fac: 02912223  sw s1,36(sp)
+2fb0: 00b12623  sw a1,12(sp)
+2fb4: 00050413  mv s0,a0
+2fb8: 1c050a63  beqz a0,318c <xQueueSemaphoreTake+0x1ec>
+2fbc: 04042783  lw a5,64(s0)
+2fc0: 1a079c63  bnez a5,3178 <xQueueSemaphoreTake+0x1d8>
+2fc4: 30047073  csrci mstatus,8
+2fc8: 000084b7  lui s1,0x8
+2fcc: 0044a703  lw a4,4(s1) # 8004 <xCriticalNesting>
+2fd0: 03842783  lw a5,56(s0)
+2fd4: 00170693  addi a3,a4,1
+2fd8: 00d4a223  sw a3,4(s1)
+2fdc: 10079c63  bnez a5,30f4 <xQueueSemaphoreTake+0x154>
+2fe0: 00c12783  lw a5,12(sp)
+2fe4: 03212023  sw s2,32(sp)
+2fe8: 0c078263  beqz a5,30ac <xQueueSemaphoreTake+0x10c>
+2fec: 01810513  addi a0,sp,24
+2ff0: f48fe0ef  jal 1738 <vTaskInternalSetTimeOutState>
+2ff4: fff00913  li s2,-1
+2ff8: 0044a783  lw a5,4(s1)
+2ffc: fff78793  addi a5,a5,-1
+3000: 00f4a223  sw a5,4(s1)
+3004: 00079463  bnez a5,300c <xQueueSemaphoreTake+0x6c>
+3008: 30046073  csrsi mstatus,8
+300c: cbdfd0ef  jal cc8 <vTaskSuspendAll>
+3010: 30047073  csrci mstatus,8
+3014: 04444783  lbu a5,68(s0)
+3018: 0044a703  lw a4,4(s1)
+301c: 01879793  slli a5,a5,0x18
+3020: 4187d793  srai a5,a5,0x18
+3024: 01279463  bne a5,s2,302c <xQueueSemaphoreTake+0x8c>
+3028: 04040223  sb zero,68(s0)
+302c: 04544783  lbu a5,69(s0)
+3030: 01879793  slli a5,a5,0x18
+3034: 4187d793  srai a5,a5,0x18
+3038: 09278263  beq a5,s2,30bc <xQueueSemaphoreTake+0x11c>
+303c: 00071463  bnez a4,3044 <xQueueSemaphoreTake+0xa4>
+3040: 30046073  csrsi mstatus,8
+3044: 00c10593  addi a1,sp,12
+3048: 01810513  addi a0,sp,24
+304c: f08fe0ef  jal 1754 <xTaskCheckForTimeOut>
+3050: 0e051063  bnez a0,3130 <xQueueSemaphoreTake+0x190>
+3054: 30047073  csrci mstatus,8
+3058: 03842783  lw a5,56(s0)
+305c: 0044a703  lw a4,4(s1)
+3060: 06079263  bnez a5,30c4 <xQueueSemaphoreTake+0x124>
+3064: 00071463  bnez a4,306c <xQueueSemaphoreTake+0xcc>
+3068: 30046073  csrsi mstatus,8
+306c: 00c12583  lw a1,12(sp)
+3070: 02440513  addi a0,s0,36
+3074: a40fe0ef  jal 12b4 <vTaskPlaceOnEventList>
+3078: 00040513  mv a0,s0
+307c: cd4ff0ef  jal 2550 <prvUnlockQueue>
+3080: c61fd0ef  jal ce0 <xTaskResumeAll>
+3084: 00051463  bnez a0,308c <xQueueSemaphoreTake+0xec>
+3088: 00000073  ecall
+308c: 30047073  csrci mstatus,8
+3090: 0044a703  lw a4,4(s1)
+3094: 03842783  lw a5,56(s0)
+3098: 00170693  addi a3,a4,1
+309c: 00d4a223  sw a3,4(s1)
+30a0: 04079863  bnez a5,30f0 <xQueueSemaphoreTake+0x150>
+30a4: 00c12783  lw a5,12(sp)
+30a8: f40798e3  bnez a5,2ff8 <xQueueSemaphoreTake+0x58>
+30ac: 00e4a223  sw a4,4(s1)
+30b0: 0a071663  bnez a4,315c <xQueueSemaphoreTake+0x1bc>
+30b4: 30046073  csrsi mstatus,8
+30b8: 0a40006f  j 315c <xQueueSemaphoreTake+0x1bc>
+30bc: 040402a3  sb zero,69(s0)
+30c0: f7dff06f  j 303c <xQueueSemaphoreTake+0x9c>
+30c4: 00071463  bnez a4,30cc <xQueueSemaphoreTake+0x12c>
+30c8: 30046073  csrsi mstatus,8
+30cc: 00040513  mv a0,s0
+30d0: c80ff0ef  jal 2550 <prvUnlockQueue>
+30d4: c0dfd0ef  jal ce0 <xTaskResumeAll>
+30d8: 30047073  csrci mstatus,8
+30dc: 0044a703  lw a4,4(s1)
+30e0: 03842783  lw a5,56(s0)
+30e4: 00170693  addi a3,a4,1
+30e8: 00d4a223  sw a3,4(s1)
+30ec: fa078ce3  beqz a5,30a4 <xQueueSemaphoreTake+0x104>
+30f0: 02012903  lw s2,32(sp)
+30f4: 01042703  lw a4,16(s0)
+30f8: fff78793  addi a5,a5,-1
+30fc: 02f42c23  sw a5,56(s0)
+3100: 0a071063  bnez a4,31a0 <xQueueSemaphoreTake+0x200>
+3104: 0044a783  lw a5,4(s1)
+3108: fff78793  addi a5,a5,-1
+310c: 00f4a223  sw a5,4(s1)
+3110: 00079463  bnez a5,3118 <xQueueSemaphoreTake+0x178>
+3114: 30046073  csrsi mstatus,8
+3118: 02c12083  lw ra,44(sp)
+311c: 02812403  lw s0,40(sp)
+3120: 02412483  lw s1,36(sp)
+3124: 00100513  li a0,1
+3128: 03010113  addi sp,sp,48
+312c: 00008067  ret
+3130: 00040513  mv a0,s0
+3134: c1cff0ef  jal 2550 <prvUnlockQueue>
+3138: ba9fd0ef  jal ce0 <xTaskResumeAll>
+313c: 30047073  csrci mstatus,8
+3140: 03842703  lw a4,56(s0)
+3144: 0044a783  lw a5,4(s1)
+3148: 00070863  beqz a4,3158 <xQueueSemaphoreTake+0x1b8>
+314c: f40790e3  bnez a5,308c <xQueueSemaphoreTake+0xec>
+3150: 30046073  csrsi mstatus,8
+3154: f39ff06f  j 308c <xQueueSemaphoreTake+0xec>
+3158: f4078ee3  beqz a5,30b4 <xQueueSemaphoreTake+0x114>
+315c: 02c12083  lw ra,44(sp)
+3160: 02812403  lw s0,40(sp)
+3164: 02012903  lw s2,32(sp)
+3168: 02412483  lw s1,36(sp)
+316c: 00000513  li a0,0
+3170: 03010113  addi sp,sp,48
+3174: 00008067  ret
+3178: 00005537  lui a0,0x5
+317c: 68900593  li a1,1673
+3180: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+3184: 830fd0ef  jal 1b4 <rtos_failed>
+3188: e3dff06f  j 2fc4 <xQueueSemaphoreTake+0x24>
+318c: 00005537  lui a0,0x5
+3190: 68500593  li a1,1669
+3194: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+3198: 81cfd0ef  jal 1b4 <rtos_failed>
+319c: e21ff06f  j 2fbc <xQueueSemaphoreTake+0x1c>
+31a0: 01040513  addi a0,s0,16
+31a4: a50fe0ef  jal 13f4 <xTaskRemoveFromEventList>
+31a8: f4050ee3  beqz a0,3104 <xQueueSemaphoreTake+0x164>
+31ac: 00000073  ecall
+31b0: f55ff06f  j 3104 <xQueueSemaphoreTake+0x164>
+
+000031b4 <xQueuePeek>:
+31b4: fc010113  addi sp,sp,-64
+31b8: 02812c23  sw s0,56(sp)
+31bc: 03312623  sw s3,44(sp)
+31c0: 02112e23  sw ra,60(sp)
+31c4: 02912a23  sw s1,52(sp)
+31c8: 03212823  sw s2,48(sp)
+31cc: 00c12623  sw a2,12(sp)
+31d0: 00050413  mv s0,a0
+31d4: 00058993  mv s3,a1
+31d8: 1e050e63  beqz a0,33d4 <xQueuePeek+0x220>
+31dc: 1c098e63  beqz s3,33b8 <xQueuePeek+0x204>
+31e0: 30047073  csrci mstatus,8
+31e4: 000084b7  lui s1,0x8
+31e8: 0044a783  lw a5,4(s1) # 8004 <xCriticalNesting>
+31ec: 03842703  lw a4,56(s0)
+31f0: 00178693  addi a3,a5,1
+31f4: 00d4a223  sw a3,4(s1)
+31f8: 12071463  bnez a4,3320 <xQueuePeek+0x16c>
+31fc: 00c12703  lw a4,12(sp)
+3200: 0c070263  beqz a4,32c4 <xQueuePeek+0x110>
+3204: 01810513  addi a0,sp,24
+3208: d30fe0ef  jal 1738 <vTaskInternalSetTimeOutState>
+320c: fff00913  li s2,-1
+3210: 0044a783  lw a5,4(s1)
+3214: fff78793  addi a5,a5,-1
+3218: 00f4a223  sw a5,4(s1)
+321c: 00079463  bnez a5,3224 <xQueuePeek+0x70>
+3220: 30046073  csrsi mstatus,8
+3224: aa5fd0ef  jal cc8 <vTaskSuspendAll>
+3228: 30047073  csrci mstatus,8
+322c: 04444783  lbu a5,68(s0)
+3230: 0044a703  lw a4,4(s1)
+3234: 01879793  slli a5,a5,0x18
+3238: 4187d793  srai a5,a5,0x18
+323c: 01279463  bne a5,s2,3244 <xQueuePeek+0x90>
+3240: 04040223  sb zero,68(s0)
+3244: 04544783  lbu a5,69(s0)
+3248: 01879793  slli a5,a5,0x18
+324c: 4187d793  srai a5,a5,0x18
+3250: 09278e63  beq a5,s2,32ec <xQueuePeek+0x138>
+3254: 00071463  bnez a4,325c <xQueuePeek+0xa8>
+3258: 30046073  csrsi mstatus,8
+325c: 00c10593  addi a1,sp,12
+3260: 01810513  addi a0,sp,24
+3264: cf0fe0ef  jal 1754 <xTaskCheckForTimeOut>
+3268: 10051e63  bnez a0,3384 <xQueuePeek+0x1d0>
+326c: 30047073  csrci mstatus,8
+3270: 03842783  lw a5,56(s0)
+3274: 0044a703  lw a4,4(s1)
+3278: 06079e63  bnez a5,32f4 <xQueuePeek+0x140>
+327c: 00071463  bnez a4,3284 <xQueuePeek+0xd0>
+3280: 30046073  csrsi mstatus,8
+3284: 00c12583  lw a1,12(sp)
+3288: 02440513  addi a0,s0,36
+328c: 828fe0ef  jal 12b4 <vTaskPlaceOnEventList>
+3290: 00040513  mv a0,s0
+3294: abcff0ef  jal 2550 <prvUnlockQueue>
+3298: a49fd0ef  jal ce0 <xTaskResumeAll>
+329c: 00051463  bnez a0,32a4 <xQueuePeek+0xf0>
+32a0: 00000073  ecall
+32a4: 30047073  csrci mstatus,8
+32a8: 0044a783  lw a5,4(s1)
+32ac: 03842703  lw a4,56(s0)
+32b0: 00178693  addi a3,a5,1
+32b4: 00d4a223  sw a3,4(s1)
+32b8: 06071463  bnez a4,3320 <xQueuePeek+0x16c>
+32bc: 00c12703  lw a4,12(sp)
+32c0: f40718e3  bnez a4,3210 <xQueuePeek+0x5c>
+32c4: 00f4a223  sw a5,4(s1)
+32c8: 0e078463  beqz a5,33b0 <xQueuePeek+0x1fc>
+32cc: 03c12083  lw ra,60(sp)
+32d0: 03812403  lw s0,56(sp)
+32d4: 03412483  lw s1,52(sp)
+32d8: 03012903  lw s2,48(sp)
+32dc: 02c12983  lw s3,44(sp)
+32e0: 00000513  li a0,0
+32e4: 04010113  addi sp,sp,64
+32e8: 00008067  ret
+32ec: 040402a3  sb zero,69(s0)
+32f0: f65ff06f  j 3254 <xQueuePeek+0xa0>
+32f4: 00071463  bnez a4,32fc <xQueuePeek+0x148>
+32f8: 30046073  csrsi mstatus,8
+32fc: 00040513  mv a0,s0
+3300: a50ff0ef  jal 2550 <prvUnlockQueue>
+3304: 9ddfd0ef  jal ce0 <xTaskResumeAll>
+3308: 30047073  csrci mstatus,8
+330c: 0044a783  lw a5,4(s1)
+3310: 03842703  lw a4,56(s0)
+3314: 00178693  addi a3,a5,1
+3318: 00d4a223  sw a3,4(s1)
+331c: fa0700e3  beqz a4,32bc <xQueuePeek+0x108>
+3320: 04042603  lw a2,64(s0)
+3324: 00c42903  lw s2,12(s0)
+3328: 00060e63  beqz a2,3344 <xQueuePeek+0x190>
+332c: 00842783  lw a5,8(s0)
+3330: 00c905b3  add a1,s2,a2
+3334: 00b42623  sw a1,12(s0)
+3338: 0af5f863  bgeu a1,a5,33e8 <xQueuePeek+0x234>
+333c: 00098513  mv a0,s3
+3340: 700010ef  jal 4a40 <memcpy>
+3344: 02442783  lw a5,36(s0)
+3348: 01242623  sw s2,12(s0)
+334c: 0a079463  bnez a5,33f4 <xQueuePeek+0x240>
+3350: 0044a783  lw a5,4(s1)
+3354: fff78793  addi a5,a5,-1
+3358: 00f4a223  sw a5,4(s1)
+335c: 00079463  bnez a5,3364 <xQueuePeek+0x1b0>
+3360: 30046073  csrsi mstatus,8
+3364: 03c12083  lw ra,60(sp)
+3368: 03812403  lw s0,56(sp)
+336c: 03412483  lw s1,52(sp)
+3370: 03012903  lw s2,48(sp)
+3374: 02c12983  lw s3,44(sp)
+3378: 00100513  li a0,1
+337c: 04010113  addi sp,sp,64
+3380: 00008067  ret
+3384: 00040513  mv a0,s0
+3388: 9c8ff0ef  jal 2550 <prvUnlockQueue>
+338c: 955fd0ef  jal ce0 <xTaskResumeAll>
+3390: 30047073  csrci mstatus,8
+3394: 03842703  lw a4,56(s0)
+3398: 0044a783  lw a5,4(s1)
+339c: 00070863  beqz a4,33ac <xQueuePeek+0x1f8>
+33a0: f00792e3  bnez a5,32a4 <xQueuePeek+0xf0>
+33a4: 30046073  csrsi mstatus,8
+33a8: efdff06f  j 32a4 <xQueuePeek+0xf0>
+33ac: f20790e3  bnez a5,32cc <xQueuePeek+0x118>
+33b0: 30046073  csrsi mstatus,8
+33b4: f19ff06f  j 32cc <xQueuePeek+0x118>
+33b8: 04042783  lw a5,64(s0)
+33bc: e20782e3  beqz a5,31e0 <xQueuePeek+0x2c>
+33c0: 00005537  lui a0,0x5
+33c4: 76800593  li a1,1896
+33c8: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+33cc: de9fc0ef  jal 1b4 <rtos_failed>
+33d0: e11ff06f  j 31e0 <xQueuePeek+0x2c>
+33d4: 00005537  lui a0,0x5
+33d8: 76400593  li a1,1892
+33dc: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+33e0: dd5fc0ef  jal 1b4 <rtos_failed>
+33e4: df9ff06f  j 31dc <xQueuePeek+0x28>
+33e8: 00042583  lw a1,0(s0)
+33ec: 00b42623  sw a1,12(s0)
+33f0: f4dff06f  j 333c <xQueuePeek+0x188>
+33f4: 02440513  addi a0,s0,36
+33f8: ffdfd0ef  jal 13f4 <xTaskRemoveFromEventList>
+33fc: f4050ae3  beqz a0,3350 <xQueuePeek+0x19c>
+3400: 00000073  ecall
+3404: f4dff06f  j 3350 <xQueuePeek+0x19c>
+
+00003408 <xQueueReceiveFromISR>:
+3408: fe010113  addi sp,sp,-32
+340c: 00812c23  sw s0,24(sp)
+3410: 00912a23  sw s1,20(sp)
+3414: 01212823  sw s2,16(sp)
+3418: 00112e23  sw ra,28(sp)
+341c: 01312623  sw s3,12(sp)
+3420: 00050413  mv s0,a0
+3424: 00058493  mv s1,a1
+3428: 00060913  mv s2,a2
+342c: 0a050a63  beqz a0,34e0 <xQueueReceiveFromISR+0xd8>
+3430: 08048663  beqz s1,34bc <xQueueReceiveFromISR+0xb4>
+3434: 03842983  lw s3,56(s0)
+3438: 02099263  bnez s3,345c <xQueueReceiveFromISR+0x54>
+343c: 00000513  li a0,0
+3440: 01c12083  lw ra,28(sp)
+3444: 01812403  lw s0,24(sp)
+3448: 01412483  lw s1,20(sp)
+344c: 01012903  lw s2,16(sp)
+3450: 00c12983  lw s3,12(sp)
+3454: 02010113  addi sp,sp,32
+3458: 00008067  ret
+345c: 01412423  sw s4,8(sp)
+3460: 04444a03  lbu s4,68(s0)
+3464: 04042603  lw a2,64(s0)
+3468: 018a1a13  slli s4,s4,0x18
+346c: 418a5a13  srai s4,s4,0x18
+3470: 02060463  beqz a2,3498 <xQueueReceiveFromISR+0x90>
+3474: 00c42583  lw a1,12(s0)
+3478: 00842783  lw a5,8(s0)
+347c: 00c585b3  add a1,a1,a2
+3480: 00b42623  sw a1,12(s0)
+3484: 00f5e663  bltu a1,a5,3490 <xQueueReceiveFromISR+0x88>
+3488: 00042583  lw a1,0(s0)
+348c: 00b42623  sw a1,12(s0)
+3490: 00048513  mv a0,s1
+3494: 5ac010ef  jal 4a40 <memcpy>
+3498: fff98993  addi s3,s3,-1
+349c: 03342c23  sw s3,56(s0)
+34a0: fff00793  li a5,-1
+34a4: 04fa1a63  bne s4,a5,34f8 <xQueueReceiveFromISR+0xf0>
+34a8: 01042783  lw a5,16(s0)
+34ac: 08079463  bnez a5,3534 <xQueueReceiveFromISR+0x12c>
+34b0: 00812a03  lw s4,8(sp)
+34b4: 00100513  li a0,1
+34b8: f89ff06f  j 3440 <xQueueReceiveFromISR+0x38>
+34bc: 04042783  lw a5,64(s0)
+34c0: 04079e63  bnez a5,351c <xQueueReceiveFromISR+0x114>
+34c4: 03842983  lw s3,56(s0)
+34c8: f6098ae3  beqz s3,343c <xQueueReceiveFromISR+0x34>
+34cc: 01412423  sw s4,8(sp)
+34d0: 04444a03  lbu s4,68(s0)
+34d4: 018a1a13  slli s4,s4,0x18
+34d8: 418a5a13  srai s4,s4,0x18
+34dc: fbdff06f  j 3498 <xQueueReceiveFromISR+0x90>
+34e0: 000015b7  lui a1,0x1
+34e4: 00005537  lui a0,0x5
+34e8: 80058593  addi a1,a1,-2048 # 800 <xTaskIncrementTick.part.0+0xa4>
+34ec: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+34f0: cc5fc0ef  jal 1b4 <rtos_failed>
+34f4: f3dff06f  j 3430 <xQueueReceiveFromISR+0x28>
+34f8: b8dfd0ef  jal 1084 <uxTaskGetNumberOfTasks>
+34fc: faaa7ae3  bgeu s4,a0,34b0 <xQueueReceiveFromISR+0xa8>
+3500: 07f00793  li a5,127
+3504: 04fa0663  beq s4,a5,3550 <xQueueReceiveFromISR+0x148>
+3508: 001a0a13  addi s4,s4,1
+350c: 018a1a13  slli s4,s4,0x18
+3510: 418a5a13  srai s4,s4,0x18
+3514: 05440223  sb s4,68(s0)
+3518: f99ff06f  j 34b0 <xQueueReceiveFromISR+0xa8>
+351c: 000015b7  lui a1,0x1
+3520: 00005537  lui a0,0x5
+3524: 80158593  addi a1,a1,-2047 # 801 <xTaskIncrementTick.part.0+0xa5>
+3528: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+352c: c89fc0ef  jal 1b4 <rtos_failed>
+3530: f05ff06f  j 3434 <xQueueReceiveFromISR+0x2c>
+3534: 01040513  addi a0,s0,16
+3538: ebdfd0ef  jal 13f4 <xTaskRemoveFromEventList>
+353c: f6050ae3  beqz a0,34b0 <xQueueReceiveFromISR+0xa8>
+3540: f60908e3  beqz s2,34b0 <xQueueReceiveFromISR+0xa8>
+3544: 00100793  li a5,1
+3548: 00f92023  sw a5,0(s2)
+354c: f65ff06f  j 34b0 <xQueueReceiveFromISR+0xa8>
+3550: 000015b7  lui a1,0x1
+3554: 00005537  lui a0,0x5
+3558: 84758593  addi a1,a1,-1977 # 847 <xTaskIncrementTick.part.0+0xeb>
+355c: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+3560: c55fc0ef  jal 1b4 <rtos_failed>
+3564: fa5ff06f  j 3508 <xQueueReceiveFromISR+0x100>
+
+00003568 <xQueuePeekFromISR>:
+3568: ff010113  addi sp,sp,-16
+356c: 00812423  sw s0,8(sp)
+3570: 00912223  sw s1,4(sp)
+3574: 00112623  sw ra,12(sp)
+3578: 00050413  mv s0,a0
+357c: 00058493  mv s1,a1
+3580: 0a050663  beqz a0,362c <xQueuePeekFromISR+0xc4>
+3584: 04042603  lw a2,64(s0)
+3588: 02048463  beqz s1,35b0 <xQueuePeekFromISR+0x48>
+358c: 02060463  beqz a2,35b4 <xQueuePeekFromISR+0x4c>
+3590: 03842783  lw a5,56(s0)
+3594: 06079663  bnez a5,3600 <xQueuePeekFromISR+0x98>
+3598: 00c12083  lw ra,12(sp)
+359c: 00812403  lw s0,8(sp)
+35a0: 00412483  lw s1,4(sp)
+35a4: 00000513  li a0,0
+35a8: 01010113  addi sp,sp,16
+35ac: 00008067  ret
+35b0: 08061a63  bnez a2,3644 <xQueuePeekFromISR+0xdc>
+35b4: 000015b7  lui a1,0x1
+35b8: 00005537  lui a0,0x5
+35bc: 86658593  addi a1,a1,-1946 # 866 <xTaskIncrementTick.part.0+0x10a>
+35c0: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+35c4: bf1fc0ef  jal 1b4 <rtos_failed>
+35c8: 03842783  lw a5,56(s0)
+35cc: fc0786e3  beqz a5,3598 <xQueuePeekFromISR+0x30>
+35d0: 04042603  lw a2,64(s0)
+35d4: 01212023  sw s2,0(sp)
+35d8: 00c42903  lw s2,12(s0)
+35dc: 02061663  bnez a2,3608 <xQueuePeekFromISR+0xa0>
+35e0: 01242623  sw s2,12(s0)
+35e4: 00c12083  lw ra,12(sp)
+35e8: 00812403  lw s0,8(sp)
+35ec: 00012903  lw s2,0(sp)
+35f0: 00412483  lw s1,4(sp)
+35f4: 00100513  li a0,1
+35f8: 01010113  addi sp,sp,16
+35fc: 00008067  ret
+3600: 01212023  sw s2,0(sp)
+3604: 00c42903  lw s2,12(s0)
+3608: 00842783  lw a5,8(s0)
+360c: 00c905b3  add a1,s2,a2
+3610: 00b42623  sw a1,12(s0)
+3614: 00f5e663  bltu a1,a5,3620 <xQueuePeekFromISR+0xb8>
+3618: 00042583  lw a1,0(s0)
+361c: 00b42623  sw a1,12(s0)
+3620: 00048513  mv a0,s1
+3624: 41c010ef  jal 4a40 <memcpy>
+3628: fb9ff06f  j 35e0 <xQueuePeekFromISR+0x78>
+362c: 000015b7  lui a1,0x1
+3630: 00005537  lui a0,0x5
+3634: 86458593  addi a1,a1,-1948 # 864 <xTaskIncrementTick.part.0+0x108>
+3638: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+363c: b79fc0ef  jal 1b4 <rtos_failed>
+3640: f45ff06f  j 3584 <xQueuePeekFromISR+0x1c>
+3644: 000015b7  lui a1,0x1
+3648: 00005537  lui a0,0x5
+364c: 86558593  addi a1,a1,-1947 # 865 <xTaskIncrementTick.part.0+0x109>
+3650: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+3654: b61fc0ef  jal 1b4 <rtos_failed>
+3658: 04042603  lw a2,64(s0)
+365c: f31ff06f  j 358c <xQueuePeekFromISR+0x24>
+
+00003660 <uxQueueMessagesWaiting>:
+3660: ff010113  addi sp,sp,-16
+3664: 00812423  sw s0,8(sp)
+3668: 00112623  sw ra,12(sp)
+366c: 00050413  mv s0,a0
+3670: 02050663  beqz a0,369c <uxQueueMessagesWaiting+0x3c>
+3674: 30047073  csrci mstatus,8
+3678: 000087b7  lui a5,0x8
+367c: 0047a783  lw a5,4(a5) # 8004 <xCriticalNesting>
+3680: 03842503  lw a0,56(s0)
+3684: 00079463  bnez a5,368c <uxQueueMessagesWaiting+0x2c>
+3688: 30046073  csrsi mstatus,8
+368c: 00c12083  lw ra,12(sp)
+3690: 00812403  lw s0,8(sp)
+3694: 01010113  addi sp,sp,16
+3698: 00008067  ret
+369c: 000015b7  lui a1,0x1
+36a0: 00005537  lui a0,0x5
+36a4: 89e58593  addi a1,a1,-1890 # 89e <xTaskIncrementTick.part.0+0x142>
+36a8: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+36ac: b09fc0ef  jal 1b4 <rtos_failed>
+36b0: fc5ff06f  j 3674 <uxQueueMessagesWaiting+0x14>
+
+000036b4 <uxQueueSpacesAvailable>:
+36b4: ff010113  addi sp,sp,-16
+36b8: 00812423  sw s0,8(sp)
+36bc: 00112623  sw ra,12(sp)
+36c0: 00050413  mv s0,a0
+36c4: 02050a63  beqz a0,36f8 <uxQueueSpacesAvailable+0x44>
+36c8: 30047073  csrci mstatus,8
+36cc: 000087b7  lui a5,0x8
+36d0: 03842703  lw a4,56(s0)
+36d4: 03c42503  lw a0,60(s0)
+36d8: 0047a783  lw a5,4(a5) # 8004 <xCriticalNesting>
+36dc: 40e50533  sub a0,a0,a4
+36e0: 00079463  bnez a5,36e8 <uxQueueSpacesAvailable+0x34>
+36e4: 30046073  csrsi mstatus,8
+36e8: 00c12083  lw ra,12(sp)
+36ec: 00812403  lw s0,8(sp)
+36f0: 01010113  addi sp,sp,16
+36f4: 00008067  ret
+36f8: 000015b7  lui a1,0x1
+36fc: 00005537  lui a0,0x5
+3700: 8b358593  addi a1,a1,-1869 # 8b3 <xTaskIncrementTick.part.0+0x157>
+3704: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+3708: aadfc0ef  jal 1b4 <rtos_failed>
+370c: fbdff06f  j 36c8 <uxQueueSpacesAvailable+0x14>
+
+00003710 <uxQueueMessagesWaitingFromISR>:
+3710: ff010113  addi sp,sp,-16
+3714: 00812423  sw s0,8(sp)
+3718: 00112623  sw ra,12(sp)
+371c: 00050413  mv s0,a0
+3720: 00050c63  beqz a0,3738 <uxQueueMessagesWaitingFromISR+0x28>
+3724: 03842503  lw a0,56(s0)
+3728: 00c12083  lw ra,12(sp)
+372c: 00812403  lw s0,8(sp)
+3730: 01010113  addi sp,sp,16
+3734: 00008067  ret
+3738: 000015b7  lui a1,0x1
+373c: 00005537  lui a0,0x5
+3740: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+3744: 8c858593  addi a1,a1,-1848 # 8c8 <xTaskIncrementTick.part.0+0x16c>
+3748: a6dfc0ef  jal 1b4 <rtos_failed>
+374c: 03842503  lw a0,56(s0)
+3750: 00c12083  lw ra,12(sp)
+3754: 00812403  lw s0,8(sp)
+3758: 01010113  addi sp,sp,16
+375c: 00008067  ret
+
+00003760 <vQueueDelete>:
+3760: ff010113  addi sp,sp,-16
+3764: 00812423  sw s0,8(sp)
+3768: 00112623  sw ra,12(sp)
+376c: 00050413  mv s0,a0
+3770: 00050c63  beqz a0,3788 <vQueueDelete+0x28>
+3774: 00040513  mv a0,s0
+3778: 00812403  lw s0,8(sp)
+377c: 00c12083  lw ra,12(sp)
+3780: 01010113  addi sp,sp,16
+3784: 66d0006f  j 45f0 <vPortFree>
+3788: 000015b7  lui a1,0x1
+378c: 00005537  lui a0,0x5
+3790: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+3794: 8d758593  addi a1,a1,-1833 # 8d7 <xTaskIncrementTick.part.0+0x17b>
+3798: a1dfc0ef  jal 1b4 <rtos_failed>
+379c: 00040513  mv a0,s0
+37a0: 00812403  lw s0,8(sp)
+37a4: 00c12083  lw ra,12(sp)
+37a8: 01010113  addi sp,sp,16
+37ac: 6450006f  j 45f0 <vPortFree>
+
+000037b0 <uxQueueGetQueueItemSize>:
+37b0: 04052503  lw a0,64(a0)
+37b4: 00008067  ret
+
+000037b8 <uxQueueGetQueueLength>:
+37b8: 03c52503  lw a0,60(a0)
+37bc: 00008067  ret
+
+000037c0 <xQueueIsQueueEmptyFromISR>:
+37c0: ff010113  addi sp,sp,-16
+37c4: 00812423  sw s0,8(sp)
+37c8: 00112623  sw ra,12(sp)
+37cc: 00050413  mv s0,a0
+37d0: 00050e63  beqz a0,37ec <xQueueIsQueueEmptyFromISR+0x2c>
+37d4: 03842503  lw a0,56(s0)
+37d8: 00c12083  lw ra,12(sp)
+37dc: 00812403  lw s0,8(sp)
+37e0: 00153513  seqz a0,a0
+37e4: 01010113  addi sp,sp,16
+37e8: 00008067  ret
+37ec: 000015b7  lui a1,0x1
+37f0: 00005537  lui a0,0x5
+37f4: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+37f8: a5558593  addi a1,a1,-1451 # a55 <xTaskCreate+0x101>
+37fc: 9b9fc0ef  jal 1b4 <rtos_failed>
+3800: 03842503  lw a0,56(s0)
+3804: 00c12083  lw ra,12(sp)
+3808: 00812403  lw s0,8(sp)
+380c: 00153513  seqz a0,a0
+3810: 01010113  addi sp,sp,16
+3814: 00008067  ret
+
+00003818 <xQueueIsQueueFullFromISR>:
+3818: ff010113  addi sp,sp,-16
+381c: 00812423  sw s0,8(sp)
+3820: 00112623  sw ra,12(sp)
+3824: 00050413  mv s0,a0
+3828: 02050263  beqz a0,384c <xQueueIsQueueFullFromISR+0x34>
+382c: 03842783  lw a5,56(s0)
+3830: 03c42503  lw a0,60(s0)
+3834: 00c12083  lw ra,12(sp)
+3838: 00812403  lw s0,8(sp)
+383c: 40f50533  sub a0,a0,a5
+3840: 00153513  seqz a0,a0
+3844: 01010113  addi sp,sp,16
+3848: 00008067  ret
+384c: 000015b7  lui a1,0x1
+3850: 00005537  lui a0,0x5
+3854: d1850513  addi a0,a0,-744 # 4d18 <__clzsi2+0x134>
+3858: a8258593  addi a1,a1,-1406 # a82 <xTaskCreate+0x12e>
+385c: 959fc0ef  jal 1b4 <rtos_failed>
+3860: 03842783  lw a5,56(s0)
+3864: 03c42503  lw a0,60(s0)
+3868: 00c12083  lw ra,12(sp)
+386c: 00812403  lw s0,8(sp)
+3870: 40f50533  sub a0,a0,a5
+3874: 00153513  seqz a0,a0
+3878: 01010113  addi sp,sp,16
+387c: 00008067  ret
+
+00003880 <vListInitialise>:
+3880: 00850793  addi a5,a0,8
+3884: fff00713  li a4,-1
+3888: 00f52223  sw a5,4(a0)
+388c: 00e52423  sw a4,8(a0)
+3890: 00f52623  sw a5,12(a0)
+3894: 00f52823  sw a5,16(a0)
+3898: 00052023  sw zero,0(a0)
+389c: 00008067  ret
+
+000038a0 <vListInitialiseItem>:
+38a0: 00052823  sw zero,16(a0)
+38a4: 00008067  ret
+
+000038a8 <vListInsertEnd>:
+38a8: 00452703  lw a4,4(a0)
+38ac: 00052783  lw a5,0(a0)
+38b0: 00872683  lw a3,8(a4)
+38b4: 00e5a223  sw a4,4(a1)
+38b8: 00178793  addi a5,a5,1
+38bc: 00d5a423  sw a3,8(a1)
+38c0: 00b6a223  sw a1,4(a3)
+38c4: 00b72423  sw a1,8(a4)
+38c8: 00a5a823  sw a0,16(a1)
+38cc: 00f52023  sw a5,0(a0)
+38d0: 00008067  ret
+
+000038d4 <vListInsert>:
+38d4: 0005a603  lw a2,0(a1)
+38d8: fff00713  li a4,-1
+38dc: 00850793  addi a5,a0,8
+38e0: 02e60c63  beq a2,a4,3918 <vListInsert+0x44>
+38e4: 00078693  mv a3,a5
+38e8: 0047a783  lw a5,4(a5)
+38ec: 0007a703  lw a4,0(a5)
+38f0: fee67ae3  bgeu a2,a4,38e4 <vListInsert+0x10>
+38f4: 00f5a223  sw a5,4(a1)
+38f8: 00b7a423  sw a1,8(a5)
+38fc: 00052783  lw a5,0(a0)
+3900: 00d5a423  sw a3,8(a1)
+3904: 00b6a223  sw a1,4(a3)
+3908: 00a5a823  sw a0,16(a1)
+390c: 00178793  addi a5,a5,1
+3910: 00f52023  sw a5,0(a0)
+3914: 00008067  ret
+3918: 01052683  lw a3,16(a0)
+391c: 0046a783  lw a5,4(a3)
+3920: fd5ff06f  j 38f4 <vListInsert+0x20>
+
+00003924 <uxListRemove>:
+3924: 01052703  lw a4,16(a0)
+3928: 00452683  lw a3,4(a0)
+392c: 00852783  lw a5,8(a0)
+3930: 00472603  lw a2,4(a4)
+3934: 00f6a423  sw a5,8(a3)
+3938: 00d7a223  sw a3,4(a5)
+393c: 00a60c63  beq a2,a0,3954 <uxListRemove+0x30>
+3940: 00072783  lw a5,0(a4)
+3944: 00052823  sw zero,16(a0)
+3948: fff78513  addi a0,a5,-1
+394c: 00a72023  sw a0,0(a4)
+3950: 00008067  ret
+3954: 00f72223  sw a5,4(a4)
+3958: 00072783  lw a5,0(a4)
+395c: 00052823  sw zero,16(a0)
+3960: fff78513  addi a0,a5,-1
+3964: 00a72023  sw a0,0(a4)
+3968: 00008067  ret
+
+0000396c <vPortSetupTimerInterrupt>:
+396c: ff010113  addi sp,sp,-16
+3970: f14027f3  csrr a5,mhartid
+3974: 00f12623  sw a5,12(sp)
+3978: 00c12503  lw a0,12(sp)
+397c: 300007b7  lui a5,0x30000
+3980: 00878793  addi a5,a5,8 # 30000008 <_stack_top+0x2fff0008>
+3984: 00351513  slli a0,a0,0x3
+3988: 00008837  lui a6,0x8
+398c: 00f50533  add a0,a0,a5
+3990: 12080813  addi a6,a6,288 # 8120 <pullMachineTimerCompareRegister>
+3994: 300007b7  lui a5,0x30000
+3998: 00a82023  sw a0,0(a6)
+399c: 300005b7  lui a1,0x30000
+39a0: 00478793  addi a5,a5,4 # 30000004 <_stack_top+0x2fff0004>
+39a4: 0007a683  lw a3,0(a5)
+39a8: 0005a603  lw a2,0(a1) # 30000000 <_stack_top+0x2fff0000>
+39ac: 0007a703  lw a4,0(a5)
+39b0: fed71ae3  bne a4,a3,39a4 <vPortSetupTimerInterrupt+0x38>
+39b4: 000016b7  lui a3,0x1
+39b8: 38868693  addi a3,a3,904 # 1388 <vTaskPlaceOnUnorderedEventList+0x70>
+39bc: 000027b7  lui a5,0x2
+39c0: 00d606b3  add a3,a2,a3
+39c4: 71078793  addi a5,a5,1808 # 2710 <xQueueGenericReset+0x7c>
+39c8: 00f607b3  add a5,a2,a5
+39cc: 00c6b5b3  sltu a1,a3,a2
+39d0: 00d52023  sw a3,0(a0)
+39d4: 00e583b3  add t2,a1,a4
+39d8: 00c7b633  sltu a2,a5,a2
+39dc: 00752223  sw t2,4(a0)
+39e0: 00e60633  add a2,a2,a4
+39e4: 00f82423  sw a5,8(a6)
+39e8: 00c82623  sw a2,12(a6)
+39ec: 01010113  addi sp,sp,16
+39f0: 00008067  ret
+
+000039f4 <xPortStartScheduler>:
+39f4: 00008537  lui a0,0x8
+39f8: ff010113  addi sp,sp,-16
+39fc: 40000613  li a2,1024
+3a00: 0ee00593  li a1,238
+3a04: 13050513  addi a0,a0,304 # 8130 <xISRStack>
+3a08: 00112623  sw ra,12(sp)
+3a0c: 759000ef  jal 4964 <memset>
+3a10: f5dff0ef  jal 396c <vPortSetupTimerInterrupt>
+3a14: 000017b7  lui a5,0x1
+3a18: 88078793  addi a5,a5,-1920 # 880 <xTaskIncrementTick.part.0+0x124>
+3a1c: 3047a073  csrs mie,a5
+3a20: 078000ef  jal 3a98 <xPortStartFirstTask>
+3a24: 00c12083  lw ra,12(sp)
+3a28: 00000513  li a0,0
+3a2c: 01010113  addi sp,sp,16
+3a30: 00008067  ret
+
+00003a34 <vPortEndScheduler>:
+3a34: 0000006f  j 3a34 <vPortEndScheduler>
+
+00003a38 <pxPortInitialiseStack>:
+3a38: 300022f3  csrr t0,mstatus
+3a3c: ff72f293  andi t0,t0,-9
+3a40: 18800313  li t1,392
+3a44: 00431313  slli t1,t1,0x4
+3a48: 0062e2b3  or t0,t0,t1
+3a4c: ffc50513  addi a0,a0,-4
+3a50: 00552023  sw t0,0(a0)
+3a54: ffc50513  addi a0,a0,-4
+3a58: 00052023  sw zero,0(a0)
+3a5c: fa850513  addi a0,a0,-88
+3a60: 00c52023  sw a2,0(a0)
+3a64: fe850513  addi a0,a0,-24
+3a68: 00005297  auipc t0,0x5
+3a6c: ac82a283  lw t0,-1336(t0) # 8530 <xTaskReturnAddress>
+3a70: 00552023  sw t0,0(a0)
+3a74: 00000293  li t0,0
+
+00003a78 <chip_specific_stack_frame>:
+3a78: 00028a63  beqz t0,3a8c <chip_specific_stack_frame+0x14>
+3a7c: ffc50513  addi a0,a0,-4
+3a80: 00052023  sw zero,0(a0)
+3a84: fff28293  addi t0,t0,-1
+3a88: ff1ff06f  j 3a78 <chip_specific_stack_frame>
+3a8c: ffc50513  addi a0,a0,-4
+3a90: 00b52023  sw a1,0(a0)
+3a94: 00008067  ret
+
+00003a98 <xPortStartFirstTask>:
+3a98: 00004117  auipc sp,0x4
+3a9c: 62012103  lw sp,1568(sp) # 80b8 <pxCurrentTCB>
+3aa0: 00012103  lw sp,0(sp)
+3aa4: 00012083  lw ra,0(sp)
+3aa8: 01012383  lw t2,16(sp)
+3aac: 01412403  lw s0,20(sp)
+3ab0: 01812483  lw s1,24(sp)
+3ab4: 01c12503  lw a0,28(sp)
+3ab8: 02012583  lw a1,32(sp)
+3abc: 02412603  lw a2,36(sp)
+3ac0: 02812683  lw a3,40(sp)
+3ac4: 02c12703  lw a4,44(sp)
+3ac8: 03012783  lw a5,48(sp)
+3acc: 03412803  lw a6,52(sp)
+3ad0: 03812883  lw a7,56(sp)
+3ad4: 03c12903  lw s2,60(sp)
+3ad8: 04012983  lw s3,64(sp)
+3adc: 04412a03  lw s4,68(sp)
+3ae0: 04812a83  lw s5,72(sp)
+3ae4: 04c12b03  lw s6,76(sp)
+3ae8: 05012b83  lw s7,80(sp)
+3aec: 05412c03  lw s8,84(sp)
+3af0: 05812c83  lw s9,88(sp)
+3af4: 05c12d03  lw s10,92(sp)
+3af8: 06012d83  lw s11,96(sp)
+3afc: 06412e03  lw t3,100(sp)
+3b00: 06812e83  lw t4,104(sp)
+3b04: 06c12f03  lw t5,108(sp)
+3b08: 07012f83  lw t6,112(sp)
+3b0c: 07412283  lw t0,116(sp)
+3b10: 00004317  auipc t1,0x4
+3b14: 4f032303  lw t1,1264(t1) # 8000 <pxCriticalNesting>
+3b18: 00532023  sw t0,0(t1)
+3b1c: 07812283  lw t0,120(sp)
+3b20: 00828293  addi t0,t0,8
+3b24: 30029073  csrw mstatus,t0
+3b28: 00812283  lw t0,8(sp)
+3b2c: 00c12303  lw t1,12(sp)
+3b30: 07c10113  addi sp,sp,124
+3b34: 00008067  ret
+
+00003b38 <freertos_risc_v_application_exception_handler>:
+3b38: 342022f3  csrr t0,mcause
+3b3c: 34102373  csrr t1,mepc
+3b40: 300023f3  csrr t2,mstatus
+3b44: 0000006f  j 3b44 <freertos_risc_v_application_exception_handler+0xc>
+
+00003b48 <freertos_risc_v_application_interrupt_handler>:
+3b48: 342022f3  csrr t0,mcause
+3b4c: 34102373  csrr t1,mepc
+3b50: 300023f3  csrr t2,mstatus
+3b54: 0000006f  j 3b54 <freertos_risc_v_application_interrupt_handler+0xc>
+
+00003b58 <freertos_risc_v_exception_handler>:
+3b58: f8410113  addi sp,sp,-124
+3b5c: 00112223  sw ra,4(sp)
+3b60: 00512423  sw t0,8(sp)
+3b64: 00612623  sw t1,12(sp)
+3b68: 00712823  sw t2,16(sp)
+3b6c: 00812a23  sw s0,20(sp)
+3b70: 00912c23  sw s1,24(sp)
+3b74: 00a12e23  sw a0,28(sp)
+3b78: 02b12023  sw a1,32(sp)
+3b7c: 02c12223  sw a2,36(sp)
+3b80: 02d12423  sw a3,40(sp)
+3b84: 02e12623  sw a4,44(sp)
+3b88: 02f12823  sw a5,48(sp)
+3b8c: 03012a23  sw a6,52(sp)
+3b90: 03112c23  sw a7,56(sp)
+3b94: 03212e23  sw s2,60(sp)
+3b98: 05312023  sw s3,64(sp)
+3b9c: 05412223  sw s4,68(sp)
+3ba0: 05512423  sw s5,72(sp)
+3ba4: 05612623  sw s6,76(sp)
+3ba8: 05712823  sw s7,80(sp)
+3bac: 05812a23  sw s8,84(sp)
+3bb0: 05912c23  sw s9,88(sp)
+3bb4: 05a12e23  sw s10,92(sp)
+3bb8: 07b12023  sw s11,96(sp)
+3bbc: 07c12223  sw t3,100(sp)
+3bc0: 07d12423  sw t4,104(sp)
+3bc4: 07e12623  sw t5,108(sp)
+3bc8: 07f12823  sw t6,112(sp)
+3bcc: 00004297  auipc t0,0x4
+3bd0: 4382a283  lw t0,1080(t0) # 8004 <xCriticalNesting>
+3bd4: 06512a23  sw t0,116(sp)
+3bd8: 300022f3  csrr t0,mstatus
+3bdc: 06512c23  sw t0,120(sp)
+3be0: 00004297  auipc t0,0x4
+3be4: 4d82a283  lw t0,1240(t0) # 80b8 <pxCurrentTCB>
+3be8: 0022a023  sw sp,0(t0)
+3bec: 34202573  csrr a0,mcause
+3bf0: 341025f3  csrr a1,mepc
+3bf4: 00458593  addi a1,a1,4
+3bf8: 00b12023  sw a1,0(sp)
+3bfc: 00001117  auipc sp,0x1
+3c00: 23012103  lw sp,560(sp) # 4e2c <xISRStackTop>
+3c04: 00b00293  li t0,11
+3c08: 0a551663  bne a0,t0,3cb4 <other_exception>
+3c0c: d7cfd0ef  jal 1188 <vTaskSwitchContext>
+3c10: 00004317  auipc t1,0x4
+3c14: 4a832303  lw t1,1192(t1) # 80b8 <pxCurrentTCB>
+3c18: 00032103  lw sp,0(t1)
+3c1c: 00012283  lw t0,0(sp)
+3c20: 34129073  csrw mepc,t0
+3c24: 07812283  lw t0,120(sp)
+3c28: 30029073  csrw mstatus,t0
+3c2c: 07412283  lw t0,116(sp)
+3c30: 00004317  auipc t1,0x4
+3c34: 3d032303  lw t1,976(t1) # 8000 <pxCriticalNesting>
+3c38: 00532023  sw t0,0(t1)
+3c3c: 00412083  lw ra,4(sp)
+3c40: 00812283  lw t0,8(sp)
+3c44: 00c12303  lw t1,12(sp)
+3c48: 01012383  lw t2,16(sp)
+3c4c: 01412403  lw s0,20(sp)
+3c50: 01812483  lw s1,24(sp)
+3c54: 01c12503  lw a0,28(sp)
+3c58: 02012583  lw a1,32(sp)
+3c5c: 02412603  lw a2,36(sp)
+3c60: 02812683  lw a3,40(sp)
+3c64: 02c12703  lw a4,44(sp)
+3c68: 03012783  lw a5,48(sp)
+3c6c: 03412803  lw a6,52(sp)
+3c70: 03812883  lw a7,56(sp)
+3c74: 03c12903  lw s2,60(sp)
+3c78: 04012983  lw s3,64(sp)
+3c7c: 04412a03  lw s4,68(sp)
+3c80: 04812a83  lw s5,72(sp)
+3c84: 04c12b03  lw s6,76(sp)
+3c88: 05012b83  lw s7,80(sp)
+3c8c: 05412c03  lw s8,84(sp)
+3c90: 05812c83  lw s9,88(sp)
+3c94: 05c12d03  lw s10,92(sp)
+3c98: 06012d83  lw s11,96(sp)
+3c9c: 06412e03  lw t3,100(sp)
+3ca0: 06812e83  lw t4,104(sp)
+3ca4: 06c12f03  lw t5,108(sp)
+3ca8: 07012f83  lw t6,112(sp)
+3cac: 07c10113  addi sp,sp,124
+3cb0: 30200073  mret
+
+00003cb4 <other_exception>:
+3cb4: e85ff0ef  jal 3b38 <freertos_risc_v_application_exception_handler>
+3cb8: 00004317  auipc t1,0x4
+3cbc: 40032303  lw t1,1024(t1) # 80b8 <pxCurrentTCB>
+3cc0: 00032103  lw sp,0(t1)
+3cc4: 00012283  lw t0,0(sp)
+3cc8: 34129073  csrw mepc,t0
+3ccc: 07812283  lw t0,120(sp)
+3cd0: 30029073  csrw mstatus,t0
+3cd4: 07412283  lw t0,116(sp)
+3cd8: 00004317  auipc t1,0x4
+3cdc: 32832303  lw t1,808(t1) # 8000 <pxCriticalNesting>
+3ce0: 00532023  sw t0,0(t1)
+3ce4: 00412083  lw ra,4(sp)
+3ce8: 00812283  lw t0,8(sp)
+3cec: 00c12303  lw t1,12(sp)
+3cf0: 01012383  lw t2,16(sp)
+3cf4: 01412403  lw s0,20(sp)
+3cf8: 01812483  lw s1,24(sp)
+3cfc: 01c12503  lw a0,28(sp)
+3d00: 02012583  lw a1,32(sp)
+3d04: 02412603  lw a2,36(sp)
+3d08: 02812683  lw a3,40(sp)
+3d0c: 02c12703  lw a4,44(sp)
+3d10: 03012783  lw a5,48(sp)
+3d14: 03412803  lw a6,52(sp)
+3d18: 03812883  lw a7,56(sp)
+3d1c: 03c12903  lw s2,60(sp)
+3d20: 04012983  lw s3,64(sp)
+3d24: 04412a03  lw s4,68(sp)
+3d28: 04812a83  lw s5,72(sp)
+3d2c: 04c12b03  lw s6,76(sp)
+3d30: 05012b83  lw s7,80(sp)
+3d34: 05412c03  lw s8,84(sp)
+3d38: 05812c83  lw s9,88(sp)
+3d3c: 05c12d03  lw s10,92(sp)
+3d40: 06012d83  lw s11,96(sp)
+3d44: 06412e03  lw t3,100(sp)
+3d48: 06812e83  lw t4,104(sp)
+3d4c: 06c12f03  lw t5,108(sp)
+3d50: 07012f83  lw t6,112(sp)
+3d54: 07c10113  addi sp,sp,124
+3d58: 30200073  mret
+
+00003d5c <freertos_risc_v_interrupt_handler>:
+3d5c: f8410113  addi sp,sp,-124
+3d60: 00112223  sw ra,4(sp)
+3d64: 00512423  sw t0,8(sp)
+3d68: 00612623  sw t1,12(sp)
+3d6c: 00712823  sw t2,16(sp)
+3d70: 00812a23  sw s0,20(sp)
+3d74: 00912c23  sw s1,24(sp)
+3d78: 00a12e23  sw a0,28(sp)
+3d7c: 02b12023  sw a1,32(sp)
+3d80: 02c12223  sw a2,36(sp)
+3d84: 02d12423  sw a3,40(sp)
+3d88: 02e12623  sw a4,44(sp)
+3d8c: 02f12823  sw a5,48(sp)
+3d90: 03012a23  sw a6,52(sp)
+3d94: 03112c23  sw a7,56(sp)
+3d98: 03212e23  sw s2,60(sp)
+3d9c: 05312023  sw s3,64(sp)
+3da0: 05412223  sw s4,68(sp)
+3da4: 05512423  sw s5,72(sp)
+3da8: 05612623  sw s6,76(sp)
+3dac: 05712823  sw s7,80(sp)
+3db0: 05812a23  sw s8,84(sp)
+3db4: 05912c23  sw s9,88(sp)
+3db8: 05a12e23  sw s10,92(sp)
+3dbc: 07b12023  sw s11,96(sp)
+3dc0: 07c12223  sw t3,100(sp)
+3dc4: 07d12423  sw t4,104(sp)
+3dc8: 07e12623  sw t5,108(sp)
+3dcc: 07f12823  sw t6,112(sp)
+3dd0: 00004297  auipc t0,0x4
+3dd4: 2342a283  lw t0,564(t0) # 8004 <xCriticalNesting>
+3dd8: 06512a23  sw t0,116(sp)
+3ddc: 300022f3  csrr t0,mstatus
+3de0: 06512c23  sw t0,120(sp)
+3de4: 00004297  auipc t0,0x4
+3de8: 2d42a283  lw t0,724(t0) # 80b8 <pxCurrentTCB>
+3dec: 0022a023  sw sp,0(t0)
+3df0: 34202573  csrr a0,mcause
+3df4: 341025f3  csrr a1,mepc
+3df8: 00b12023  sw a1,0(sp)
+3dfc: 00001117  auipc sp,0x1
+3e00: 03012103  lw sp,48(sp) # 4e2c <xISRStackTop>
+3e04: d45ff0ef  jal 3b48 <freertos_risc_v_application_interrupt_handler>
+3e08: 00004317  auipc t1,0x4
+3e0c: 2b032303  lw t1,688(t1) # 80b8 <pxCurrentTCB>
+3e10: 00032103  lw sp,0(t1)
+3e14: 00012283  lw t0,0(sp)
+3e18: 34129073  csrw mepc,t0
+3e1c: 07812283  lw t0,120(sp)
+3e20: 30029073  csrw mstatus,t0
+3e24: 07412283  lw t0,116(sp)
+3e28: 00004317  auipc t1,0x4
+3e2c: 1d832303  lw t1,472(t1) # 8000 <pxCriticalNesting>
+3e30: 00532023  sw t0,0(t1)
+3e34: 00412083  lw ra,4(sp)
+3e38: 00812283  lw t0,8(sp)
+3e3c: 00c12303  lw t1,12(sp)
+3e40: 01012383  lw t2,16(sp)
+3e44: 01412403  lw s0,20(sp)
+3e48: 01812483  lw s1,24(sp)
+3e4c: 01c12503  lw a0,28(sp)
+3e50: 02012583  lw a1,32(sp)
+3e54: 02412603  lw a2,36(sp)
+3e58: 02812683  lw a3,40(sp)
+3e5c: 02c12703  lw a4,44(sp)
+3e60: 03012783  lw a5,48(sp)
+3e64: 03412803  lw a6,52(sp)
+3e68: 03812883  lw a7,56(sp)
+3e6c: 03c12903  lw s2,60(sp)
+3e70: 04012983  lw s3,64(sp)
+3e74: 04412a03  lw s4,68(sp)
+3e78: 04812a83  lw s5,72(sp)
+3e7c: 04c12b03  lw s6,76(sp)
+3e80: 05012b83  lw s7,80(sp)
+3e84: 05412c03  lw s8,84(sp)
+3e88: 05812c83  lw s9,88(sp)
+3e8c: 05c12d03  lw s10,92(sp)
+3e90: 06012d83  lw s11,96(sp)
+3e94: 06412e03  lw t3,100(sp)
+3e98: 06812e83  lw t4,104(sp)
+3e9c: 06c12f03  lw t5,108(sp)
+3ea0: 07012f83  lw t6,112(sp)
+3ea4: 07c10113  addi sp,sp,124
+3ea8: 30200073  mret
+
+00003eac <freertos_risc_v_mtimer_interrupt_handler>:
+3eac: f8410113  addi sp,sp,-124
+3eb0: 00112223  sw ra,4(sp)
+3eb4: 00512423  sw t0,8(sp)
+3eb8: 00612623  sw t1,12(sp)
+3ebc: 00712823  sw t2,16(sp)
+3ec0: 00812a23  sw s0,20(sp)
+3ec4: 00912c23  sw s1,24(sp)
+3ec8: 00a12e23  sw a0,28(sp)
+3ecc: 02b12023  sw a1,32(sp)
+3ed0: 02c12223  sw a2,36(sp)
+3ed4: 02d12423  sw a3,40(sp)
+3ed8: 02e12623  sw a4,44(sp)
+3edc: 02f12823  sw a5,48(sp)
+3ee0: 03012a23  sw a6,52(sp)
+3ee4: 03112c23  sw a7,56(sp)
+3ee8: 03212e23  sw s2,60(sp)
+3eec: 05312023  sw s3,64(sp)
+3ef0: 05412223  sw s4,68(sp)
+3ef4: 05512423  sw s5,72(sp)
+3ef8: 05612623  sw s6,76(sp)
+3efc: 05712823  sw s7,80(sp)
+3f00: 05812a23  sw s8,84(sp)
+3f04: 05912c23  sw s9,88(sp)
+3f08: 05a12e23  sw s10,92(sp)
+3f0c: 07b12023  sw s11,96(sp)
+3f10: 07c12223  sw t3,100(sp)
+3f14: 07d12423  sw t4,104(sp)
+3f18: 07e12623  sw t5,108(sp)
+3f1c: 07f12823  sw t6,112(sp)
+3f20: 00004297  auipc t0,0x4
+3f24: 0e42a283  lw t0,228(t0) # 8004 <xCriticalNesting>
+3f28: 06512a23  sw t0,116(sp)
+3f2c: 300022f3  csrr t0,mstatus
+3f30: 06512c23  sw t0,120(sp)
+3f34: 00004297  auipc t0,0x4
+3f38: 1842a283  lw t0,388(t0) # 80b8 <pxCurrentTCB>
+3f3c: 0022a023  sw sp,0(t0)
+3f40: 34202573  csrr a0,mcause
+3f44: 341025f3  csrr a1,mepc
+3f48: 00b12023  sw a1,0(sp)
+3f4c: 00001117  auipc sp,0x1
+3f50: ee012103  lw sp,-288(sp) # 4e2c <xISRStackTop>
+3f54: 00004517  auipc a0,0x4
+3f58: 1cc52503  lw a0,460(a0) # 8120 <pullMachineTimerCompareRegister>
+3f5c: 00004597  auipc a1,0x4
+3f60: 0ac5a583  lw a1,172(a1) # 8008 <pullNextTime>
+3f64: fff00713  li a4,-1
+3f68: 0005a603  lw a2,0(a1)
+3f6c: 0045a683  lw a3,4(a1)
+3f70: 00e52023  sw a4,0(a0)
+3f74: 00d52223  sw a3,4(a0)
+3f78: 00c52023  sw a2,0(a0)
+3f7c: 00001297  auipc t0,0x1
+3f80: eac2a283  lw t0,-340(t0) # 4e28 <uxTimerIncrementsForOneTick>
+3f84: 00c28733  add a4,t0,a2
+3f88: 00c73333  sltu t1,a4,a2
+3f8c: 006683b3  add t2,a3,t1
+3f90: 00e5a023  sw a4,0(a1)
+3f94: 0075a223  sw t2,4(a1)
+3f98: 9c8fd0ef  jal 1160 <xTaskIncrementTick>
+3f9c: 00050463  beqz a0,3fa4 <exit_without_context_switch>
+3fa0: 9e8fd0ef  jal 1188 <vTaskSwitchContext>
+
+00003fa4 <exit_without_context_switch>:
+3fa4: 00004317  auipc t1,0x4
+3fa8: 11432303  lw t1,276(t1) # 80b8 <pxCurrentTCB>
+3fac: 00032103  lw sp,0(t1)
+3fb0: 00012283  lw t0,0(sp)
+3fb4: 34129073  csrw mepc,t0
+3fb8: 07812283  lw t0,120(sp)
+3fbc: 30029073  csrw mstatus,t0
+3fc0: 07412283  lw t0,116(sp)
+3fc4: 00004317  auipc t1,0x4
+3fc8: 03c32303  lw t1,60(t1) # 8000 <pxCriticalNesting>
+3fcc: 00532023  sw t0,0(t1)
+3fd0: 00412083  lw ra,4(sp)
+3fd4: 00812283  lw t0,8(sp)
+3fd8: 00c12303  lw t1,12(sp)
+3fdc: 01012383  lw t2,16(sp)
+3fe0: 01412403  lw s0,20(sp)
+3fe4: 01812483  lw s1,24(sp)
+3fe8: 01c12503  lw a0,28(sp)
+3fec: 02012583  lw a1,32(sp)
+3ff0: 02412603  lw a2,36(sp)
+3ff4: 02812683  lw a3,40(sp)
+3ff8: 02c12703  lw a4,44(sp)
+3ffc: 03012783  lw a5,48(sp)
+4000: 03412803  lw a6,52(sp)
+4004: 03812883  lw a7,56(sp)
+4008: 03c12903  lw s2,60(sp)
+400c: 04012983  lw s3,64(sp)
+4010: 04412a03  lw s4,68(sp)
+4014: 04812a83  lw s5,72(sp)
+4018: 04c12b03  lw s6,76(sp)
+401c: 05012b83  lw s7,80(sp)
+4020: 05412c03  lw s8,84(sp)
+4024: 05812c83  lw s9,88(sp)
+4028: 05c12d03  lw s10,92(sp)
+402c: 06012d83  lw s11,96(sp)
+4030: 06412e03  lw t3,100(sp)
+4034: 06812e83  lw t4,104(sp)
+4038: 06c12f03  lw t5,108(sp)
+403c: 07012f83  lw t6,112(sp)
+4040: 07c10113  addi sp,sp,124
+4044: 30200073  mret
+ ...
+
+00004100 <freertos_risc_v_trap_handler>:
+4100: f8410113  addi sp,sp,-124
+4104: 00112223  sw ra,4(sp)
+4108: 00512423  sw t0,8(sp)
+410c: 00612623  sw t1,12(sp)
+4110: 00712823  sw t2,16(sp)
+4114: 00812a23  sw s0,20(sp)
+4118: 00912c23  sw s1,24(sp)
+411c: 00a12e23  sw a0,28(sp)
+4120: 02b12023  sw a1,32(sp)
+4124: 02c12223  sw a2,36(sp)
+4128: 02d12423  sw a3,40(sp)
+412c: 02e12623  sw a4,44(sp)
+4130: 02f12823  sw a5,48(sp)
+4134: 03012a23  sw a6,52(sp)
+4138: 03112c23  sw a7,56(sp)
+413c: 03212e23  sw s2,60(sp)
+4140: 05312023  sw s3,64(sp)
+4144: 05412223  sw s4,68(sp)
+4148: 05512423  sw s5,72(sp)
+414c: 05612623  sw s6,76(sp)
+4150: 05712823  sw s7,80(sp)
+4154: 05812a23  sw s8,84(sp)
+4158: 05912c23  sw s9,88(sp)
+415c: 05a12e23  sw s10,92(sp)
+4160: 07b12023  sw s11,96(sp)
+4164: 07c12223  sw t3,100(sp)
+4168: 07d12423  sw t4,104(sp)
+416c: 07e12623  sw t5,108(sp)
+4170: 07f12823  sw t6,112(sp)
+4174: 00004297  auipc t0,0x4
+4178: e902a283  lw t0,-368(t0) # 8004 <xCriticalNesting>
+417c: 06512a23  sw t0,116(sp)
+4180: 300022f3  csrr t0,mstatus
+4184: 06512c23  sw t0,120(sp)
+4188: 00004297  auipc t0,0x4
+418c: f302a283  lw t0,-208(t0) # 80b8 <pxCurrentTCB>
+4190: 0022a023  sw sp,0(t0)
+4194: 34202573  csrr a0,mcause
+4198: 341025f3  csrr a1,mepc
+419c: 00055a63  bgez a0,41b0 <synchronous_exception>
+
+000041a0 <asynchronous_interrupt>:
+41a0: 00b12023  sw a1,0(sp)
+41a4: 00001117  auipc sp,0x1
+41a8: c8812103  lw sp,-888(sp) # 4e2c <xISRStackTop>
+41ac: 0180006f  j 41c4 <handle_interrupt>
+
+000041b0 <synchronous_exception>:
+41b0: 00458593  addi a1,a1,4
+41b4: 00b12023  sw a1,0(sp)
+41b8: 00001117  auipc sp,0x1
+41bc: c7412103  lw sp,-908(sp) # 4e2c <xISRStackTop>
+41c0: 0700006f  j 4230 <handle_exception>
+
+000041c4 <handle_interrupt>:
+41c4: 00100293  li t0,1
+41c8: 01f29293  slli t0,t0,0x1f
+41cc: 00728313  addi t1,t0,7
+41d0: 04651c63  bne a0,t1,4228 <application_interrupt_handler>
+41d4: 00004517  auipc a0,0x4
+41d8: f4c52503  lw a0,-180(a0) # 8120 <pullMachineTimerCompareRegister>
+41dc: 00004597  auipc a1,0x4
+41e0: e2c5a583  lw a1,-468(a1) # 8008 <pullNextTime>
+41e4: fff00713  li a4,-1
+41e8: 0005a603  lw a2,0(a1)
+41ec: 0045a683  lw a3,4(a1)
+41f0: 00e52023  sw a4,0(a0)
+41f4: 00d52223  sw a3,4(a0)
+41f8: 00c52023  sw a2,0(a0)
+41fc: 00001297  auipc t0,0x1
+4200: c2c2a283  lw t0,-980(t0) # 4e28 <uxTimerIncrementsForOneTick>
+4204: 00c28733  add a4,t0,a2
+4208: 00c73333  sltu t1,a4,a2
+420c: 006683b3  add t2,a3,t1
+4210: 00e5a023  sw a4,0(a1)
+4214: 0075a223  sw t2,4(a1)
+4218: f49fc0ef  jal 1160 <xTaskIncrementTick>
+421c: 02050663  beqz a0,4248 <processed_source>
+4220: f69fc0ef  jal 1188 <vTaskSwitchContext>
+4224: 0240006f  j 4248 <processed_source>
+
+00004228 <application_interrupt_handler>:
+4228: 921ff0ef  jal 3b48 <freertos_risc_v_application_interrupt_handler>
+422c: 01c0006f  j 4248 <processed_source>
+
+00004230 <handle_exception>:
+4230: 00b00293  li t0,11
+4234: 00551663  bne a0,t0,4240 <application_exception_handler>
+4238: f51fc0ef  jal 1188 <vTaskSwitchContext>
+423c: 00c0006f  j 4248 <processed_source>
+
+00004240 <application_exception_handler>:
+4240: 8f9ff0ef  jal 3b38 <freertos_risc_v_application_exception_handler>
+4244: 0040006f  j 4248 <processed_source>
+
+00004248 <processed_source>:
+4248: 00004317  auipc t1,0x4
+424c: e7032303  lw t1,-400(t1) # 80b8 <pxCurrentTCB>
+4250: 00032103  lw sp,0(t1)
+4254: 00012283  lw t0,0(sp)
+4258: 34129073  csrw mepc,t0
+425c: 07812283  lw t0,120(sp)
+4260: 30029073  csrw mstatus,t0
+4264: 07412283  lw t0,116(sp)
+4268: 00004317  auipc t1,0x4
+426c: d9832303  lw t1,-616(t1) # 8000 <pxCriticalNesting>
+4270: 00532023  sw t0,0(t1)
+4274: 00412083  lw ra,4(sp)
+4278: 00812283  lw t0,8(sp)
+427c: 00c12303  lw t1,12(sp)
+4280: 01012383  lw t2,16(sp)
+4284: 01412403  lw s0,20(sp)
+4288: 01812483  lw s1,24(sp)
+428c: 01c12503  lw a0,28(sp)
+4290: 02012583  lw a1,32(sp)
+4294: 02412603  lw a2,36(sp)
+4298: 02812683  lw a3,40(sp)
+429c: 02c12703  lw a4,44(sp)
+42a0: 03012783  lw a5,48(sp)
+42a4: 03412803  lw a6,52(sp)
+42a8: 03812883  lw a7,56(sp)
+42ac: 03c12903  lw s2,60(sp)
+42b0: 04012983  lw s3,64(sp)
+42b4: 04412a03  lw s4,68(sp)
+42b8: 04812a83  lw s5,72(sp)
+42bc: 04c12b03  lw s6,76(sp)
+42c0: 05012b83  lw s7,80(sp)
+42c4: 05412c03  lw s8,84(sp)
+42c8: 05812c83  lw s9,88(sp)
+42cc: 05c12d03  lw s10,92(sp)
+42d0: 06012d83  lw s11,96(sp)
+42d4: 06412e03  lw t3,100(sp)
+42d8: 06812e83  lw t4,104(sp)
+42dc: 06c12f03  lw t5,108(sp)
+42e0: 07012f83  lw t6,112(sp)
+42e4: 07c10113  addi sp,sp,124
+42e8: 30200073  mret
+42ec: 0000  .insn 2, 0x
+ ...
+
+000042f0 <pvPortMalloc>:
+42f0: fd010113  addi sp,sp,-48
+42f4: 02112623  sw ra,44(sp)
+42f8: 02812423  sw s0,40(sp)
+42fc: 03212023  sw s2,32(sp)
+4300: 01412c23  sw s4,24(sp)
+4304: fff50713  addi a4,a0,-1
+4308: fee00793  li a5,-18
+430c: 1ae7e463  bltu a5,a4,44b4 <pvPortMalloc+0x1c4>
+4310: 00f57793  andi a5,a0,15
+4314: 01050a13  addi s4,a0,16
+4318: 1c079a63  bnez a5,44ec <pvPortMalloc+0x1fc>
+431c: 00008937  lui s2,0x8
+4320: 9a9fc0ef  jal cc8 <vTaskSuspendAll>
+4324: 53490913  addi s2,s2,1332 # 8534 <xStart>
+4328: 00892783  lw a5,8(s2)
+432c: 000a0613  mv a2,s4
+4330: 2a078463  beqz a5,45d8 <pvPortMalloc+0x2e8>
+4334: 180a4a63  bltz s4,44c8 <pvPortMalloc+0x1d8>
+4338: 01092783  lw a5,16(s2)
+433c: 1947e663  bltu a5,s4,44c8 <pvPortMalloc+0x1d8>
+4340: 02912223  sw s1,36(sp)
+4344: 00092483  lw s1,0(s2)
+4348: 01312e23  sw s3,28(sp)
+434c: 000089b7  lui s3,0x8
+4350: 01512a23  sw s5,20(sp)
+4354: 55098993  addi s3,s3,1360 # 8550 <ucHeap>
+4358: 0134e863  bltu s1,s3,4368 <pvPortMalloc+0x78>
+435c: 0000a7b7  lui a5,0xa
+4360: 54f78793  addi a5,a5,1359 # a54f <ucHeap+0x1fff>
+4364: 0097fa63  bgeu a5,s1,4378 <pvPortMalloc+0x88>
+4368: 00005537  lui a0,0x5
+436c: 0f600593  li a1,246
+4370: d5050513  addi a0,a0,-688 # 4d50 <__clzsi2+0x16c>
+4374: e41fb0ef  jal 1b4 <rtos_failed>
+4378: 0044a783  lw a5,4(s1)
+437c: 00090a93  mv s5,s2
+4380: 0547f863  bgeu a5,s4,43d0 <pvPortMalloc+0xe0>
+4384: 01712623  sw s7,12(sp)
+4388: 0000abb7  lui s7,0xa
+438c: 01612823  sw s6,16(sp)
+4390: 54fb8b93  addi s7,s7,1359 # a54f <ucHeap+0x1fff>
+4394: 00005b37  lui s6,0x5
+4398: 0200006f  j 43b8 <pvPortMalloc+0xc8>
+439c: 01346463  bltu s0,s3,43a4 <pvPortMalloc+0xb4>
+43a0: 008bf463  bgeu s7,s0,43a8 <pvPortMalloc+0xb8>
+43a4: e11fb0ef  jal 1b4 <rtos_failed>
+43a8: 00442783  lw a5,4(s0)
+43ac: 00048a93  mv s5,s1
+43b0: 00040493  mv s1,s0
+43b4: 0147fa63  bgeu a5,s4,43c8 <pvPortMalloc+0xd8>
+43b8: 0004a403  lw s0,0(s1)
+43bc: 0fc00593  li a1,252
+43c0: d50b0513  addi a0,s6,-688 # 4d50 <__clzsi2+0x16c>
+43c4: fc041ce3  bnez s0,439c <pvPortMalloc+0xac>
+43c8: 01012b03  lw s6,16(sp)
+43cc: 00c12b83  lw s7,12(sp)
+43d0: 00892783  lw a5,8(s2)
+43d4: 1c978c63  beq a5,s1,45ac <pvPortMalloc+0x2bc>
+43d8: 000aa403  lw s0,0(s5)
+43dc: 01040413  addi s0,s0,16
+43e0: 01346863  bltu s0,s3,43f0 <pvPortMalloc+0x100>
+43e4: 0000a7b7  lui a5,0xa
+43e8: 54f78793  addi a5,a5,1359 # a54f <ucHeap+0x1fff>
+43ec: 0087fa63  bgeu a5,s0,4400 <pvPortMalloc+0x110>
+43f0: 00005537  lui a0,0x5
+43f4: 10600593  li a1,262
+43f8: d5050513  addi a0,a0,-688 # 4d50 <__clzsi2+0x16c>
+43fc: db9fb0ef  jal 1b4 <rtos_failed>
+4400: 0004a703  lw a4,0(s1)
+4404: 0044a783  lw a5,4(s1)
+4408: 00eaa023  sw a4,0(s5)
+440c: 1747ee63  bltu a5,s4,4588 <pvPortMalloc+0x298>
+4410: 41478733  sub a4,a5,s4
+4414: 02000693  li a3,32
+4418: 02e6f263  bgeu a3,a4,443c <pvPortMalloc+0x14c>
+441c: 014489b3  add s3,s1,s4
+4420: 00f9f793  andi a5,s3,15
+4424: 18079c63  bnez a5,45bc <pvPortMalloc+0x2cc>
+4428: 000aa683  lw a3,0(s5)
+442c: 00e9a223  sw a4,4(s3)
+4430: 000a0793  mv a5,s4
+4434: 00d9a023  sw a3,0(s3)
+4438: 013aa023  sw s3,0(s5)
+443c: 01092703  lw a4,16(s2)
+4440: 00c92683  lw a3,12(s2)
+4444: 40f70733  sub a4,a4,a5
+4448: 00e92823  sw a4,16(s2)
+444c: 00d77463  bgeu a4,a3,4454 <pvPortMalloc+0x164>
+4450: 00e92623  sw a4,12(s2)
+4454: 01492703  lw a4,20(s2)
+4458: 800006b7  lui a3,0x80000
+445c: 00d7e7b3  or a5,a5,a3
+4460: 00170713  addi a4,a4,1
+4464: 00f4a223  sw a5,4(s1)
+4468: 0004a023  sw zero,0(s1)
+446c: 00e92a23  sw a4,20(s2)
+4470: 871fc0ef  jal ce0 <xTaskResumeAll>
+4474: 00f47793  andi a5,s0,15
+4478: 16078463  beqz a5,45e0 <pvPortMalloc+0x2f0>
+447c: 00005537  lui a0,0x5
+4480: d5050513  addi a0,a0,-688 # 4d50 <__clzsi2+0x16c>
+4484: 15d00593  li a1,349
+4488: d2dfb0ef  jal 1b4 <rtos_failed>
+448c: 02c12083  lw ra,44(sp)
+4490: 00040513  mv a0,s0
+4494: 02812403  lw s0,40(sp)
+4498: 02412483  lw s1,36(sp)
+449c: 01c12983  lw s3,28(sp)
+44a0: 01412a83  lw s5,20(sp)
+44a4: 02012903  lw s2,32(sp)
+44a8: 01812a03  lw s4,24(sp)
+44ac: 03010113  addi sp,sp,48
+44b0: 00008067  ret
+44b4: 00008937  lui s2,0x8
+44b8: 811fc0ef  jal cc8 <vTaskSuspendAll>
+44bc: 53490913  addi s2,s2,1332 # 8534 <xStart>
+44c0: 00892783  lw a5,8(s2)
+44c4: 04078e63  beqz a5,4520 <pvPortMalloc+0x230>
+44c8: 819fc0ef  jal ce0 <xTaskResumeAll>
+44cc: 00000413  li s0,0
+44d0: 02c12083  lw ra,44(sp)
+44d4: 00040513  mv a0,s0
+44d8: 02812403  lw s0,40(sp)
+44dc: 02012903  lw s2,32(sp)
+44e0: 01812a03  lw s4,24(sp)
+44e4: 03010113  addi sp,sp,48
+44e8: 00008067  ret
+44ec: fef78713  addi a4,a5,-17
+44f0: fd4762e3  bltu a4,s4,44b4 <pvPortMalloc+0x1c4>
+44f4: 02050513  addi a0,a0,32
+44f8: 00008937  lui s2,0x8
+44fc: 40f50a33  sub s4,a0,a5
+4500: 53490913  addi s2,s2,1332 # 8534 <xStart>
+4504: fc4fc0ef  jal cc8 <vTaskSuspendAll>
+4508: 00892783  lw a5,8(s2)
+450c: 000a0613  mv a2,s4
+4510: 0c078463  beqz a5,45d8 <pvPortMalloc+0x2e8>
+4514: fa064ae3  bltz a2,44c8 <pvPortMalloc+0x1d8>
+4518: e20a10e3  bnez s4,4338 <pvPortMalloc+0x48>
+451c: fadff06f  j 44c8 <pvPortMalloc+0x1d8>
+4520: 01312e23  sw s3,28(sp)
+4524: 00000613  li a2,0
+4528: 00000a13  li s4,0
+452c: 00008737  lui a4,0x8
+4530: 55070993  addi s3,a4,1360 # 8550 <ucHeap>
+4534: 00f9f793  andi a5,s3,15
+4538: 06078463  beqz a5,45a0 <pvPortMalloc+0x2b0>
+453c: 00f98793  addi a5,s3,15
+4540: ff07f793  andi a5,a5,-16
+4544: 00078713  mv a4,a5
+4548: 000026b7  lui a3,0x2
+454c: ff068693  addi a3,a3,-16 # 1ff0 <xTaskGenericNotifyFromISR+0x1ac>
+4550: 00d989b3  add s3,s3,a3
+4554: ff09f993  andi s3,s3,-16
+4558: 00092223  sw zero,4(s2)
+455c: 00e92023  sw a4,0(s2)
+4560: 40f987b3  sub a5,s3,a5
+4564: 0009a223  sw zero,4(s3)
+4568: 0009a023  sw zero,0(s3)
+456c: 01392423  sw s3,8(s2)
+4570: 01372023  sw s3,0(a4)
+4574: 00f72223  sw a5,4(a4)
+4578: 01c12983  lw s3,28(sp)
+457c: 00f92623  sw a5,12(s2)
+4580: 00f92823  sw a5,16(s2)
+4584: f91ff06f  j 4514 <pvPortMalloc+0x224>
+4588: 00005537  lui a0,0x5
+458c: 10e00593  li a1,270
+4590: d5050513  addi a0,a0,-688 # 4d50 <__clzsi2+0x16c>
+4594: c21fb0ef  jal 1b4 <rtos_failed>
+4598: 0044a783  lw a5,4(s1)
+459c: e75ff06f  j 4410 <pvPortMalloc+0x120>
+45a0: 55070793  addi a5,a4,1360
+45a4: 55070713  addi a4,a4,1360
+45a8: fa1ff06f  j 4548 <pvPortMalloc+0x258>
+45ac: 02412483  lw s1,36(sp)
+45b0: 01c12983  lw s3,28(sp)
+45b4: 01412a83  lw s5,20(sp)
+45b8: f11ff06f  j 44c8 <pvPortMalloc+0x1d8>
+45bc: 00005537  lui a0,0x5
+45c0: 11700593  li a1,279
+45c4: d5050513  addi a0,a0,-688 # 4d50 <__clzsi2+0x16c>
+45c8: bedfb0ef  jal 1b4 <rtos_failed>
+45cc: 0044a703  lw a4,4(s1)
+45d0: 41470733  sub a4,a4,s4
+45d4: e55ff06f  j 4428 <pvPortMalloc+0x138>
+45d8: 01312e23  sw s3,28(sp)
+45dc: f51ff06f  j 452c <pvPortMalloc+0x23c>
+45e0: 02412483  lw s1,36(sp)
+45e4: 01c12983  lw s3,28(sp)
+45e8: 01412a83  lw s5,20(sp)
+45ec: ee5ff06f  j 44d0 <pvPortMalloc+0x1e0>
+
+000045f0 <vPortFree>:
+45f0: 16050863  beqz a0,4760 <vPortFree+0x170>
+45f4: fe010113  addi sp,sp,-32
+45f8: 01312623  sw s3,12(sp)
+45fc: 000089b7  lui s3,0x8
+4600: 00812c23  sw s0,24(sp)
+4604: 00912a23  sw s1,20(sp)
+4608: 00112e23  sw ra,28(sp)
+460c: 01212823  sw s2,16(sp)
+4610: ff050493  addi s1,a0,-16
+4614: 55098993  addi s3,s3,1360 # 8550 <ucHeap>
+4618: 00050413  mv s0,a0
+461c: 0134e863  bltu s1,s3,462c <vPortFree+0x3c>
+4620: 0000a7b7  lui a5,0xa
+4624: 54f78793  addi a5,a5,1359 # a54f <ucHeap+0x1fff>
+4628: 0097fa63  bgeu a5,s1,463c <vPortFree+0x4c>
+462c: 00005937  lui s2,0x5
+4630: 17000593  li a1,368
+4634: d5090513  addi a0,s2,-688 # 4d50 <__clzsi2+0x16c>
+4638: b7dfb0ef  jal 1b4 <rtos_failed>
+463c: ff442783  lw a5,-12(s0)
+4640: 0407d463  bgez a5,4688 <vPortFree+0x98>
+4644: ff042703  lw a4,-16(s0)
+4648: 00005937  lui s2,0x5
+464c: 04070e63  beqz a4,46a8 <vPortFree+0xb8>
+4650: 17200593  li a1,370
+4654: d5090513  addi a0,s2,-688 # 4d50 <__clzsi2+0x16c>
+4658: b5dfb0ef  jal 1b4 <rtos_failed>
+465c: ff442783  lw a5,-12(s0)
+4660: 0007d663  bgez a5,466c <vPortFree+0x7c>
+4664: ff042703  lw a4,-16(s0)
+4668: 04070063  beqz a4,46a8 <vPortFree+0xb8>
+466c: 01c12083  lw ra,28(sp)
+4670: 01812403  lw s0,24(sp)
+4674: 01412483  lw s1,20(sp)
+4678: 01012903  lw s2,16(sp)
+467c: 00c12983  lw s3,12(sp)
+4680: 02010113  addi sp,sp,32
+4684: 00008067  ret
+4688: 00005937  lui s2,0x5
+468c: 17100593  li a1,369
+4690: d5090513  addi a0,s2,-688 # 4d50 <__clzsi2+0x16c>
+4694: b21fb0ef  jal 1b4 <rtos_failed>
+4698: ff042783  lw a5,-16(s0)
+469c: fa079ae3  bnez a5,4650 <vPortFree+0x60>
+46a0: ff442783  lw a5,-12(s0)
+46a4: fc07d4e3  bgez a5,466c <vPortFree+0x7c>
+46a8: 00179793  slli a5,a5,0x1
+46ac: 01412423  sw s4,8(sp)
+46b0: 0017d793  srli a5,a5,0x1
+46b4: fef42a23  sw a5,-12(s0)
+46b8: e10fc0ef  jal cc8 <vTaskSuspendAll>
+46bc: 000087b7  lui a5,0x8
+46c0: 53478613  addi a2,a5,1332 # 8534 <xStart>
+46c4: 01062683  lw a3,16(a2)
+46c8: ff442703  lw a4,-12(s0)
+46cc: 53478a13  addi s4,a5,1332
+46d0: 53478793  addi a5,a5,1332
+46d4: 00e686b3  add a3,a3,a4
+46d8: 00d62823  sw a3,16(a2)
+46dc: 00078913  mv s2,a5
+46e0: 0007a783  lw a5,0(a5)
+46e4: fe97ece3  bltu a5,s1,46dc <vPortFree+0xec>
+46e8: 03490663  beq s2,s4,4714 <vPortFree+0x124>
+46ec: 01396863  bltu s2,s3,46fc <vPortFree+0x10c>
+46f0: 0000a6b7  lui a3,0xa
+46f4: 54f68693  addi a3,a3,1359 # a54f <ucHeap+0x1fff>
+46f8: 0126fe63  bgeu a3,s2,4714 <vPortFree+0x124>
+46fc: 00005537  lui a0,0x5
+4700: 20600593  li a1,518
+4704: d5050513  addi a0,a0,-688 # 4d50 <__clzsi2+0x16c>
+4708: aadfb0ef  jal 1b4 <rtos_failed>
+470c: ff442703  lw a4,-12(s0)
+4710: 00092783  lw a5,0(s2)
+4714: 00492683  lw a3,4(s2)
+4718: 00d90633  add a2,s2,a3
+471c: 04c48463  beq s1,a2,4764 <vPortFree+0x174>
+4720: 00e486b3  add a3,s1,a4
+4724: 06d78a63  beq a5,a3,4798 <vPortFree+0x1a8>
+4728: fef42823  sw a5,-16(s0)
+472c: 00990463  beq s2,s1,4734 <vPortFree+0x144>
+4730: 00992023  sw s1,0(s2)
+4734: 018a2783  lw a5,24(s4)
+4738: 01812403  lw s0,24(sp)
+473c: 01c12083  lw ra,28(sp)
+4740: 00178793  addi a5,a5,1
+4744: 01412483  lw s1,20(sp)
+4748: 01012903  lw s2,16(sp)
+474c: 00c12983  lw s3,12(sp)
+4750: 00fa2c23  sw a5,24(s4)
+4754: 00812a03  lw s4,8(sp)
+4758: 02010113  addi sp,sp,32
+475c: d84fc06f  j ce0 <xTaskResumeAll>
+4760: 00008067  ret
+4764: 00d70733  add a4,a4,a3
+4768: 00e92223  sw a4,4(s2)
+476c: 00e906b3  add a3,s2,a4
+4770: fcd792e3  bne a5,a3,4734 <vPortFree+0x144>
+4774: 008a2683  lw a3,8(s4)
+4778: 00090493  mv s1,s2
+477c: 02f68663  beq a3,a5,47a8 <vPortFree+0x1b8>
+4780: 0047a683  lw a3,4(a5)
+4784: 0007a603  lw a2,0(a5)
+4788: 00e687b3  add a5,a3,a4
+478c: 00f4a223  sw a5,4(s1)
+4790: 00c4a023  sw a2,0(s1)
+4794: f99ff06f  j 472c <vPortFree+0x13c>
+4798: 008a2683  lw a3,8(s4)
+479c: fef692e3  bne a3,a5,4780 <vPortFree+0x190>
+47a0: fef42823  sw a5,-16(s0)
+47a4: f89ff06f  j 472c <vPortFree+0x13c>
+47a8: 00f92023  sw a5,0(s2)
+47ac: f89ff06f  j 4734 <vPortFree+0x144>
+
+000047b0 <xPortGetFreeHeapSize>:
+47b0: 000087b7  lui a5,0x8
+47b4: 5447a503  lw a0,1348(a5) # 8544 <xFreeBytesRemaining>
+47b8: 00008067  ret
+
+000047bc <xPortGetMinimumEverFreeHeapSize>:
+47bc: 000087b7  lui a5,0x8
+47c0: 5407a503  lw a0,1344(a5) # 8540 <xMinimumEverFreeBytesRemaining>
+47c4: 00008067  ret
+
+000047c8 <xPortResetHeapMinimumEverFreeHeapSize>:
+47c8: 000087b7  lui a5,0x8
+47cc: 53478793  addi a5,a5,1332 # 8534 <xStart>
+47d0: 0107a703  lw a4,16(a5)
+47d4: 00e7a623  sw a4,12(a5)
+47d8: 00008067  ret
+
+000047dc <vPortInitialiseBlocks>:
+47dc: 00008067  ret
+
+000047e0 <pvPortCalloc>:
+47e0: ff010113  addi sp,sp,-16
+47e4: 00112623  sw ra,12(sp)
+47e8: 00912223  sw s1,4(sp)
+47ec: 00050663  beqz a0,47f8 <pvPortCalloc+0x18>
+47f0: 02b537b3  mulhu a5,a0,a1
+47f4: 04079c63  bnez a5,484c <pvPortCalloc+0x6c>
+47f8: 00812423  sw s0,8(sp)
+47fc: 02b50433  mul s0,a0,a1
+4800: 00040513  mv a0,s0
+4804: aedff0ef  jal 42f0 <pvPortMalloc>
+4808: 00050493  mv s1,a0
+480c: 02050463  beqz a0,4834 <pvPortCalloc+0x54>
+4810: 00040613  mv a2,s0
+4814: 00000593  li a1,0
+4818: 14c000ef  jal 4964 <memset>
+481c: 00c12083  lw ra,12(sp)
+4820: 00812403  lw s0,8(sp)
+4824: 00048513  mv a0,s1
+4828: 00412483  lw s1,4(sp)
+482c: 01010113  addi sp,sp,16
+4830: 00008067  ret
+4834: 00812403  lw s0,8(sp)
+4838: 00c12083  lw ra,12(sp)
+483c: 00048513  mv a0,s1
+4840: 00412483  lw s1,4(sp)
+4844: 01010113  addi sp,sp,16
+4848: 00008067  ret
+484c: 00c12083  lw ra,12(sp)
+4850: 00000493  li s1,0
+4854: 00048513  mv a0,s1
+4858: 00412483  lw s1,4(sp)
+485c: 01010113  addi sp,sp,16
+4860: 00008067  ret
+
+00004864 <vPortGetHeapStats>:
+4864: fe010113  addi sp,sp,-32
+4868: 01412423  sw s4,8(sp)
+486c: 00008a37  lui s4,0x8
+4870: 01312623  sw s3,12(sp)
+4874: 00112e23  sw ra,28(sp)
+4878: 00812c23  sw s0,24(sp)
+487c: 00912a23  sw s1,20(sp)
+4880: 01212823  sw s2,16(sp)
+4884: 00050993  mv s3,a0
+4888: 534a0a13  addi s4,s4,1332 # 8534 <xStart>
+488c: c3cfc0ef  jal cc8 <vTaskSuspendAll>
+4890: 000a2783  lw a5,0(s4)
+4894: 0a078063  beqz a5,4934 <vPortGetHeapStats+0xd0>
+4898: 008a2683  lw a3,8(s4)
+489c: fff00493  li s1,-1
+48a0: 00000913  li s2,0
+48a4: 00000413  li s0,0
+48a8: 02d78263  beq a5,a3,48cc <vPortGetHeapStats+0x68>
+48ac: 0047a703  lw a4,4(a5)
+48b0: 00140413  addi s0,s0,1
+48b4: 00e97463  bgeu s2,a4,48bc <vPortGetHeapStats+0x58>
+48b8: 00070913  mv s2,a4
+48bc: 00977463  bgeu a4,s1,48c4 <vPortGetHeapStats+0x60>
+48c0: 00070493  mv s1,a4
+48c4: 0007a783  lw a5,0(a5)
+48c8: fed792e3  bne a5,a3,48ac <vPortGetHeapStats+0x48>
+48cc: c14fc0ef  jal ce0 <xTaskResumeAll>
+48d0: 0129a223  sw s2,4(s3)
+48d4: 0099a423  sw s1,8(s3)
+48d8: 0089a623  sw s0,12(s3)
+48dc: 30047073  csrci mstatus,8
+48e0: 00008737  lui a4,0x8
+48e4: 010a2503  lw a0,16(s4)
+48e8: 00472783  lw a5,4(a4) # 8004 <xCriticalNesting>
+48ec: 014a2583  lw a1,20(s4)
+48f0: 018a2603  lw a2,24(s4)
+48f4: 00ca2683  lw a3,12(s4)
+48f8: 00a9a023  sw a0,0(s3)
+48fc: 00b9aa23  sw a1,20(s3)
+4900: 00c9ac23  sw a2,24(s3)
+4904: 00d9a823  sw a3,16(s3)
+4908: 00f72223  sw a5,4(a4)
+490c: 00079463  bnez a5,4914 <vPortGetHeapStats+0xb0>
+4910: 30046073  csrsi mstatus,8
+4914: 01c12083  lw ra,28(sp)
+4918: 01812403  lw s0,24(sp)
+491c: 01412483  lw s1,20(sp)
+4920: 01012903  lw s2,16(sp)
+4924: 00c12983  lw s3,12(sp)
+4928: 00812a03  lw s4,8(sp)
+492c: 02010113  addi sp,sp,32
+4930: 00008067  ret
+4934: fff00493  li s1,-1
+4938: 00000913  li s2,0
+493c: 00000413  li s0,0
+4940: f8dff06f  j 48cc <vPortGetHeapStats+0x68>
+
+00004944 <vPortHeapResetState>:
+4944: 000087b7  lui a5,0x8
+4948: 53478793  addi a5,a5,1332 # 8534 <xStart>
+494c: 0007a423  sw zero,8(a5)
+4950: 0007a823  sw zero,16(a5)
+4954: 0007a623  sw zero,12(a5)
+4958: 0007aa23  sw zero,20(a5)
+495c: 0007ac23  sw zero,24(a5)
+4960: 00008067  ret
+
+00004964 <memset>:
+4964: 00f00313  li t1,15
+4968: 00050713  mv a4,a0
+496c: 02c37e63  bgeu t1,a2,49a8 <memset+0x44>
+4970: 00f77793  andi a5,a4,15
+4974: 0a079063  bnez a5,4a14 <memset+0xb0>
+4978: 08059263  bnez a1,49fc <memset+0x98>
+497c: ff067693  andi a3,a2,-16
+4980: 00f67613  andi a2,a2,15
+4984: 00e686b3  add a3,a3,a4
+4988: 00b72023  sw a1,0(a4)
+498c: 00b72223  sw a1,4(a4)
+4990: 00b72423  sw a1,8(a4)
+4994: 00b72623  sw a1,12(a4)
+4998: 01070713  addi a4,a4,16
+499c: fed766e3  bltu a4,a3,4988 <memset+0x24>
+49a0: 00061463  bnez a2,49a8 <memset+0x44>
+49a4: 00008067  ret
+49a8: 40c306b3  sub a3,t1,a2
+49ac: 00269693  slli a3,a3,0x2
+49b0: 00000297  auipc t0,0x0
+49b4: 005686b3  add a3,a3,t0
+49b8: 00c68067  jr 12(a3)
+49bc: 00b70723  sb a1,14(a4)
+49c0: 00b706a3  sb a1,13(a4)
+49c4: 00b70623  sb a1,12(a4)
+49c8: 00b705a3  sb a1,11(a4)
+49cc: 00b70523  sb a1,10(a4)
+49d0: 00b704a3  sb a1,9(a4)
+49d4: 00b70423  sb a1,8(a4)
+49d8: 00b703a3  sb a1,7(a4)
+49dc: 00b70323  sb a1,6(a4)
+49e0: 00b702a3  sb a1,5(a4)
+49e4: 00b70223  sb a1,4(a4)
+49e8: 00b701a3  sb a1,3(a4)
+49ec: 00b70123  sb a1,2(a4)
+49f0: 00b700a3  sb a1,1(a4)
+49f4: 00b70023  sb a1,0(a4)
+49f8: 00008067  ret
+49fc: 0ff5f593  zext.b a1,a1
+4a00: 00859693  slli a3,a1,0x8
+4a04: 00d5e5b3  or a1,a1,a3
+4a08: 01059693  slli a3,a1,0x10
+4a0c: 00d5e5b3  or a1,a1,a3
+4a10: f6dff06f  j 497c <memset+0x18>
+4a14: 00279693  slli a3,a5,0x2
+4a18: 00000297  auipc t0,0x0
+4a1c: 005686b3  add a3,a3,t0
+4a20: 00008293  mv t0,ra
+4a24: fa0680e7  jalr -96(a3)
+4a28: 00028093  mv ra,t0
+4a2c: ff078793  addi a5,a5,-16
+4a30: 40f70733  sub a4,a4,a5
+4a34: 00f60633  add a2,a2,a5
+4a38: f6c378e3  bgeu t1,a2,49a8 <memset+0x44>
+4a3c: f3dff06f  j 4978 <memset+0x14>
+
+00004a40 <memcpy>:
+4a40: 00a5c7b3  xor a5,a1,a0
+4a44: 0037f793  andi a5,a5,3
+4a48: 00c508b3  add a7,a0,a2
+4a4c: 06079463  bnez a5,4ab4 <memcpy+0x74>
+4a50: 00300793  li a5,3
+4a54: 06c7f063  bgeu a5,a2,4ab4 <memcpy+0x74>
+4a58: 00357793  andi a5,a0,3
+4a5c: 00050713  mv a4,a0
+4a60: 06079a63  bnez a5,4ad4 <memcpy+0x94>
+4a64: ffc8f613  andi a2,a7,-4
+4a68: 40e606b3  sub a3,a2,a4
+4a6c: 02000793  li a5,32
+4a70: 08d7ce63  blt a5,a3,4b0c <memcpy+0xcc>
+4a74: 00058693  mv a3,a1
+4a78: 00070793  mv a5,a4
+4a7c: 02c77863  bgeu a4,a2,4aac <memcpy+0x6c>
+4a80: 0006a803  lw a6,0(a3)
+4a84: 00478793  addi a5,a5,4
+4a88: 00468693  addi a3,a3,4
+4a8c: ff07ae23  sw a6,-4(a5)
+4a90: fec7e8e3  bltu a5,a2,4a80 <memcpy+0x40>
+4a94: fff60793  addi a5,a2,-1
+4a98: 40e787b3  sub a5,a5,a4
+4a9c: ffc7f793  andi a5,a5,-4
+4aa0: 00478793  addi a5,a5,4
+4aa4: 00f70733  add a4,a4,a5
+4aa8: 00f585b3  add a1,a1,a5
+4aac: 01176863  bltu a4,a7,4abc <memcpy+0x7c>
+4ab0: 00008067  ret
+4ab4: 00050713  mv a4,a0
+4ab8: 05157863  bgeu a0,a7,4b08 <memcpy+0xc8>
+4abc: 0005c783  lbu a5,0(a1)
+4ac0: 00170713  addi a4,a4,1
+4ac4: 00158593  addi a1,a1,1
+4ac8: fef70fa3  sb a5,-1(a4)
+4acc: fee898e3  bne a7,a4,4abc <memcpy+0x7c>
+4ad0: 00008067  ret
+4ad4: 0005c683  lbu a3,0(a1)
+4ad8: 00170713  addi a4,a4,1
+4adc: 00377793  andi a5,a4,3
+4ae0: fed70fa3  sb a3,-1(a4)
+4ae4: 00158593  addi a1,a1,1
+4ae8: f6078ee3  beqz a5,4a64 <memcpy+0x24>
+4aec: 0005c683  lbu a3,0(a1)
+4af0: 00170713  addi a4,a4,1
+4af4: 00377793  andi a5,a4,3
+4af8: fed70fa3  sb a3,-1(a4)
+4afc: 00158593  addi a1,a1,1
+4b00: fc079ae3  bnez a5,4ad4 <memcpy+0x94>
+4b04: f61ff06f  j 4a64 <memcpy+0x24>
+4b08: 00008067  ret
+4b0c: ff010113  addi sp,sp,-16
+4b10: 00812623  sw s0,12(sp)
+4b14: 02000413  li s0,32
+4b18: 0005a383  lw t2,0(a1)
+4b1c: 0045a283  lw t0,4(a1)
+4b20: 0085af83  lw t6,8(a1)
+4b24: 00c5af03  lw t5,12(a1)
+4b28: 0105ae83  lw t4,16(a1)
+4b2c: 0145ae03  lw t3,20(a1)
+4b30: 0185a303  lw t1,24(a1)
+4b34: 01c5a803  lw a6,28(a1)
+4b38: 0205a683  lw a3,32(a1)
+4b3c: 02470713  addi a4,a4,36
+4b40: 40e607b3  sub a5,a2,a4
+4b44: fc772e23  sw t2,-36(a4)
+4b48: fe572023  sw t0,-32(a4)
+4b4c: fff72223  sw t6,-28(a4)
+4b50: ffe72423  sw t5,-24(a4)
+4b54: ffd72623  sw t4,-20(a4)
+4b58: ffc72823  sw t3,-16(a4)
+4b5c: fe672a23  sw t1,-12(a4)
+4b60: ff072c23  sw a6,-8(a4)
+4b64: fed72e23  sw a3,-4(a4)
+4b68: 02458593  addi a1,a1,36
+4b6c: faf446e3  blt s0,a5,4b18 <memcpy+0xd8>
+4b70: 00058693  mv a3,a1
+4b74: 00070793  mv a5,a4
+4b78: 02c77863  bgeu a4,a2,4ba8 <memcpy+0x168>
+4b7c: 0006a803  lw a6,0(a3)
+4b80: 00478793  addi a5,a5,4
+4b84: 00468693  addi a3,a3,4
+4b88: ff07ae23  sw a6,-4(a5)
+4b8c: fec7e8e3  bltu a5,a2,4b7c <memcpy+0x13c>
+4b90: fff60793  addi a5,a2,-1
+4b94: 40e787b3  sub a5,a5,a4
+4b98: ffc7f793  andi a5,a5,-4
+4b9c: 00478793  addi a5,a5,4
+4ba0: 00f70733  add a4,a4,a5
+4ba4: 00f585b3  add a1,a1,a5
+4ba8: 01176863  bltu a4,a7,4bb8 <memcpy+0x178>
+4bac: 00c12403  lw s0,12(sp)
+4bb0: 01010113  addi sp,sp,16
+4bb4: 00008067  ret
+4bb8: 0005c783  lbu a5,0(a1)
+4bbc: 00170713  addi a4,a4,1
+4bc0: 00158593  addi a1,a1,1
+4bc4: fef70fa3  sb a5,-1(a4)
+4bc8: fee882e3  beq a7,a4,4bac <memcpy+0x16c>
+4bcc: 0005c783  lbu a5,0(a1)
+4bd0: 00170713  addi a4,a4,1
+4bd4: 00158593  addi a1,a1,1
+4bd8: fef70fa3  sb a5,-1(a4)
+4bdc: fce89ee3  bne a7,a4,4bb8 <memcpy+0x178>
+4be0: fcdff06f  j 4bac <memcpy+0x16c>
+
+00004be4 <__clzsi2>:
+4be4: 000107b7  lui a5,0x10
+4be8: 02f57a63  bgeu a0,a5,4c1c <__clzsi2+0x38>
+4bec: 10053713  sltiu a4,a0,256
+4bf0: 00173713  seqz a4,a4
+4bf4: 00371713  slli a4,a4,0x3
+4bf8: 000057b7  lui a5,0x5
+4bfc: 00e55533  srl a0,a0,a4
+4c00: e3078793  addi a5,a5,-464 # 4e30 <__clz_tab>
+4c04: 00a787b3  add a5,a5,a0
+4c08: 0007c503  lbu a0,0(a5)
+4c0c: 02000693  li a3,32
+4c10: 40e686b3  sub a3,a3,a4
+4c14: 40a68533  sub a0,a3,a0
+4c18: 00008067  ret
+4c1c: 010007b7  lui a5,0x1000
+4c20: 02f57463  bgeu a0,a5,4c48 <__clzsi2+0x64>
+4c24: 01000713  li a4,16
+4c28: 000057b7  lui a5,0x5
+4c2c: 00e55533  srl a0,a0,a4
+4c30: e3078793  addi a5,a5,-464 # 4e30 <__clz_tab>
+4c34: 00a787b3  add a5,a5,a0
+4c38: 0007c503  lbu a0,0(a5)
+4c3c: 01000693  li a3,16
+4c40: 40a68533  sub a0,a3,a0
+4c44: 00008067  ret
+4c48: 01800713  li a4,24
+4c4c: 000057b7  lui a5,0x5
+4c50: 00e55533  srl a0,a0,a4
+4c54: e3078793  addi a5,a5,-464 # 4e30 <__clz_tab>
+4c58: 00a787b3  add a5,a5,a0
+4c5c: 0007c503  lbu a0,0(a5)
+4c60: 00800693  li a3,8
+4c64: 40a68533  sub a0,a3,a0
+4c68: 00008067  ret
+4c6c: 6974  .insn 2, 0x6974
+4c6e: 25206b63  bltu zero,s2,4ec4 <__clz_tab+0x94>
+4c72: 3a75  .insn 2, 0x3a75
+4c74: 2520  .insn 2, 0x2520
+4c76: 2075  .insn 2, 0x2075
+4c78: 7369  .insn 2, 0x7369
+4c7a: 7020  .insn 2, 0x7020
+4c7c: 6972  .insn 2, 0x6972
+4c7e: 656d  .insn 2, 0x656d
+4c80: 000a  .insn 2, 0x000a
+4c82: 0000  .insn 2, 0x
+4c84: 6e75  .insn 2, 0x6e75
+4c86: 7375  .insn 2, 0x7375
+4c88: 6465  .insn 2, 0x6465
+4c8a: 7720  .insn 2, 0x7720
+4c8c: 7364726f  jal tp,4c3c2 <_stack_top+0x3c3c2>
+4c90: 6f20  .insn 2, 0x6f20
+4c92: 2066  .insn 2, 0x2066
+4c94: 796d  .insn 2, 0x796d
+4c96: 7320  .insn 2, 0x7320
+4c98: 6174  .insn 2, 0x6174
+4c9a: 203a6b63  bltu s4,gp,4eb0 <__clz_tab+0x80>
+4c9e: 7525  .insn 2, 0x7525
+4ca0: 000a  .insn 2, 0x000a
+4ca2: 0000  .insn 2, 0x
+4ca4: 250a  .insn 2, 0x250a
+4ca6: 6c202c73  .insn 4, 0x6c202c73
+4caa: 6e69  .insn 2, 0x6e69
+4cac: 2065  .insn 2, 0x2065
+4cae: 6425  .insn 2, 0x6425
+4cb0: 000a  .insn 2, 0x000a
+4cb2: 0000  .insn 2, 0x
+4cb4: 696c  .insn 2, 0x696c
+4cb6: 00746867  .insn 4, 0x00746867
+4cba: 0000  .insn 2, 0x
+4cbc: 6572  .insn 2, 0x6572
+4cbe: 6f70  .insn 2, 0x6f70
+4cc0: 7472  .insn 2, 0x7472
+4cc2: 0000  .insn 2, 0x
+4cc4: 7270  .insn 2, 0x7270
+4cc6: 6d69  .insn 2, 0x6d69
+4cc8: 7365  .insn 2, 0x7365
+4cca: 0000  .insn 2, 0x
+4ccc: 3130  .insn 2, 0x3130
+4cce: 3332  .insn 2, 0x3332
+4cd0: 3534  .insn 2, 0x3534
+4cd2: 3736  .insn 2, 0x3736
+4cd4: 3938  .insn 2, 0x3938
+4cd6: 6261  .insn 2, 0x6261
+4cd8: 66656463  bltu a0,t1,5340 <_data_load+0x410>
+4cdc: 0000  .insn 2, 0x
+4cde: 0000  .insn 2, 0x
+4ce0: 6d6f682f  .insn 4, 0x6d6f682f
+4ce4: 2f65  .insn 2, 0x2f65
+4ce6: 2d737973  .insn 4, 0x2d737973
+4cea: 6564  .insn 2, 0x6564
+4cec: 6576  .insn 2, 0x6576
+4cee: 6f6c  .insn 2, 0x6f6c
+4cf0: 6570  .insn 2, 0x6570
+4cf2: 2f72  .insn 2, 0x2f72
+4cf4: 6465  .insn 2, 0x6465
+4cf6: 2f61  .insn 2, 0x2f61
+4cf8: 6972  .insn 2, 0x6972
+4cfa: 2f766373  .insn 4, 0x2f766373
+4cfe: 7246  .insn 2, 0x7246
+4d00: 6565  .insn 2, 0x6565
+4d02: 5452  .insn 2, 0x5452
+4d04: 4b2d534f  .insn 4, 0x4b2d534f
+4d08: 7265  .insn 2, 0x7265
+4d0a: 656e  .insn 2, 0x656e
+4d0c: 2f6c  .insn 2, 0x2f6c
+4d0e: 6174  .insn 2, 0x6174
+4d10: 2e736b73  .insn 4, 0x2e736b73
+4d14: 00000063  beqz zero,4d14 <__clzsi2+0x130>
+4d18: 6d6f682f  .insn 4, 0x6d6f682f
+4d1c: 2f65  .insn 2, 0x2f65
+4d1e: 2d737973  .insn 4, 0x2d737973
+4d22: 6564  .insn 2, 0x6564
+4d24: 6576  .insn 2, 0x6576
+4d26: 6f6c  .insn 2, 0x6f6c
+4d28: 6570  .insn 2, 0x6570
+4d2a: 2f72  .insn 2, 0x2f72
+4d2c: 6465  .insn 2, 0x6465
+4d2e: 2f61  .insn 2, 0x2f61
+4d30: 6972  .insn 2, 0x6972
+4d32: 2f766373  .insn 4, 0x2f766373
+4d36: 7246  .insn 2, 0x7246
+4d38: 6565  .insn 2, 0x6565
+4d3a: 5452  .insn 2, 0x5452
+4d3c: 4b2d534f  .insn 4, 0x4b2d534f
+4d40: 7265  .insn 2, 0x7265
+4d42: 656e  .insn 2, 0x656e
+4d44: 2f6c  .insn 2, 0x2f6c
+4d46: 7571  .insn 2, 0x7571
+4d48: 7565  .insn 2, 0x7565
+4d4a: 2e65  .insn 2, 0x2e65
+4d4c: 00000063  beqz zero,4d4c <__clzsi2+0x168>
+4d50: 6d6f682f  .insn 4, 0x6d6f682f
+4d54: 2f65  .insn 2, 0x2f65
+4d56: 2d737973  .insn 4, 0x2d737973
+4d5a: 6564  .insn 2, 0x6564
+4d5c: 6576  .insn 2, 0x6576
+4d5e: 6f6c  .insn 2, 0x6f6c
+4d60: 6570  .insn 2, 0x6570
+4d62: 2f72  .insn 2, 0x2f72
+4d64: 6465  .insn 2, 0x6465
+4d66: 2f61  .insn 2, 0x2f61
+4d68: 6972  .insn 2, 0x6972
+4d6a: 2f766373  .insn 4, 0x2f766373
+4d6e: 7246  .insn 2, 0x7246
+4d70: 6565  .insn 2, 0x6565
+4d72: 5452  .insn 2, 0x5452
+4d74: 4b2d534f  .insn 4, 0x4b2d534f
+4d78: 7265  .insn 2, 0x7265
+4d7a: 656e  .insn 2, 0x656e
+4d7c: 2f6c  .insn 2, 0x2f6c
+4d7e: 6f70  .insn 2, 0x6f70
+4d80: 7472  .insn 2, 0x7472
+4d82: 6261  .insn 2, 0x6261
+4d84: 656c  .insn 2, 0x656c
+4d86: 6d654d2f  .insn 4, 0x6d654d2f
+4d8a: 614d  .insn 2, 0x614d
+4d8c: 676e  .insn 2, 0x676e
+4d8e: 6165682f  .insn 4, 0x6165682f
+4d92: 5f70  .insn 2, 0x5f70
+4d94: 2e34  .insn 2, 0x2e34
+4d96: 06340063  beq s0,gp,4df6 <__clzsi2+0x212>
+4d9a: 0000  .insn 2, 0x
+4d9c: 0608  .insn 2, 0x0608
+4d9e: 0000  .insn 2, 0x
+4da0: 050c  .insn 2, 0x050c
+4da2: 0000  .insn 2, 0x
+4da4: 050c  .insn 2, 0x050c
+4da6: 0000  .insn 2, 0x
+4da8: 050c  .insn 2, 0x050c
+4daa: 0000  .insn 2, 0x
+4dac: 050c  .insn 2, 0x050c
+4dae: 0000  .insn 2, 0x
+4db0: 050c  .insn 2, 0x050c
+4db2: 0000  .insn 2, 0x
+4db4: 050c  .insn 2, 0x050c
+4db6: 0000  .insn 2, 0x
+4db8: 050c  .insn 2, 0x050c
+4dba: 0000  .insn 2, 0x
+4dbc: 050c  .insn 2, 0x050c
+4dbe: 0000  .insn 2, 0x
+4dc0: 050c  .insn 2, 0x050c
+4dc2: 0000  .insn 2, 0x
+4dc4: 050c  .insn 2, 0x050c
+4dc6: 0000  .insn 2, 0x
+4dc8: 050c  .insn 2, 0x050c
+4dca: 0000  .insn 2, 0x
+4dcc: 050c  .insn 2, 0x050c
+4dce: 0000  .insn 2, 0x
+4dd0: 050c  .insn 2, 0x050c
+4dd2: 0000  .insn 2, 0x
+4dd4: 050c  .insn 2, 0x050c
+4dd6: 0000  .insn 2, 0x
+4dd8: 05d4  .insn 2, 0x05d4
+4dda: 0000  .insn 2, 0x
+4ddc: 050c  .insn 2, 0x050c
+4dde: 0000  .insn 2, 0x
+4de0: 05a8  .insn 2, 0x05a8
+4de2: 0000  .insn 2, 0x
+4de4: 050c  .insn 2, 0x050c
+4de6: 0000  .insn 2, 0x
+4de8: 050c  .insn 2, 0x050c
+4dea: 0000  .insn 2, 0x
+4dec: 05a8  .insn 2, 0x05a8
+4dee: 0000  .insn 2, 0x
+4df0: 1cb8  .insn 2, 0x1cb8
+4df2: 0000  .insn 2, 0x
+4df4: 1de4  .insn 2, 0x1de4
+4df6: 0000  .insn 2, 0x
+4df8: 1dfc  .insn 2, 0x1dfc
+4dfa: 0000  .insn 2, 0x
+4dfc: 1ca8  .insn 2, 0x1ca8
+4dfe: 0000  .insn 2, 0x
+4e00: 1c9c  .insn 2, 0x1c9c
+4e02: 0000  .insn 2, 0x
+4e04: 1eec  .insn 2, 0x1eec
+4e06: 0000  .insn 2, 0x
+4e08: 2000  .insn 2, 0x2000
+4e0a: 0000  .insn 2, 0x
+4e0c: 2020  .insn 2, 0x2020
+4e0e: 0000  .insn 2, 0x
+4e10: 1edc  .insn 2, 0x1edc
+4e12: 0000  .insn 2, 0x
+4e14: 1ed0  .insn 2, 0x1ed0
+ ...
+
+00004e18 <uxTopUsedPriority>:
+    4e18: 0003 0000 0000 0000                         ........
+
+00004e20 <ullMachineTimerCompareRegisterBase>:
+    4e20: 0008 3000 0000 0000                         ...0....
+
+00004e28 <uxTimerIncrementsForOneTick>:
+    4e28: 1388 0000                                   ....
+
+00004e2c <xISRStackTop>:
+    4e2c: 8530 0000                                   0...
+
+00004e30 <__clz_tab>:
+    4e30: 0100 0202 0303 0303 0404 0404 0404 0404     ................
+    4e40: 0505 0505 0505 0505 0505 0505 0505 0505     ................
+    4e50: 0606 0606 0606 0606 0606 0606 0606 0606     ................
+    4e60: 0606 0606 0606 0606 0606 0606 0606 0606     ................
+    4e70: 0707 0707 0707 0707 0707 0707 0707 0707     ................
+    4e80: 0707 0707 0707 0707 0707 0707 0707 0707     ................
+    4e90: 0707 0707 0707 0707 0707 0707 0707 0707     ................
+    4ea0: 0707 0707 0707 0707 0707 0707 0707 0707     ................
+    4eb0: 0808 0808 0808 0808 0808 0808 0808 0808     ................
+    4ec0: 0808 0808 0808 0808 0808 0808 0808 0808     ................
+    4ed0: 0808 0808 0808 0808 0808 0808 0808 0808     ................
+    4ee0: 0808 0808 0808 0808 0808 0808 0808 0808     ................
+    4ef0: 0808 0808 0808 0808 0808 0808 0808 0808     ................
+    4f00: 0808 0808 0808 0808 0808 0808 0808 0808     ................
+    4f10: 0808 0808 0808 0808 0808 0808 0808 0808     ................
+    4f20: 0808 0808 0808 0808 0808 0808 0808 0808     ................
+

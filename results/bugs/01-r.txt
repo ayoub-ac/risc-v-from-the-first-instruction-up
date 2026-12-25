@@ -1,0 +1,4 @@
+4 degrees, heater off
+1 degrees, heater off
+-2 degrees, heater on
+-5 degrees, heater on

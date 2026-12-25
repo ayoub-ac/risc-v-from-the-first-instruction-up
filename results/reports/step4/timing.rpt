@@ -1,0 +1,82 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Design       : core_top
+| Device       : 7a35t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -2.629ns  (required time - arrival time)
+  Source:                 u_core/f1_e_reg[0]_replica/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.000ns period=6.000ns})
+  Destination:            u_core/g_csr.u_csr/scratch_reg[19]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.000ns period=6.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.000ns  (clk rise@6.000ns - clk rise@0.000ns)
+  Data Path Delay:        8.340ns  (logic 2.387ns (28.621%)  route 5.953ns (71.379%))
+  Logic Levels:           10  (CARRY4=3 LUT5=1 LUT6=6)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 6.924 - 6.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1060, unset)         0.973     0.973    u_core/clk
+    SLICE_X29Y20         FDRE                                         r  u_core/f1_e_reg[0]_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y20         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  u_core/f1_e_reg[0]_replica/Q
+                         net (fo=29, routed)          1.091     2.520    u_core/g_csr.u_csr/f1_e_reg_n_0_[0]_repN_alias
+    SLICE_X28Y18         LUT5 (Prop_lut5_I0_O)        0.124     2.644 r  u_core/g_csr.u_csr/m10__0_i_16/O
+                         net (fo=10, routed)          1.194     3.837    u_core/g_csr.u_csr/a[1]
+    SLICE_X28Y22         LUT6 (Prop_lut6_I3_O)        0.124     3.961 r  u_core/g_csr.u_csr/cause_r[1]_i_55/O
+                         net (fo=1, routed)           0.000     3.961    u_core/g_csr.u_csr/cause_r[1]_i_55_n_0
+    SLICE_X28Y22         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     4.493 r  u_core/g_csr.u_csr/cause_r_reg[1]_i_29/CO[3]
+                         net (fo=1, routed)           0.000     4.493    u_core/g_csr.u_csr/cause_r_reg[1]_i_29_n_0
+    SLICE_X28Y23         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.607 r  u_core/g_csr.u_csr/cause_r_reg[1]_i_7/CO[3]
+                         net (fo=1, routed)           0.000     4.607    u_core/g_csr.u_csr/cause_r_reg[1]_i_7_n_0
+    SLICE_X28Y24         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     4.835 f  u_core/g_csr.u_csr/cause_r_reg[1]_i_4/CO[2]
+                         net (fo=3, routed)           0.838     5.674    u_core/g_csr.u_csr/cause_r_reg[1]_i_4_n_1
+    SLICE_X32Y25         LUT6 (Prop_lut6_I5_O)        0.313     5.987 f  u_core/g_csr.u_csr/mpie_i_26/O
+                         net (fo=1, routed)           0.557     6.544    u_core/g_csr.u_csr/mpie_i_26_n_0
+    SLICE_X32Y27         LUT6 (Prop_lut6_I1_O)        0.124     6.668 f  u_core/g_csr.u_csr/mpie_i_12/O
+                         net (fo=1, routed)           0.500     7.168    u_core/g_csr.u_csr/mpie_i_12_n_0
+    SLICE_X32Y34         LUT6 (Prop_lut6_I0_O)        0.124     7.292 f  u_core/g_csr.u_csr/mpie_i_5/O
+                         net (fo=172, routed)         0.479     7.771    u_core/g_csr.u_csr/t_e[trap]
+    SLICE_X31Y33         LUT6 (Prop_lut6_I0_O)        0.124     7.895 r  u_core/g_csr.u_csr/mpie_i_3/O
+                         net (fo=137, routed)         0.586     8.481    u_core/g_csr.u_csr/we
+    SLICE_X32Y33         LUT6 (Prop_lut6_I0_O)        0.124     8.605 r  u_core/g_csr.u_csr/scratch[31]_i_1/O
+                         net (fo=32, routed)          0.708     9.313    u_core/g_csr.u_csr/scratch[31]_i_1_n_0
+    SLICE_X32Y34         FDRE                                         r  u_core/g_csr.u_csr/scratch_reg[19]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.000     6.000 r  
+                                                      0.000     6.000 r  clk (IN)
+                         net (fo=1060, unset)         0.924     6.924    u_core/g_csr.u_csr/clk
+    SLICE_X32Y34         FDRE                                         r  u_core/g_csr.u_csr/scratch_reg[19]/C
+                         clock pessimism              0.000     6.924    
+                         clock uncertainty           -0.035     6.889    
+    SLICE_X32Y34         FDRE (Setup_fdre_C_CE)      -0.205     6.684    u_core/g_csr.u_csr/scratch_reg[19]
+  -------------------------------------------------------------------
+                         required time                          6.684    
+                         arrival time                          -9.313    
+  -------------------------------------------------------------------
+                         slack                                 -2.629    
+
+
+
+

@@ -1,0 +1,43 @@
+[tasks]
+imem
+dmem
+traps
+
+[options]
+mode bmc
+depth 16
+
+[engines]
+smtbmc boolector
+
+[script]
+read -sv defines.sv
+imem: read -define IMEM
+dmem: read -define DMEM
+traps: read -define TRAPS
+read -sv rvfi_macros.vh rvfi_imem_check.sv rvfi_dmem_check.sv wrapper.sv rv_core.v own.sv
+prep -flatten -nordff -top own
+chformal -early
+
+[files]
+RF/checks/rvfi_macros.vh
+RF/checks/rvfi_imem_check.sv
+RF/checks/rvfi_dmem_check.sv
+CORE/wrapper.sv
+CORE/rv_core.v
+
+[file defines.sv]
+`define RISCV_FORMAL
+`define RISCV_FORMAL_NRET 1
+`define RISCV_FORMAL_XLEN 32
+`define RISCV_FORMAL_ILEN 32
+`define RISCV_FORMAL_ALIGNED_MEM
+`define RISCV_FORMAL_ALTOPS
+
+[file own.sv]
+module own (input clock);
+    reg reset = 1;
+    always @(posedge clock) reset <= 0;
+    `RVFI_WIRES
+    rvfi_wrapper w (.clock(clock), .reset(reset), `RVFI_CONN);
+endmodule

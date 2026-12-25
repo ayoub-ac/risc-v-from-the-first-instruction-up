@@ -1,0 +1,4 @@
+4 degrees, heater off
+1 degrees, heater off
+254 degrees, heater off
+251 degrees, heater off

@@ -1,0 +1,37 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Design       : soc_top
+| Device       : xc7a35tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------+-----------+------------+------------+---------+------+------+--------+--------+------------+
+|      Instance     |   Module  | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------+-----------+------------+------------+---------+------+------+--------+--------+------------+
+| soc_top           |     (top) |       2268 |       2212 |      56 |    0 | 1604 |      8 |      0 |          4 |
+|   u_regs          |  axi_regs |         34 |         34 |       0 |    0 |  130 |      0 |      0 |          0 |
+|   u_soc           |    rv_soc |       2234 |       2178 |      56 |    0 | 1474 |      8 |      0 |          4 |
+|     (u_soc)       |    rv_soc |          6 |          6 |       0 |    0 |   66 |      0 |      0 |          0 |
+|     u_axi         |   rv_axil |         53 |         53 |       0 |    0 |   74 |      0 |      0 |          0 |
+|     u_core        |   rv_core |       1716 |       1672 |      44 |    0 | 1061 |      0 |      0 |          4 |
+|       (u_core)    |   rv_core |        599 |        555 |      44 |    0 |  564 |      0 |      0 |          0 |
+|       g_csr.u_csr |    rv_csr |        732 |        732 |       0 |    0 |  291 |      0 |      0 |          0 |
+|       g_md.u_md   | rv_muldiv |        386 |        386 |       0 |    0 |  206 |      0 |      0 |          4 |
+|     u_ram         |  mem_sync |        129 |        129 |       0 |    0 |    0 |      8 |      0 |          0 |
+|     u_timer       |  rv_timer |        161 |        161 |       0 |    0 |  129 |      0 |      0 |          0 |
+|     u_uart        |   rv_uart |         99 |         87 |      12 |    0 |   88 |      0 |      0 |          0 |
++-------------------+-----------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

@@ -1,0 +1,55 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Design       : rv_axil
+| Device       : 7a35t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.225ns  (arrival time - required time)
+  Source:                 busy_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.000ns period=6.000ns})
+  Destination:            wvalid_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.000ns period=6.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.367ns  (logic 0.186ns (50.678%)  route 0.181ns (49.322%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=104, unset)          0.410     0.410    clk
+    SLICE_X13Y44         FDRE                                         r  busy_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X13Y44         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  busy_reg/Q
+                         net (fo=8, routed)           0.181     0.732    bready
+    SLICE_X12Y44         LUT6 (Prop_lut6_I4_O)        0.045     0.777 r  wvalid_i_1/O
+                         net (fo=1, routed)           0.000     0.777    wvalid_i_1_n_0
+    SLICE_X12Y44         FDRE                                         r  wvalid_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=104, unset)          0.432     0.432    clk
+    SLICE_X12Y44         FDRE                                         r  wvalid_reg/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X12Y44         FDRE (Hold_fdre_C_D)         0.120     0.552    wvalid_reg
+  -------------------------------------------------------------------
+                         required time                         -0.552    
+                         arrival time                           0.777    
+  -------------------------------------------------------------------
+                         slack                                  0.225    
+
+
+
+

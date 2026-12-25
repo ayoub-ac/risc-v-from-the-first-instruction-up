@@ -1,0 +1,1 @@
+LED 3 was wrong after 50 of 200 ticks

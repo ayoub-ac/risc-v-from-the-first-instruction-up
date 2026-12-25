@@ -1,0 +1,3132 @@
+{
+"a CSR is written more than once": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 55
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 16
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 51
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 15
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 77
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 85
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 75
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 25
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 98
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 85
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 53
+},
+"reg": {
+"result": "PASS",
+"seconds": 95
+},
+"traps": {
+"result": "PASS",
+"seconds": 6
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"a jump waits for the memory": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 55
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 25
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 58
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_beq": {
+"result": "FAIL",
+"seconds": 3,
+"step": 15
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 33
+},
+"insn_jal": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 17
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 95
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 72
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 94
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 24
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 112
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 82
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"reg": {
+"result": "PASS",
+"seconds": 90
+},
+"traps": {
+"result": "FAIL",
+"seconds": 1,
+"step": 8
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"a misaligned store is sent": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 64
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 18
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 56
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 34
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 36
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 17
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 75
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 90
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 96
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 25
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 93
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 95
+},
+"liveness": {
+"result": "PASS",
+"seconds": 4
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 60
+},
+"reg": {
+"result": "PASS",
+"seconds": 98
+},
+"traps": {
+"result": "FAIL",
+"seconds": 1,
+"step": 5
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"a trap behind a jump counts": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 55
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 17
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 55
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 30
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 32
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 5
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 16
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 81
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 78
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 86
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 24
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 104
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 103
+},
+"liveness": {
+"result": "PASS",
+"seconds": 2
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 57
+},
+"reg": {
+"result": "PASS",
+"seconds": 100
+},
+"traps": {
+"result": "FAIL",
+"seconds": 1,
+"step": 9
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"a trap leaves interrupts on": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 55
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 22
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 48
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 30
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 30
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 15
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 63
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 93
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 88
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 23
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 86
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 103
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 45
+},
+"reg": {
+"result": "PASS",
+"seconds": 95
+},
+"traps": {
+"result": "FAIL",
+"seconds": 5,
+"step": 15
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"a wait stops a jump": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 55
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 24
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 57
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 28
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 33
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 30
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 16
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 83
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 93
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 85
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 26
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 110
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 91
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "FAIL",
+"seconds": 4,
+"step": 15
+},
+"reg": {
+"result": "PASS",
+"seconds": 91
+},
+"traps": {
+"result": "FAIL",
+"seconds": 1,
+"step": 8
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"a waiting branch guesses": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 58
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 54
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_beq": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 32
+},
+"insn_jal": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 15
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 91
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 92
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 84
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 23
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 100
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 131
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"reg": {
+"result": "PASS",
+"seconds": 94
+},
+"traps": {
+"result": "FAIL",
+"seconds": 3,
+"step": 14
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"a wrong guess is not corrected": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 59
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 58
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 34
+},
+"insn_beq": {
+"result": "FAIL",
+"seconds": 4,
+"step": 15
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 37
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 8
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 16
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 76
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 105
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 92
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 26
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 85
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 102
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"reg": {
+"result": "PASS",
+"seconds": 92
+},
+"traps": {
+"result": "FAIL",
+"seconds": 2,
+"step": 13
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"an interrupt breaks off a division": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 57
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 17
+},
+"insn_add": {
+"result": "FAIL",
+"seconds": 10,
+"step": 15
+},
+"insn_addi": {
+"result": "FAIL",
+"seconds": 4,
+"step": 15
+},
+"insn_beq": {
+"result": "FAIL",
+"seconds": 7,
+"step": 15
+},
+"insn_divu": {
+"result": "FAIL",
+"seconds": 6,
+"step": 15
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_jalr": {
+"result": "FAIL",
+"seconds": 4,
+"step": 15
+},
+"insn_lbu": {
+"result": "FAIL",
+"seconds": 6,
+"step": 15
+},
+"insn_lh": {
+"result": "FAIL",
+"seconds": 8,
+"step": 15
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "FAIL",
+"seconds": 10,
+"step": 15
+},
+"insn_mulh": {
+"result": "FAIL",
+"seconds": 9,
+"step": 15
+},
+"insn_sb": {
+"result": "FAIL",
+"seconds": 6,
+"step": 15
+},
+"insn_sw": {
+"result": "FAIL",
+"seconds": 41,
+"step": 15
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 46
+},
+"reg": {
+"result": "FAIL",
+"seconds": 12,
+"step": 15
+},
+"traps": {
+"result": "PASS",
+"seconds": 5
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"an interrupt saves the next address": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 67
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 20
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 55
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 26
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 32
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 5
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 17
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 75
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 79
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 77
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 26
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 102
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 114
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 64
+},
+"reg": {
+"result": "PASS",
+"seconds": 109
+},
+"traps": {
+"result": "FAIL",
+"seconds": 1,
+"step": 11
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"beq compares 31 bits": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 60
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 19
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 55
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_beq": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 16
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 73
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 79
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 98
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 25
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 91
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 88
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 56
+},
+"reg": {
+"result": "PASS",
+"seconds": 93
+},
+"traps": {
+"result": "PASS",
+"seconds": 6
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"decode does not wait for its word": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 53
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "FAIL",
+"seconds": 1,
+"step": 5
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 54
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 32
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 34
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 19
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 104
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 88
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 8
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 77
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 23
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 106
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 90
+},
+"liveness": {
+"result": "PASS",
+"seconds": 2
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"reg": {
+"result": "PASS",
+"seconds": 88
+},
+"traps": {
+"result": "FAIL",
+"seconds": 1,
+"step": 11
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"jalr keeps bit 0": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 59
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 24
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 58
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 37
+},
+"insn_beq": {
+"result": "FAIL",
+"seconds": 4,
+"step": 15
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 33
+},
+"insn_jal": {
+"result": "FAIL",
+"seconds": 4,
+"step": 15
+},
+"insn_jalr": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 77
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 92
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 74
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 25
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 122
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 87
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 56
+},
+"reg": {
+"result": "PASS",
+"seconds": 108
+},
+"traps": {
+"result": "PASS",
+"seconds": 6
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"mret is executed more than once": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 56
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 16
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 48
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 30
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 27
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 5
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 16
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 70
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 66
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 81
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 23
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 86
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 81
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 59
+},
+"reg": {
+"result": "PASS",
+"seconds": 96
+},
+"traps": {
+"result": "PASS",
+"seconds": 7
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"mret leaves interrupts off": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 58
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 16
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 54
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 27
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 33
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 16
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 82
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 79
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 71
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 23
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 103
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 97
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 47
+},
+"reg": {
+"result": "PASS",
+"seconds": 91
+},
+"traps": {
+"result": "PASS",
+"seconds": 6
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"no forwarding from memory stage": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 43
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 37
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 42
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 27
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 26
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 26
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 14
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 58
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 66
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 53
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 20
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 73
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 62
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 40
+},
+"reg": {
+"result": "FAIL",
+"seconds": 3,
+"step": 15
+},
+"traps": {
+"result": "PASS",
+"seconds": 5
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"no forwarding from write back": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 68
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 23
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 38
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 28
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 14
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 63
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 52
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 65
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 22
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 78
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 77
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 44
+},
+"reg": {
+"result": "FAIL",
+"seconds": 4,
+"step": 15
+},
+"traps": {
+"result": "PASS",
+"seconds": 7
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"no wait after a load": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 58
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 21
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 61
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 41
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 5
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 17
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 84
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 74
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 95
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 25
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 122
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 92
+},
+"liveness": {
+"result": "PASS",
+"seconds": 7
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 53
+},
+"reg": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"traps": {
+"result": "PASS",
+"seconds": 5
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"nobody waits for the data": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "FAIL",
+"seconds": 1,
+"step": 6
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 4
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 10
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 10
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 13
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 3
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 1
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 10
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 9
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 11
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 8
+},
+"reg": {
+"result": "PASS",
+"seconds": 29
+},
+"traps": {
+"result": "PASS",
+"seconds": 2
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"nobody waits for the divider": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 55
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 16
+},
+"insn_add": {
+"result": "FAIL",
+"seconds": 4,
+"step": 15
+},
+"insn_addi": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_beq": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_divu": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 5
+},
+"insn_jalr": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_lbu": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_lh": {
+"result": "FAIL",
+"seconds": 5,
+"step": 15
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_mulh": {
+"result": "FAIL",
+"seconds": 3,
+"step": 15
+},
+"insn_sb": {
+"result": "FAIL",
+"seconds": 3,
+"step": 15
+},
+"insn_sw": {
+"result": "FAIL",
+"seconds": 3,
+"step": 15
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 43
+},
+"reg": {
+"result": "FAIL",
+"seconds": 3,
+"step": 15
+},
+"traps": {
+"result": "PASS",
+"seconds": 6
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"none": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"cover": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 64
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 17
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 60
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 35
+},
+"insn_and": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_andi": {
+"result": "PASS",
+"seconds": 21
+},
+"insn_auipc": {
+"result": "PASS",
+"seconds": 14
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_bge": {
+"result": "PASS",
+"seconds": 32
+},
+"insn_bgeu": {
+"result": "PASS",
+"seconds": 32
+},
+"insn_blt": {
+"result": "PASS",
+"seconds": 33
+},
+"insn_bltu": {
+"result": "PASS",
+"seconds": 33
+},
+"insn_bne": {
+"result": "PASS",
+"seconds": 33
+},
+"insn_div": {
+"result": "PASS",
+"seconds": 37
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 33
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 17
+},
+"insn_lb": {
+"result": "PASS",
+"seconds": 96
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 83
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 106
+},
+"insn_lhu": {
+"result": "PASS",
+"seconds": 74
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 96
+},
+"insn_mul": {
+"result": "PASS",
+"seconds": 28
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 27
+},
+"insn_mulhsu": {
+"result": "PASS",
+"seconds": 33
+},
+"insn_mulhu": {
+"result": "PASS",
+"seconds": 27
+},
+"insn_or": {
+"result": "PASS",
+"seconds": 35
+},
+"insn_ori": {
+"result": "PASS",
+"seconds": 22
+},
+"insn_rem": {
+"result": "PASS",
+"seconds": 34
+},
+"insn_remu": {
+"result": "PASS",
+"seconds": 39
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 124
+},
+"insn_sh": {
+"result": "PASS",
+"seconds": 109
+},
+"insn_sll": {
+"result": "PASS",
+"seconds": 41
+},
+"insn_slli": {
+"result": "PASS",
+"seconds": 32
+},
+"insn_slt": {
+"result": "PASS",
+"seconds": 39
+},
+"insn_slti": {
+"result": "PASS",
+"seconds": 24
+},
+"insn_sltiu": {
+"result": "PASS",
+"seconds": 24
+},
+"insn_sltu": {
+"result": "PASS",
+"seconds": 37
+},
+"insn_sra": {
+"result": "PASS",
+"seconds": 45
+},
+"insn_srai": {
+"result": "PASS",
+"seconds": 42
+},
+"insn_srl": {
+"result": "PASS",
+"seconds": 40
+},
+"insn_srli": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_sub": {
+"result": "PASS",
+"seconds": 69
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 91
+},
+"insn_xor": {
+"result": "PASS",
+"seconds": 38
+},
+"insn_xori": {
+"result": "PASS",
+"seconds": 26
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 53
+},
+"reg": {
+"result": "PASS",
+"seconds": 102
+},
+"traps": {
+"result": "PASS",
+"seconds": 5
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"older value wins": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 67
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 22
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 53
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 27
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 16
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 91
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 74
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 80
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 28
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 94
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 87
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 46
+},
+"reg": {
+"result": "FAIL",
+"seconds": 6,
+"step": 15
+},
+"traps": {
+"result": "PASS",
+"seconds": 5
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"one instruction behind a jump runs": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 58
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 18
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 52
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 34
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 32
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 32
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 105
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 102
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 95
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 25
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 123
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 119
+},
+"liveness": {
+"result": "PASS",
+"seconds": 4
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 2
+},
+"pc_fwd": {
+"result": "FAIL",
+"seconds": 3,
+"step": 15
+},
+"reg": {
+"result": "FAIL",
+"seconds": 8,
+"step": 15
+},
+"traps": {
+"result": "FAIL",
+"seconds": 1,
+"step": 6
+},
+"unique": {
+"result": "PASS",
+"seconds": 2
+}
+},
+"pc + 4 has a carry only up to bit 15": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 52
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 16
+},
+"insn_add": {
+"result": "FAIL",
+"seconds": 3,
+"step": 15
+},
+"insn_addi": {
+"result": "FAIL",
+"seconds": 5,
+"step": 15
+},
+"insn_beq": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_divu": {
+"result": "FAIL",
+"seconds": 3,
+"step": 15
+},
+"insn_jal": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_jalr": {
+"result": "FAIL",
+"seconds": 3,
+"step": 15
+},
+"insn_lbu": {
+"result": "FAIL",
+"seconds": 5,
+"step": 15
+},
+"insn_lh": {
+"result": "FAIL",
+"seconds": 5,
+"step": 15
+},
+"insn_lui": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_lw": {
+"result": "FAIL",
+"seconds": 3,
+"step": 15
+},
+"insn_mulh": {
+"result": "FAIL",
+"seconds": 5,
+"step": 15
+},
+"insn_sb": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_sw": {
+"result": "FAIL",
+"seconds": 5,
+"step": 15
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 42
+},
+"reg": {
+"result": "PASS",
+"seconds": 88
+},
+"traps": {
+"result": "PASS",
+"seconds": 4
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"register read before it is written": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 58
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 18
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 45
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 32
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 5
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 15
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 78
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 81
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 72
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 24
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 85
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 90
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 50
+},
+"reg": {
+"result": "FAIL",
+"seconds": 5,
+"step": 15
+},
+"traps": {
+"result": "PASS",
+"seconds": 5
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"the interrupted CSR instruction writes": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 59
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 17
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 52
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 27
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 33
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 14
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 79
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 85
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 78
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 22
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 95
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 87
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 53
+},
+"reg": {
+"result": "PASS",
+"seconds": 103
+},
+"traps": {
+"result": "PASS",
+"seconds": 5
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"the interrupted instruction finishes": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 62
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 21
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 54
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 35
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 32
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 5
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 15
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 83
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 100
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 86
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 22
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 93
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 102
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 49
+},
+"reg": {
+"result": "FAIL",
+"seconds": 12,
+"step": 15
+},
+"traps": {
+"result": "PASS",
+"seconds": 5
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"the interrupted store is sent": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "FAIL",
+"seconds": 11,
+"step": 12
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 23
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 58
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 35
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 28
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 33
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 14
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 69
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 68
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 75
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 24
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 99
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 89
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 53
+},
+"reg": {
+"result": "PASS",
+"seconds": 99
+},
+"traps": {
+"result": "PASS",
+"seconds": 6
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"timer before external": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 55
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 17
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 53
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 29
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 30
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 15
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 75
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 90
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 95
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 24
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 103
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 88
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 49
+},
+"reg": {
+"result": "PASS",
+"seconds": 94
+},
+"traps": {
+"result": "PASS",
+"seconds": 6
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"waiting instructions are counted": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 56
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 16
+},
+"insn_add": {
+"result": "PASS",
+"seconds": 61
+},
+"insn_addi": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_beq": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_divu": {
+"result": "PASS",
+"seconds": 31
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_jalr": {
+"result": "PASS",
+"seconds": 15
+},
+"insn_lbu": {
+"result": "PASS",
+"seconds": 65
+},
+"insn_lh": {
+"result": "PASS",
+"seconds": 82
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "PASS",
+"seconds": 100
+},
+"insn_mulh": {
+"result": "PASS",
+"seconds": 22
+},
+"insn_sb": {
+"result": "PASS",
+"seconds": 117
+},
+"insn_sw": {
+"result": "PASS",
+"seconds": 83
+},
+"liveness": {
+"result": "PASS",
+"seconds": 3
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 55
+},
+"reg": {
+"result": "PASS",
+"seconds": 88
+},
+"traps": {
+"result": "PASS",
+"seconds": 5
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+},
+"x0 is forwarded": {
+"causal": {
+"result": "PASS",
+"seconds": 1
+},
+"dmem": {
+"result": "PASS",
+"seconds": 55
+},
+"ill": {
+"result": "PASS",
+"seconds": 1
+},
+"imem": {
+"result": "PASS",
+"seconds": 22
+},
+"insn_add": {
+"result": "FAIL",
+"seconds": 5,
+"step": 15
+},
+"insn_addi": {
+"result": "FAIL",
+"seconds": 5,
+"step": 15
+},
+"insn_beq": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_divu": {
+"result": "FAIL",
+"seconds": 4,
+"step": 15
+},
+"insn_jal": {
+"result": "PASS",
+"seconds": 6
+},
+"insn_jalr": {
+"result": "FAIL",
+"seconds": 6,
+"step": 15
+},
+"insn_lbu": {
+"result": "FAIL",
+"seconds": 5,
+"step": 15
+},
+"insn_lh": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_lui": {
+"result": "PASS",
+"seconds": 7
+},
+"insn_lw": {
+"result": "FAIL",
+"seconds": 3,
+"step": 15
+},
+"insn_mulh": {
+"result": "FAIL",
+"seconds": 2,
+"step": 15
+},
+"insn_sb": {
+"result": "FAIL",
+"seconds": 3,
+"step": 15
+},
+"insn_sw": {
+"result": "FAIL",
+"seconds": 3,
+"step": 15
+},
+"liveness": {
+"result": "PASS",
+"seconds": 2
+},
+"pc_bwd": {
+"result": "PASS",
+"seconds": 1
+},
+"pc_fwd": {
+"result": "PASS",
+"seconds": 49
+},
+"reg": {
+"result": "FAIL",
+"seconds": 5,
+"step": 15
+},
+"traps": {
+"result": "PASS",
+"seconds": 5
+},
+"unique": {
+"result": "PASS",
+"seconds": 1
+}
+}
+}

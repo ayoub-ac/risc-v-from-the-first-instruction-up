@@ -1,0 +1,3 @@
+89 words over 191
+updatemem = clean: equal: 616,704 bytes
+updatemem = over: DIFFERENT: 616,704 and 617,736 bytes, 10,810 differ, first at 589186

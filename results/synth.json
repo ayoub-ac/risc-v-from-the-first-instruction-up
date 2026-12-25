@@ -1,0 +1,3014 @@
+{
+"axil": {
+"bram": 0.0,
+"bram18": 0,
+"bram36": 0,
+"bufg": 0,
+"carry4": 0,
+"delay": 2.734,
+"dsp": 0,
+"ff": 105,
+"fmax": 308.0,
+"from": "busy_reg/C",
+"gen": {},
+"latch": 0,
+"levels": 1,
+"logic": 0.606,
+"lut": 8,
+"lut_cells": 9,
+"lut_logic": 8,
+"lut_mem": 0,
+"lutram": 0,
+"luts": {
+"addr_r[31]_i_1": [
+"LUT2",
+"4'h2"
+],
+"arvalid_i_1": [
+"LUT6",
+"64'h000A0303000A000A"
+],
+"awvalid_i_1": [
+"LUT6",
+"64'h000A0C0C000A000A"
+],
+"awvalid_i_2": [
+"LUT4",
+"16'hFFFE"
+],
+"busy_i_1": [
+"LUT5",
+"32'h0000222E"
+],
+"error_i_1": [
+"LUT6",
+"64'hACA00000ACA0ACA0"
+]
+},
+"mmcm": 0,
+"muxf7": 0,
+"muxf8": 0,
+"net": 2.128,
+"part": "xc7a35tcsg324-1",
+"period": 6.0,
+"slices": 24,
+"srl": 0,
+"to": "addr_r_reg[12]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-7129] Port bresp[0] in module rv_axil is either unconnected or has no load",
+"[Synth 8-7129] Port rresp[0] in module rv_axil is either unconnected or has no load",
+"[Timing 38-242] The property HD.CLK_SRC of clock port \"clk\" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew"
+],
+"whs": 0.225,
+"wns": 2.753
+},
+"core": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 121,
+"delay": 6.84,
+"dsp": 4,
+"ff": 1099,
+"fmax": 145.1,
+"from": "u_mem/ram_reg_0/CLKBWRCLK",
+"gen": {},
+"latch": 0,
+"levels": 10,
+"logic": 4.32,
+"lut": 1738,
+"lut_cells": 1906,
+"lut_logic": 1694,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/cause_m[0]_i_2": [
+"LUT6",
+"64'hFFFFFFFFFFFFFEFF"
+],
+"u_core/cause_m[0]_i_3": [
+"LUT6",
+"64'h0000000001000000"
+],
+"u_core/cause_m[0]_i_6": [
+"LUT6",
+"64'h0000000000000001"
+],
+"u_core/cause_m[1]_i_3": [
+"LUT5",
+"32'h10111010"
+],
+"u_core/cause_m[2]_i_2": [
+"LUT3",
+"8'h02"
+],
+"u_core/cause_m[3]_i_3": [
+"LUT6",
+"64'hFFFFFFFFDFFFFFFF"
+]
+},
+"mmcm": 0,
+"muxf7": 61,
+"muxf8": 0,
+"net": 2.52,
+"part": "xc7a35tcsg324-1",
+"period": 6.0,
+"slices": 563,
+"srl": 0,
+"to": "u_core/pc_f_reg[29]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.116,
+"wns": -0.892
+},
+"core@5.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 121,
+"delay": 6.969,
+"dsp": 4,
+"ff": 1096,
+"fmax": 141.0,
+"from": "u_core/insn_e_reg[21]/C",
+"gen": {},
+"latch": 0,
+"levels": 7,
+"logic": 1.592,
+"lut": 1746,
+"lut_cells": 1909,
+"lut_logic": 1702,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/cause_m[0]_i_2": [
+"LUT6",
+"64'hFFFFFFFFFFFFFEFF"
+],
+"u_core/cause_m[0]_i_3": [
+"LUT6",
+"64'h0000000001000000"
+],
+"u_core/cause_m[0]_i_6": [
+"LUT6",
+"64'h0000000000000001"
+],
+"u_core/cause_m[1]_i_3": [
+"LUT5",
+"32'h10111010"
+],
+"u_core/cause_m[2]_i_2": [
+"LUT3",
+"8'h02"
+],
+"u_core/cause_m[3]_i_3": [
+"LUT6",
+"64'hFFFFFFFFDFFFFFFF"
+]
+},
+"mmcm": 0,
+"muxf7": 61,
+"muxf8": 0,
+"net": 5.377,
+"part": "xc7a35tcsg324-1",
+"period": 5.5,
+"slices": 552,
+"srl": 0,
+"to": "u_core/g_csr.u_csr/instret_reg[16]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.075,
+"wns": -1.593
+},
+"core@6.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 121,
+"delay": 7.042,
+"dsp": 4,
+"ff": 1094,
+"fmax": 141.0,
+"from": "u_mem/ram_reg_0/CLKBWRCLK",
+"gen": {},
+"latch": 0,
+"levels": 12,
+"logic": 4.67,
+"lut": 1734,
+"lut_cells": 1906,
+"lut_logic": 1690,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/cause_m[0]_i_2": [
+"LUT6",
+"64'hFFFFFFFFFFFFFEFF"
+],
+"u_core/cause_m[0]_i_3": [
+"LUT6",
+"64'h0000000001000000"
+],
+"u_core/cause_m[0]_i_6": [
+"LUT6",
+"64'h0000000000000001"
+],
+"u_core/cause_m[1]_i_3": [
+"LUT5",
+"32'h10111010"
+],
+"u_core/cause_m[2]_i_2": [
+"LUT3",
+"8'h02"
+],
+"u_core/cause_m[3]_i_3": [
+"LUT6",
+"64'hFFFFFFFFDFFFFFFF"
+]
+},
+"mmcm": 0,
+"muxf7": 61,
+"muxf8": 0,
+"net": 2.372,
+"part": "xc7a35tcsg324-1",
+"period": 6.5,
+"slices": 584,
+"srl": 0,
+"to": "u_core/pc_f_reg[29]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.116,
+"wns": -0.594
+},
+"corex": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 184,
+"delay": 7.386,
+"dsp": 4,
+"ff": 1226,
+"fmax": 134.4,
+"from": "u_dot/p_reg[2][0]/C",
+"gen": {},
+"latch": 0,
+"levels": 11,
+"logic": 4.069,
+"lut": 2052,
+"lut_cells": 2322,
+"lut_logic": 2008,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/busy_i_1": [
+"LUT5",
+"32'h00200000"
+],
+"u_core/cause_m[0]_i_3": [
+"LUT6",
+"64'hFFFFFFFFFFF7FFFF"
+],
+"u_core/cause_m[0]_i_4": [
+"LUT6",
+"64'hFFFEFFFFFFFFFFFF"
+],
+"u_core/cause_m[1]_i_3": [
+"LUT5",
+"32'h10111010"
+],
+"u_core/cause_m[2]_i_2": [
+"LUT3",
+"8'h02"
+],
+"u_core/cause_m[3]_i_3": [
+"LUT6",
+"64'h0000000000000001"
+]
+},
+"mmcm": 0,
+"muxf7": 61,
+"muxf8": 0,
+"net": 3.317,
+"part": "xc7a35tcsg324-1",
+"period": 6.0,
+"slices": 665,
+"srl": 0,
+"to": "u_core/res_m_reg[28]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.136,
+"wns": -1.439
+},
+"corex@5.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 184,
+"delay": 7.161,
+"dsp": 4,
+"ff": 1240,
+"fmax": 134.2,
+"from": "u_core/f1_e_reg[1]/C",
+"gen": {},
+"latch": 0,
+"levels": 8,
+"logic": 2.157,
+"lut": 2051,
+"lut_cells": 2325,
+"lut_logic": 2007,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/busy_i_1": [
+"LUT5",
+"32'h00200000"
+],
+"u_core/cause_m[0]_i_3": [
+"LUT6",
+"64'hFFFFFFFFFFF7FFFF"
+],
+"u_core/cause_m[0]_i_4": [
+"LUT6",
+"64'hFFFEFFFFFFFFFFFF"
+],
+"u_core/cause_m[1]_i_3": [
+"LUT5",
+"32'h10111010"
+],
+"u_core/cause_m[2]_i_2": [
+"LUT3",
+"8'h02"
+],
+"u_core/cause_m[3]_i_3": [
+"LUT6",
+"64'h0000000000000001"
+]
+},
+"mmcm": 0,
+"muxf7": 61,
+"muxf8": 0,
+"net": 5.004,
+"part": "xc7a35tcsg324-1",
+"period": 5.5,
+"slices": 644,
+"srl": 0,
+"to": "u_core/g_csr.u_csr/instret_reg[61]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.151,
+"wns": -1.95
+},
+"corex@6.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 184,
+"delay": 7.723,
+"dsp": 4,
+"ff": 1226,
+"fmax": 128.6,
+"from": "u_dot/p_reg[2][0]/C",
+"gen": {},
+"latch": 0,
+"levels": 12,
+"logic": 4.361,
+"lut": 2042,
+"lut_cells": 2322,
+"lut_logic": 1998,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/busy_i_1": [
+"LUT5",
+"32'h00200000"
+],
+"u_core/cause_m[0]_i_3": [
+"LUT6",
+"64'hFFFFFFFFFFF7FFFF"
+],
+"u_core/cause_m[0]_i_4": [
+"LUT6",
+"64'hFFFEFFFFFFFFFFFF"
+],
+"u_core/cause_m[1]_i_3": [
+"LUT5",
+"32'h10111010"
+],
+"u_core/cause_m[2]_i_2": [
+"LUT3",
+"8'h02"
+],
+"u_core/cause_m[3]_i_3": [
+"LUT6",
+"64'h0000000000000001"
+]
+},
+"mmcm": 0,
+"muxf7": 61,
+"muxf8": 0,
+"net": 3.362,
+"part": "xc7a35tcsg324-1",
+"period": 6.5,
+"slices": 661,
+"srl": 0,
+"to": "u_core/res_m_reg[26]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.162,
+"wns": -1.278
+},
+"early": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 121,
+"delay": 7.5,
+"dsp": 4,
+"ff": 1066,
+"fmax": 132.4,
+"from": "u_core/res_m_reg[4]/C",
+"gen": {},
+"latch": 0,
+"levels": 10,
+"logic": 2.405,
+"lut": 1811,
+"lut_cells": 1947,
+"lut_logic": 1767,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/cause_m[0]_i_2": [
+"LUT6",
+"64'h0000000000000002"
+],
+"u_core/cause_m[0]_i_4": [
+"LUT6",
+"64'h0000000002000000"
+],
+"u_core/cause_m[0]_i_5": [
+"LUT6",
+"64'hFFFFFFFFFFFFFFFE"
+],
+"u_core/cause_m[1]_i_2": [
+"LUT6",
+"64'hEFEEFEEEAAAAAAAA"
+],
+"u_core/cause_m[1]_i_3": [
+"LUT5",
+"32'hFACA0ACA"
+],
+"u_core/cause_m[2]_i_4": [
+"LUT2",
+"4'hE"
+]
+},
+"mmcm": 0,
+"muxf7": 0,
+"muxf8": 0,
+"net": 5.095,
+"part": "xc7a35tcsg324-1",
+"period": 6.0,
+"slices": 587,
+"srl": 0,
+"to": "u_core/pc_f_reg[29]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.068,
+"wns": -1.552
+},
+"early@5.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 121,
+"delay": 7.747,
+"dsp": 4,
+"ff": 1067,
+"fmax": 128.2,
+"from": "u_core/r1_e_reg[8]/C",
+"gen": {},
+"latch": 0,
+"levels": 10,
+"logic": 2.084,
+"lut": 1842,
+"lut_cells": 1974,
+"lut_logic": 1798,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/cause_m[0]_i_2": [
+"LUT6",
+"64'h0000000000000002"
+],
+"u_core/cause_m[0]_i_4": [
+"LUT6",
+"64'h0000000002000000"
+],
+"u_core/cause_m[0]_i_5": [
+"LUT6",
+"64'hFFFFFFFFFFFFFFFE"
+],
+"u_core/cause_m[1]_i_2": [
+"LUT6",
+"64'hEFEEFEEEAAAAAAAA"
+],
+"u_core/cause_m[1]_i_3": [
+"LUT5",
+"32'hFACA0ACA"
+],
+"u_core/cause_m[2]_i_4": [
+"LUT2",
+"4'hE"
+]
+},
+"mmcm": 0,
+"muxf7": 0,
+"muxf8": 0,
+"net": 5.663,
+"part": "xc7a35tcsg324-1",
+"period": 5.5,
+"slices": 588,
+"srl": 0,
+"to": "u_core/pc_f_reg[15]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.069,
+"wns": -2.302
+},
+"early@6.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 121,
+"delay": 7.454,
+"dsp": 4,
+"ff": 1071,
+"fmax": 134.1,
+"from": "u_core/r2_e_reg[9]/C",
+"gen": {},
+"latch": 0,
+"levels": 10,
+"logic": 2.222,
+"lut": 1810,
+"lut_cells": 1952,
+"lut_logic": 1766,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/cause_m[0]_i_2": [
+"LUT6",
+"64'h0000000000000002"
+],
+"u_core/cause_m[0]_i_4": [
+"LUT6",
+"64'h0000000002000000"
+],
+"u_core/cause_m[0]_i_5": [
+"LUT6",
+"64'hFFFFFFFFFFFFFFFE"
+],
+"u_core/cause_m[1]_i_2": [
+"LUT6",
+"64'hEFEEFEEEAAAAAAAA"
+],
+"u_core/cause_m[1]_i_3": [
+"LUT5",
+"32'hFACA0ACA"
+],
+"u_core/cause_m[1]_i_3_comp": [
+"LUT5",
+"32'hAA99A695"
+]
+},
+"mmcm": 0,
+"muxf7": 0,
+"muxf8": 0,
+"net": 5.232,
+"part": "xc7a35tcsg324-1",
+"period": 6.5,
+"slices": 604,
+"srl": 0,
+"to": "u_core/pc_f_reg[19]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.113,
+"wns": -0.959
+},
+"pipe-i": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 44,
+"delay": 6.452,
+"dsp": 0,
+"ff": 553,
+"fmax": 154.9,
+"from": "u_core/f2_e_reg[0]/C",
+"gen": {
+"M_EXT": "false",
+"PREDICT": "false",
+"ZICSR": "false"
+},
+"latch": 0,
+"levels": 7,
+"logic": 1.713,
+"lut": 930,
+"lut_cells": 1006,
+"lut_logic": 886,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/?<_carry__0_i_1": [
+"LUT4",
+"16'h2F02"
+],
+"u_core/?<_carry__0_i_10": [
+"LUT5",
+"32'hFFE400E4"
+],
+"u_core/?<_carry__0_i_11": [
+"LUT5",
+"32'hFFE400E4"
+],
+"u_core/?<_carry__0_i_12": [
+"LUT5",
+"32'hFFE400E4"
+],
+"u_core/?<_carry__0_i_13": [
+"LUT5",
+"32'hFFE400E4"
+],
+"u_core/?<_carry__0_i_14": [
+"LUT5",
+"32'hFFE400E4"
+]
+},
+"mmcm": 0,
+"muxf7": 0,
+"muxf8": 0,
+"net": 4.739,
+"part": "xc7a35tcsg324-1",
+"period": 6.0,
+"slices": 286,
+"srl": 0,
+"to": "u_core/target_m_reg[14]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-6014] Unused sequential element c_e_reg[a_sel] was removed.  [rtl/rv_core.vhd:154]",
+"[Synth 8-6014] Unused sequential element c_e_reg[b_imm] was removed.  [rtl/rv_core.vhd:154]",
+"[Synth 8-6014] Unused sequential element c_e_reg[muldiv] was removed.  [rtl/rv_core.vhd:154]",
+"[Synth 8-6014] Unused sequential element cause_m_reg was removed.  [rtl/rv_core.vhd:337]",
+"[Synth 8-6014] Unused sequential element tval_m_reg was removed.  [rtl/rv_core.vhd:338]",
+"[Synth 8-7129] Port d_addr[0] in module mem_sync is either unconnected or has no load",
+"[Synth 8-7129] Port d_addr[14] in module mem_sync is either unconnected or has no load"
+],
+"whs": 0.068,
+"wns": -0.455
+},
+"pipe-im": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 89,
+"delay": 6.648,
+"dsp": 4,
+"ff": 763,
+"fmax": 150.3,
+"from": "u_core/c_e_reg[alu][0]/C",
+"gen": {
+"M_EXT": "true",
+"PREDICT": "false",
+"ZICSR": "false"
+},
+"latch": 0,
+"levels": 6,
+"logic": 1.2,
+"lut": 1298,
+"lut_cells": 1394,
+"lut_logic": 1254,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/?<_carry__0_i_1": [
+"LUT4",
+"16'h44D4"
+],
+"u_core/?<_carry__0_i_2": [
+"LUT4",
+"16'h44D4"
+],
+"u_core/?<_carry__0_i_3": [
+"LUT4",
+"16'h44D4"
+],
+"u_core/?<_carry__0_i_4": [
+"LUT4",
+"16'h44D4"
+],
+"u_core/?<_carry__0_i_5": [
+"LUT4",
+"16'h9009"
+],
+"u_core/?<_carry__0_i_6": [
+"LUT4",
+"16'h9009"
+]
+},
+"mmcm": 0,
+"muxf7": 0,
+"muxf8": 0,
+"net": 5.448,
+"part": "xc7a35tcsg324-1",
+"period": 6.0,
+"slices": 429,
+"srl": 0,
+"to": "u_core/res_m_reg[24]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (u_core/g_md.u_md/m1_reg[17]) is unused and will be removed from module core_top.",
+"[Synth 8-3332] Sequential element (u_core/g_md.u_md/m1_reg[17]__0) is unused and will be removed from module core_top.",
+"[Synth 8-3332] Sequential element (u_core/g_md.u_md/m1_reg[18]) is unused and will be removed from module core_top.",
+"[Synth 8-3332] Sequential element (u_core/g_md.u_md/m1_reg[18]__0) is unused and will be removed from module core_top.",
+"[Synth 8-3332] Sequential element (u_core/g_md.u_md/m1_reg[19]) is unused and will be removed from module core_top.",
+"[Synth 8-3332] Sequential element (u_core/g_md.u_md/m1_reg[19]__0) is unused and will be removed from module core_top.",
+"[Synth 8-3332] Sequential element (u_core/g_md.u_md/m1_reg[20]) is unused and will be removed from module core_top."
+],
+"whs": 0.084,
+"wns": -0.653
+},
+"pipe-ip": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 52,
+"delay": 6.911,
+"dsp": 0,
+"ff": 553,
+"fmax": 143.6,
+"from": "u_mem/ram_reg_0/CLKBWRCLK",
+"gen": {
+"M_EXT": "false",
+"PREDICT": "true",
+"ZICSR": "false"
+},
+"latch": 0,
+"levels": 9,
+"logic": 4.175,
+"lut": 1010,
+"lut_cells": 1086,
+"lut_logic": 966,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/?<_carry__0_i_1": [
+"LUT4",
+"16'h2F02"
+],
+"u_core/?<_carry__0_i_10": [
+"LUT5",
+"32'hFFE400E4"
+],
+"u_core/?<_carry__0_i_11": [
+"LUT5",
+"32'hFFE400E4"
+],
+"u_core/?<_carry__0_i_12": [
+"LUT5",
+"32'hFFE400E4"
+],
+"u_core/?<_carry__0_i_13": [
+"LUT5",
+"32'hFFE400E4"
+],
+"u_core/?<_carry__0_i_14": [
+"LUT5",
+"32'hFFE400E4"
+]
+},
+"mmcm": 0,
+"muxf7": 0,
+"muxf8": 0,
+"net": 2.736,
+"part": "xc7a35tcsg324-1",
+"period": 6.0,
+"slices": 317,
+"srl": 0,
+"to": "u_core/pc_f_reg[27]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-6014] Unused sequential element c_e_reg[a_sel] was removed.  [rtl/rv_core.vhd:154]",
+"[Synth 8-6014] Unused sequential element c_e_reg[b_imm] was removed.  [rtl/rv_core.vhd:154]",
+"[Synth 8-6014] Unused sequential element c_e_reg[muldiv] was removed.  [rtl/rv_core.vhd:154]",
+"[Synth 8-6014] Unused sequential element cause_m_reg was removed.  [rtl/rv_core.vhd:337]",
+"[Synth 8-6014] Unused sequential element tval_m_reg was removed.  [rtl/rv_core.vhd:338]",
+"[Synth 8-7129] Port d_addr[0] in module mem_sync is either unconnected or has no load",
+"[Synth 8-7129] Port d_addr[14] in module mem_sync is either unconnected or has no load"
+],
+"whs": 0.097,
+"wns": -0.964
+},
+"single": {
+"bram": 0.0,
+"bram18": 0,
+"bram36": 0,
+"bufg": 0,
+"carry4": 43,
+"delay": 17.841,
+"dsp": 0,
+"ff": 65,
+"fmax": 55.1,
+"from": "u_core/pc_reg[2]_replica/C",
+"gen": {},
+"latch": 0,
+"levels": 19,
+"logic": 4.122,
+"lut": 1899,
+"lut_cells": 948,
+"lut_logic": 831,
+"lut_mem": 1068,
+"lutram": 10,
+"luts": {
+"u_core/i__carry__0_i_1__0": [
+"LUT4",
+"16'h00B8"
+],
+"u_core/i__carry__0_i_1__1": [
+"LUT4",
+"16'h44D4"
+],
+"u_core/i__carry__0_i_1__2": [
+"LUT4",
+"16'h00B8"
+],
+"u_core/i__carry__0_i_1__3": [
+"LUT4",
+"16'h44D4"
+],
+"u_core/i__carry__0_i_2__0": [
+"LUT4",
+"16'h00B8"
+],
+"u_core/i__carry__0_i_2__1": [
+"LUT4",
+"16'h44D4"
+]
+},
+"mmcm": 0,
+"muxf7": 522,
+"muxf8": 256,
+"net": 13.72,
+"part": "xc7a35tcsg324-1",
+"period": 12.0,
+"slices": 527,
+"srl": 0,
+"to": "u_core/regs_reg_r1_0_31_0_5/RAMB_D1/I",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-7129] Port addr[0] in module mem_async is either unconnected or has no load",
+"[Synth 8-7129] Port addr[12] in module mem_async is either unconnected or has no load",
+"[Synth 8-7129] Port addr[13] in module mem_async is either unconnected or has no load",
+"[Synth 8-7129] Port addr[14] in module mem_async is either unconnected or has no load",
+"[Synth 8-7129] Port addr[15] in module mem_async is either unconnected or has no load",
+"[Synth 8-7129] Port addr[16] in module mem_async is either unconnected or has no load",
+"[Synth 8-7129] Port addr[17] in module mem_async is either unconnected or has no load"
+],
+"whs": 0.358,
+"wns": -6.153
+},
+"soc": {
+"bram": 16.0,
+"bram18": 0,
+"bram36": 16,
+"bufg": 0,
+"carry4": 177,
+"delay": 7.513,
+"dsp": 4,
+"ff": 1604,
+"fmax": 128.2,
+"from": "u_soc/u_core/f1_e_reg[0]_replica/C",
+"gen": {},
+"latch": 0,
+"levels": 10,
+"logic": 2.369,
+"lut": 2254,
+"lut_cells": 2449,
+"lut_logic": 2198,
+"lut_mem": 56,
+"lutram": 12,
+"luts": {
+"u_regs/busy_i_1": [
+"LUT4",
+"16'hF1F0"
+],
+"u_regs/rdata[0]_i_1": [
+"LUT5",
+"32'hFACF0ACF"
+],
+"u_regs/rdata[10]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[11]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[12]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[13]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 5.144,
+"part": "xc7a35tcsg324-1",
+"period": 7.0,
+"slices": 765,
+"srl": 0,
+"to": "u_soc/u_core/g_csr.u_csr/instret_reg[21]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-13157] FSM with state register 'state_reg' is not having reset. This may cause incorrect behavior. User should consider using FSM_SAFE_STATE attribute on the register",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.097,
+"wns": -0.802
+},
+"soc16": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 177,
+"delay": 7.083,
+"dsp": 4,
+"ff": 1608,
+"fmax": 135.6,
+"from": "u_soc/u_core/f1_e_reg[0]/C",
+"gen": {
+"AW": "12"
+},
+"latch": 0,
+"levels": 9,
+"logic": 2.036,
+"lut": 2283,
+"lut_cells": 2465,
+"lut_logic": 2227,
+"lut_mem": 56,
+"lutram": 12,
+"luts": {
+"u_regs/busy_i_1": [
+"LUT4",
+"16'hF1F0"
+],
+"u_regs/rdata[0]_i_1": [
+"LUT5",
+"32'hFACF0ACF"
+],
+"u_regs/rdata[10]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[11]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[12]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[13]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 5.047,
+"part": "xc7a35tcsg324-1",
+"period": 7.0,
+"slices": 744,
+"srl": 0,
+"to": "u_soc/u_core/g_csr.u_csr/instret_reg[48]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-13157] FSM with state register 'state_reg' is not having reset. This may cause incorrect behavior. User should consider using FSM_SAFE_STATE attribute on the register",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.028,
+"wns": -0.372
+},
+"soc16@6.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 177,
+"delay": 7.426,
+"dsp": 4,
+"ff": 1609,
+"fmax": 129.6,
+"from": "u_soc/u_core/res_m_reg[3]/C",
+"gen": {
+"AW": "12"
+},
+"latch": 0,
+"levels": 11,
+"logic": 2.278,
+"lut": 2283,
+"lut_cells": 2454,
+"lut_logic": 2227,
+"lut_mem": 56,
+"lutram": 12,
+"luts": {
+"u_regs/busy_i_1": [
+"LUT4",
+"16'hF1F0"
+],
+"u_regs/rdata[0]_i_1": [
+"LUT5",
+"32'hFACF0ACF"
+],
+"u_regs/rdata[10]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[11]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[12]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[13]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 5.148,
+"part": "xc7a35tcsg324-1",
+"period": 6.5,
+"slices": 738,
+"srl": 0,
+"to": "u_soc/u_core/g_csr.u_csr/instret_reg[56]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-13157] FSM with state register 'state_reg' is not having reset. This may cause incorrect behavior. User should consider using FSM_SAFE_STATE attribute on the register",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.08,
+"wns": -1.215
+},
+"soc16@7.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 177,
+"delay": 7.524,
+"dsp": 4,
+"ff": 1602,
+"fmax": 131.9,
+"from": "u_soc/u_core/insn_e_reg[26]/C",
+"gen": {
+"AW": "12"
+},
+"latch": 0,
+"levels": 6,
+"logic": 1.896,
+"lut": 2213,
+"lut_cells": 2441,
+"lut_logic": 2157,
+"lut_mem": 56,
+"lutram": 12,
+"luts": {
+"u_regs/busy_i_1": [
+"LUT4",
+"16'hF1F0"
+],
+"u_regs/rdata[0]_i_1": [
+"LUT5",
+"32'hFACF0ACF"
+],
+"u_regs/rdata[10]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[11]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[12]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[13]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 5.628,
+"part": "xc7a35tcsg324-1",
+"period": 7.5,
+"slices": 768,
+"srl": 0,
+"to": "u_soc/u_core/g_csr.u_csr/cause_r_reg[31]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-13157] FSM with state register 'state_reg' is not having reset. This may cause incorrect behavior. User should consider using FSM_SAFE_STATE attribute on the register",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.078,
+"wns": -0.079
+},
+"soc32": {
+"bram": 8.0,
+"bram18": 0,
+"bram36": 8,
+"bufg": 0,
+"carry4": 177,
+"delay": 7.308,
+"dsp": 4,
+"ff": 1604,
+"fmax": 136.7,
+"from": "u_soc/u_core/res_m_reg[3]/C",
+"gen": {
+"AW": "13"
+},
+"latch": 0,
+"levels": 11,
+"logic": 2.27,
+"lut": 2268,
+"lut_cells": 2443,
+"lut_logic": 2212,
+"lut_mem": 56,
+"lutram": 12,
+"luts": {
+"u_regs/busy_i_1": [
+"LUT4",
+"16'hF1F0"
+],
+"u_regs/rdata[0]_i_1": [
+"LUT5",
+"32'hFACF0ACF"
+],
+"u_regs/rdata[10]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[11]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[12]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[13]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 5.038,
+"part": "xc7a35tcsg324-1",
+"period": 7.0,
+"slices": 793,
+"srl": 0,
+"to": "u_soc/u_core/target_m_reg[3]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-13157] FSM with state register 'state_reg' is not having reset. This may cause incorrect behavior. User should consider using FSM_SAFE_STATE attribute on the register",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.078,
+"wns": -0.315
+},
+"soc32@6.5": {
+"bram": 8.0,
+"bram18": 0,
+"bram36": 8,
+"bufg": 0,
+"carry4": 177,
+"delay": 7.359,
+"dsp": 4,
+"ff": 1602,
+"fmax": 134.9,
+"from": "u_soc/u_ram/ram_reg_0_0/CLKBWRCLK",
+"gen": {
+"AW": "13"
+},
+"latch": 0,
+"levels": 11,
+"logic": 4.555,
+"lut": 2268,
+"lut_cells": 2445,
+"lut_logic": 2212,
+"lut_mem": 56,
+"lutram": 12,
+"luts": {
+"u_regs/busy_i_1": [
+"LUT4",
+"16'hF1F0"
+],
+"u_regs/rdata[0]_i_1": [
+"LUT5",
+"32'hFACF0ACF"
+],
+"u_regs/rdata[10]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[11]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[12]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[13]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 2.804,
+"part": "xc7a35tcsg324-1",
+"period": 6.5,
+"slices": 791,
+"srl": 0,
+"to": "u_soc/u_core/pc_f_reg[29]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-13157] FSM with state register 'state_reg' is not having reset. This may cause incorrect behavior. User should consider using FSM_SAFE_STATE attribute on the register",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.028,
+"wns": -0.911
+},
+"soc32@7.5": {
+"bram": 8.0,
+"bram18": 0,
+"bram36": 8,
+"bufg": 0,
+"carry4": 177,
+"delay": 7.281,
+"dsp": 4,
+"ff": 1602,
+"fmax": 132.1,
+"from": "u_soc/u_core/f1_e_reg[0]/C",
+"gen": {
+"AW": "13"
+},
+"latch": 0,
+"levels": 9,
+"logic": 2.252,
+"lut": 2224,
+"lut_cells": 2441,
+"lut_logic": 2168,
+"lut_mem": 56,
+"lutram": 12,
+"luts": {
+"u_regs/busy_i_1": [
+"LUT4",
+"16'hF1F0"
+],
+"u_regs/rdata[0]_i_1": [
+"LUT5",
+"32'hFACF0ACF"
+],
+"u_regs/rdata[10]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[11]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[12]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[13]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 5.029,
+"part": "xc7a35tcsg324-1",
+"period": 7.5,
+"slices": 768,
+"srl": 0,
+"to": "u_soc/u_core/g_csr.u_csr/instret_reg[13]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-13157] FSM with state register 'state_reg' is not having reset. This may cause incorrect behavior. User should consider using FSM_SAFE_STATE attribute on the register",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.088,
+"wns": -0.07
+},
+"soc@6.5": {
+"bram": 16.0,
+"bram18": 0,
+"bram36": 16,
+"bufg": 0,
+"carry4": 177,
+"delay": 6.896,
+"dsp": 4,
+"ff": 1602,
+"fmax": 134.7,
+"from": "u_soc/u_ram/ram_reg_2_0/CLKBWRCLK",
+"gen": {},
+"latch": 0,
+"levels": 3,
+"logic": 2.826,
+"lut": 2262,
+"lut_cells": 2448,
+"lut_logic": 2206,
+"lut_mem": 56,
+"lutram": 12,
+"luts": {
+"u_regs/busy_i_1": [
+"LUT4",
+"16'hF1F0"
+],
+"u_regs/rdata[0]_i_1": [
+"LUT5",
+"32'hFACF0ACF"
+],
+"u_regs/rdata[10]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[11]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[12]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[13]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 4.07,
+"part": "xc7a35tcsg324-1",
+"period": 6.5,
+"slices": 794,
+"srl": 0,
+"to": "u_soc/u_ram/ram_reg_3_2/ENBWREN",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-13157] FSM with state register 'state_reg' is not having reset. This may cause incorrect behavior. User should consider using FSM_SAFE_STATE attribute on the register",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.028,
+"wns": -0.923
+},
+"soc@7.5": {
+"bram": 16.0,
+"bram18": 0,
+"bram36": 16,
+"bufg": 0,
+"carry4": 177,
+"delay": 7.274,
+"dsp": 4,
+"ff": 1602,
+"fmax": 132.2,
+"from": "u_soc/u_core/r2_e_reg[6]/C",
+"gen": {},
+"latch": 0,
+"levels": 11,
+"logic": 2.205,
+"lut": 2213,
+"lut_cells": 2444,
+"lut_logic": 2157,
+"lut_mem": 56,
+"lutram": 12,
+"luts": {
+"u_regs/busy_i_1": [
+"LUT4",
+"16'hF1F0"
+],
+"u_regs/rdata[0]_i_1": [
+"LUT5",
+"32'hFACF0ACF"
+],
+"u_regs/rdata[10]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[11]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[12]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+],
+"u_regs/rdata[13]_i_1": [
+"LUT5",
+"32'hAFC0A0C0"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 5.069,
+"part": "xc7a35tcsg324-1",
+"period": 7.5,
+"slices": 735,
+"srl": 0,
+"to": "u_soc/u_core/g_csr.u_csr/instret_reg[47]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-13157] FSM with state register 'state_reg' is not having reset. This may cause incorrect behavior. User should consider using FSM_SAFE_STATE attribute on the register",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.028,
+"wns": -0.063
+},
+"socf": {
+"bram": 16.5,
+"bram18": 1,
+"bram36": 16,
+"bufg": 0,
+"carry4": 179,
+"delay": 7.678,
+"dsp": 4,
+"ff": 1806,
+"fmax": 121.9,
+"from": "u_soc/u_ram/ram_reg_3_0/CLKBWRCLK",
+"gen": {},
+"latch": 0,
+"levels": 4,
+"logic": 2.95,
+"lut": 2478,
+"lut_cells": 2691,
+"lut_logic": 2404,
+"lut_mem": 74,
+"lutram": 16,
+"luts": {
+"u_regs/rdata[0]_i_1": [
+"LUT5",
+"32'hCAFFCA0F"
+],
+"u_regs/rdata[10]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+],
+"u_regs/rdata[11]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+],
+"u_regs/rdata[12]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+],
+"u_regs/rdata[13]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+],
+"u_regs/rdata[14]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+]
+},
+"mmcm": 0,
+"muxf7": 21,
+"muxf8": 0,
+"net": 4.728,
+"part": "xc7a35tcsg324-1",
+"period": 7.0,
+"slices": 850,
+"srl": 0,
+"to": "u_soc/u_ram/ram_reg_3_2/ENBWREN",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-13157] FSM with state register 'state_reg' is not having reset. This may cause incorrect behavior. User should consider using FSM_SAFE_STATE attribute on the register",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.028,
+"wns": -1.205
+},
+"socf@6.5": {
+"bram": 16.5,
+"bram18": 1,
+"bram36": 16,
+"bufg": 0,
+"carry4": 179,
+"delay": 7.688,
+"dsp": 4,
+"ff": 1806,
+"fmax": 129.1,
+"from": "u_soc/u_ram/ram_reg_0_1/CLKBWRCLK",
+"gen": {},
+"latch": 0,
+"levels": 12,
+"logic": 4.677,
+"lut": 2495,
+"lut_cells": 2699,
+"lut_logic": 2421,
+"lut_mem": 74,
+"lutram": 16,
+"luts": {
+"u_regs/rdata[0]_i_1": [
+"LUT5",
+"32'hCAFFCA0F"
+],
+"u_regs/rdata[10]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+],
+"u_regs/rdata[11]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+],
+"u_regs/rdata[12]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+],
+"u_regs/rdata[13]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+],
+"u_regs/rdata[14]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+]
+},
+"mmcm": 0,
+"muxf7": 21,
+"muxf8": 0,
+"net": 3.011,
+"part": "xc7a35tcsg324-1",
+"period": 6.5,
+"slices": 839,
+"srl": 0,
+"to": "u_soc/g_core.u_core/pc_f_reg[29]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-13157] FSM with state register 'state_reg' is not having reset. This may cause incorrect behavior. User should consider using FSM_SAFE_STATE attribute on the register",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.028,
+"wns": -1.243
+},
+"socf@7.5": {
+"bram": 16.5,
+"bram18": 1,
+"bram36": 16,
+"bufg": 0,
+"carry4": 179,
+"delay": 7.452,
+"dsp": 4,
+"ff": 1806,
+"fmax": 129.2,
+"from": "u_soc/g_core.u_core/f2_e_reg[1]/C",
+"gen": {},
+"latch": 0,
+"levels": 10,
+"logic": 2.256,
+"lut": 2472,
+"lut_cells": 2699,
+"lut_logic": 2398,
+"lut_mem": 74,
+"lutram": 16,
+"luts": {
+"u_regs/rdata[0]_i_1": [
+"LUT5",
+"32'hCAFFCA0F"
+],
+"u_regs/rdata[10]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+],
+"u_regs/rdata[11]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+],
+"u_regs/rdata[12]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+],
+"u_regs/rdata[13]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+],
+"u_regs/rdata[14]_i_1": [
+"LUT5",
+"32'hFCA00CA0"
+]
+},
+"mmcm": 0,
+"muxf7": 21,
+"muxf8": 0,
+"net": 5.196,
+"part": "xc7a35tcsg324-1",
+"period": 7.5,
+"slices": 856,
+"srl": 0,
+"to": "u_soc/g_core.u_core/g_csr.u_csr/instret_reg[10]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-13157] FSM with state register 'state_reg' is not having reset. This may cause incorrect behavior. User should consider using FSM_SAFE_STATE attribute on the register",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.028,
+"wns": -0.241
+},
+"step1": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 128,
+"delay": 10.754,
+"dsp": 4,
+"ff": 885,
+"fmax": 93.2,
+"from": "u_core/f1_e_reg[1]_replica_3/C",
+"gen": {},
+"latch": 0,
+"levels": 18,
+"logic": 3.509,
+"lut": 1954,
+"lut_cells": 2064,
+"lut_logic": 1910,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/data_w[0]_i_1": [
+"LUT5",
+"32'hB8FFB800"
+],
+"u_core/data_w[10]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+],
+"u_core/data_w[11]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+],
+"u_core/data_w[12]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+],
+"u_core/data_w[13]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+],
+"u_core/data_w[14]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+]
+},
+"mmcm": 0,
+"muxf7": 9,
+"muxf8": 0,
+"net": 7.245,
+"part": "xc7a35tcsg324-1",
+"period": 6.0,
+"slices": 611,
+"srl": 0,
+"to": "u_core/pc_f_reg[29]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.055,
+"wns": -4.729
+},
+"step1@5.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 128,
+"delay": 10.984,
+"dsp": 4,
+"ff": 877,
+"fmax": 91.2,
+"from": "u_core/f2_e_reg[0]_replica/C",
+"gen": {},
+"latch": 0,
+"levels": 20,
+"logic": 4.108,
+"lut": 1945,
+"lut_cells": 2057,
+"lut_logic": 1901,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/data_w[0]_i_1": [
+"LUT5",
+"32'hB8FFB800"
+],
+"u_core/data_w[10]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+],
+"u_core/data_w[11]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+],
+"u_core/data_w[12]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+],
+"u_core/data_w[13]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+],
+"u_core/data_w[14]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+]
+},
+"mmcm": 0,
+"muxf7": 9,
+"muxf8": 0,
+"net": 6.876,
+"part": "xc7a35tcsg324-1",
+"period": 5.5,
+"slices": 598,
+"srl": 0,
+"to": "u_core/pc_f_reg[29]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.128,
+"wns": -5.459
+},
+"step1@6.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 128,
+"delay": 10.537,
+"dsp": 4,
+"ff": 872,
+"fmax": 95.1,
+"from": "u_core/f2_e_reg[1]_replica_2/C",
+"gen": {},
+"latch": 0,
+"levels": 15,
+"logic": 2.883,
+"lut": 1981,
+"lut_cells": 2094,
+"lut_logic": 1937,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/data_w[0]_i_1": [
+"LUT5",
+"32'hB8FFB800"
+],
+"u_core/data_w[10]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+],
+"u_core/data_w[11]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+],
+"u_core/data_w[12]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+],
+"u_core/data_w[13]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+],
+"u_core/data_w[14]_i_1": [
+"LUT6",
+"64'hBBB8FFFFBBB80000"
+]
+},
+"mmcm": 0,
+"muxf7": 9,
+"muxf8": 0,
+"net": 7.654,
+"part": "xc7a35tcsg324-1",
+"period": 6.5,
+"slices": 607,
+"srl": 0,
+"to": "u_core/pc_f_reg[29]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.097,
+"wns": -4.012
+},
+"step2": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 136,
+"delay": 9.807,
+"dsp": 4,
+"ff": 876,
+"fmax": 102.2,
+"from": "u_core/res_m_reg[1]/C",
+"gen": {},
+"latch": 0,
+"levels": 19,
+"logic": 3.733,
+"lut": 1969,
+"lut_cells": 2071,
+"lut_logic": 1925,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/data_w[0]_i_1": [
+"LUT5",
+"32'hCCAAF0AA"
+],
+"u_core/data_w[10]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[10]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[11]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[11]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[12]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 6.074,
+"part": "xc7a35tcsg324-1",
+"period": 6.0,
+"slices": 595,
+"srl": 0,
+"to": "u_core/pc_f_reg[29]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.087,
+"wns": -3.782
+},
+"step2@5.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 136,
+"delay": 9.66,
+"dsp": 4,
+"ff": 867,
+"fmax": 103.3,
+"from": "u_core/res_m_reg[3]/C",
+"gen": {},
+"latch": 0,
+"levels": 18,
+"logic": 3.724,
+"lut": 1959,
+"lut_cells": 2059,
+"lut_logic": 1915,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/data_w[0]_i_1": [
+"LUT5",
+"32'hCCAAF0AA"
+],
+"u_core/data_w[10]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[10]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[11]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[11]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[12]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 5.936,
+"part": "xc7a35tcsg324-1",
+"period": 5.5,
+"slices": 573,
+"srl": 0,
+"to": "u_core/pc_f_reg[29]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.086,
+"wns": -4.182
+},
+"step2@6.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 136,
+"delay": 9.557,
+"dsp": 4,
+"ff": 871,
+"fmax": 104.4,
+"from": "u_core/f1_e_reg[0]/C",
+"gen": {},
+"latch": 0,
+"levels": 18,
+"logic": 3.59,
+"lut": 1955,
+"lut_cells": 2063,
+"lut_logic": 1911,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/data_w[0]_i_1": [
+"LUT5",
+"32'hCCAAF0AA"
+],
+"u_core/data_w[10]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[10]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[11]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[11]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[12]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 5.967,
+"part": "xc7a35tcsg324-1",
+"period": 6.5,
+"slices": 595,
+"srl": 0,
+"to": "u_core/pc_f_reg[29]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.076,
+"wns": -3.079
+},
+"step3": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 136,
+"delay": 8.082,
+"dsp": 4,
+"ff": 934,
+"fmax": 122.3,
+"from": "u_core/f1_e_reg[0]_replica_1/C",
+"gen": {},
+"latch": 0,
+"levels": 11,
+"logic": 2.208,
+"lut": 1941,
+"lut_cells": 2048,
+"lut_logic": 1897,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/data_w[0]_i_1": [
+"LUT5",
+"32'hCCAAF0AA"
+],
+"u_core/data_w[10]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[10]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[11]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[11]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[12]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 5.874,
+"part": "xc7a35tcsg324-1",
+"period": 6.0,
+"slices": 571,
+"srl": 0,
+"to": "u_core/g_csr.u_csr/instret_reg[31]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.109,
+"wns": -2.179
+},
+"step3@5.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 136,
+"delay": 8.387,
+"dsp": 4,
+"ff": 927,
+"fmax": 115.7,
+"from": "u_core/r2_e_reg[18]/C",
+"gen": {},
+"latch": 0,
+"levels": 9,
+"logic": 2.181,
+"lut": 1959,
+"lut_cells": 2058,
+"lut_logic": 1915,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/data_w[0]_i_1": [
+"LUT5",
+"32'hCCAAF0AA"
+],
+"u_core/data_w[10]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[10]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[11]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[11]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[12]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 6.206,
+"part": "xc7a35tcsg324-1",
+"period": 5.5,
+"slices": 591,
+"srl": 0,
+"to": "u_core/g_csr.u_csr/tval_r_reg[1]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.1,
+"wns": -3.14
+},
+"step3@6.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 136,
+"delay": 8.651,
+"dsp": 4,
+"ff": 928,
+"fmax": 111.9,
+"from": "u_core/f2_e_reg[0]/C",
+"gen": {},
+"latch": 0,
+"levels": 9,
+"logic": 2.273,
+"lut": 1947,
+"lut_cells": 2046,
+"lut_logic": 1903,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/data_w[0]_i_1": [
+"LUT5",
+"32'hCCAAF0AA"
+],
+"u_core/data_w[10]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[10]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[11]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[11]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[12]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 6.378,
+"part": "xc7a35tcsg324-1",
+"period": 6.5,
+"slices": 605,
+"srl": 0,
+"to": "u_core/g_csr.u_csr/instret_reg[0]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.087,
+"wns": -2.44
+},
+"step4": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 136,
+"delay": 8.34,
+"dsp": 4,
+"ff": 961,
+"fmax": 115.9,
+"from": "u_core/f1_e_reg[0]_replica/C",
+"gen": {},
+"latch": 0,
+"levels": 10,
+"logic": 2.387,
+"lut": 1982,
+"lut_cells": 2074,
+"lut_logic": 1938,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/data_w[0]_i_1": [
+"LUT5",
+"32'hCCAAF0AA"
+],
+"u_core/data_w[10]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[10]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[11]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[11]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[12]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 5.953,
+"part": "xc7a35tcsg324-1",
+"period": 6.0,
+"slices": 622,
+"srl": 0,
+"to": "u_core/g_csr.u_csr/scratch_reg[19]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.143,
+"wns": -2.629
+},
+"step4@5.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 136,
+"delay": 8.104,
+"dsp": 4,
+"ff": 960,
+"fmax": 119.7,
+"from": "u_core/f1_e_reg[0]_replica/C",
+"gen": {},
+"latch": 0,
+"levels": 10,
+"logic": 2.084,
+"lut": 1983,
+"lut_cells": 2079,
+"lut_logic": 1939,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/data_w[0]_i_1": [
+"LUT5",
+"32'hCCAAF0AA"
+],
+"u_core/data_w[10]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[10]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[11]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[11]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[12]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 6.02,
+"part": "xc7a35tcsg324-1",
+"period": 5.5,
+"slices": 624,
+"srl": 0,
+"to": "u_core/g_csr.u_csr/tval_r_reg[16]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.06,
+"wns": -2.857
+},
+"step4@6.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 136,
+"delay": 7.965,
+"dsp": 4,
+"ff": 962,
+"fmax": 121.2,
+"from": "u_core/f1_e_reg[0]/C",
+"gen": {},
+"latch": 0,
+"levels": 10,
+"logic": 2.091,
+"lut": 1975,
+"lut_cells": 2075,
+"lut_logic": 1931,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/data_w[0]_i_1": [
+"LUT5",
+"32'hCCAAF0AA"
+],
+"u_core/data_w[10]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[10]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[11]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+],
+"u_core/data_w[11]_i_2": [
+"LUT5",
+"32'h44400040"
+],
+"u_core/data_w[12]_i_1": [
+"LUT6",
+"64'hFEEEFFFFFEEE0000"
+]
+},
+"mmcm": 0,
+"muxf7": 4,
+"muxf8": 0,
+"net": 5.874,
+"part": "xc7a35tcsg324-1",
+"period": 6.5,
+"slices": 610,
+"srl": 0,
+"to": "u_core/g_csr.u_csr/instret_reg[0]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.113,
+"wns": -1.754
+},
+"step5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 136,
+"delay": 7.865,
+"dsp": 4,
+"ff": 1034,
+"fmax": 126.3,
+"from": "u_core/f2_e_reg[0]/C",
+"gen": {},
+"latch": 0,
+"levels": 8,
+"logic": 1.929,
+"lut": 1960,
+"lut_cells": 2073,
+"lut_logic": 1916,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/cause_m[0]_i_2": [
+"LUT3",
+"8'hFE"
+],
+"u_core/cause_m[0]_i_3": [
+"LUT6",
+"64'h0000000000100000"
+],
+"u_core/cause_m[0]_i_5": [
+"LUT2",
+"4'h2"
+],
+"u_core/cause_m[0]_i_7": [
+"LUT2",
+"4'h7"
+],
+"u_core/cause_m[1]_i_2": [
+"LUT6",
+"64'hEFEEFEEEAAAAAAAA"
+],
+"u_core/cause_m[2]_i_4": [
+"LUT2",
+"4'hE"
+]
+},
+"mmcm": 0,
+"muxf7": 0,
+"muxf8": 0,
+"net": 5.936,
+"part": "xc7a35tcsg324-1",
+"period": 6.0,
+"slices": 601,
+"srl": 0,
+"to": "u_core/res_m_reg[0]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.124,
+"wns": -1.92
+},
+"step5@5.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 136,
+"delay": 7.532,
+"dsp": 4,
+"ff": 1039,
+"fmax": 132.6,
+"from": "u_mem/ram_reg_3/CLKBWRCLK",
+"gen": {},
+"latch": 0,
+"levels": 5,
+"logic": 3.074,
+"lut": 1964,
+"lut_cells": 2077,
+"lut_logic": 1920,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/cause_m[0]_i_2": [
+"LUT3",
+"8'hFE"
+],
+"u_core/cause_m[0]_i_3": [
+"LUT6",
+"64'h0000000000100000"
+],
+"u_core/cause_m[0]_i_5": [
+"LUT2",
+"4'h2"
+],
+"u_core/cause_m[0]_i_7": [
+"LUT2",
+"4'h7"
+],
+"u_core/cause_m[1]_i_2": [
+"LUT6",
+"64'hEFEEFEEEAAAAAAAA"
+],
+"u_core/cause_m[2]_i_4": [
+"LUT2",
+"4'hE"
+]
+},
+"mmcm": 0,
+"muxf7": 0,
+"muxf8": 0,
+"net": 4.458,
+"part": "xc7a35tcsg324-1",
+"period": 5.5,
+"slices": 589,
+"srl": 0,
+"to": "u_core/pc_f_reg[12]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.127,
+"wns": -2.039
+},
+"step5@6.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 136,
+"delay": 7.596,
+"dsp": 4,
+"ff": 1046,
+"fmax": 131.6,
+"from": "u_core/res_m_reg[4]/C",
+"gen": {},
+"latch": 0,
+"levels": 9,
+"logic": 2.351,
+"lut": 1960,
+"lut_cells": 2083,
+"lut_logic": 1916,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/cause_m[0]_i_2": [
+"LUT3",
+"8'hFE"
+],
+"u_core/cause_m[0]_i_3": [
+"LUT6",
+"64'h0000000000100000"
+],
+"u_core/cause_m[0]_i_5": [
+"LUT2",
+"4'h2"
+],
+"u_core/cause_m[0]_i_7": [
+"LUT2",
+"4'h7"
+],
+"u_core/cause_m[1]_i_2": [
+"LUT6",
+"64'hEFEEFEEEAAAAAAAA"
+],
+"u_core/cause_m[2]_i_4": [
+"LUT2",
+"4'hE"
+]
+},
+"mmcm": 0,
+"muxf7": 0,
+"muxf8": 0,
+"net": 5.245,
+"part": "xc7a35tcsg324-1",
+"period": 6.5,
+"slices": 611,
+"srl": 0,
+"to": "u_core/res_m_reg[11]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.102,
+"wns": -1.101
+},
+"step6": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 121,
+"delay": 7.359,
+"dsp": 4,
+"ff": 1094,
+"fmax": 134.9,
+"from": "u_mem/ram_reg_3/CLKBWRCLK",
+"gen": {},
+"latch": 0,
+"levels": 5,
+"logic": 3.074,
+"lut": 1835,
+"lut_cells": 1962,
+"lut_logic": 1791,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/cause_m[0]_i_2": [
+"LUT3",
+"8'hFE"
+],
+"u_core/cause_m[0]_i_3": [
+"LUT6",
+"64'h0000000000100000"
+],
+"u_core/cause_m[0]_i_5": [
+"LUT2",
+"4'h2"
+],
+"u_core/cause_m[0]_i_7": [
+"LUT2",
+"4'h7"
+],
+"u_core/cause_m[1]_i_2": [
+"LUT6",
+"64'hEFEEFEEEAAAAAAAA"
+],
+"u_core/cause_m[2]_i_4": [
+"LUT2",
+"4'hE"
+]
+},
+"mmcm": 0,
+"muxf7": 0,
+"muxf8": 0,
+"net": 4.285,
+"part": "xc7a35tcsg324-1",
+"period": 6.0,
+"slices": 580,
+"srl": 0,
+"to": "u_core/pc_f_reg[31]/D",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.123,
+"wns": -1.414
+},
+"step6@5.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 121,
+"delay": 7.128,
+"dsp": 4,
+"ff": 1094,
+"fmax": 134.8,
+"from": "u_core/r2_e_reg[11]/C",
+"gen": {},
+"latch": 0,
+"levels": 10,
+"logic": 2.102,
+"lut": 1829,
+"lut_cells": 1960,
+"lut_logic": 1785,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/cause_m[0]_i_2": [
+"LUT3",
+"8'hFE"
+],
+"u_core/cause_m[0]_i_3": [
+"LUT6",
+"64'h0000000000100000"
+],
+"u_core/cause_m[0]_i_5": [
+"LUT2",
+"4'h2"
+],
+"u_core/cause_m[0]_i_7": [
+"LUT2",
+"4'h7"
+],
+"u_core/cause_m[1]_i_2": [
+"LUT6",
+"64'hEFEEFEEEAAAAAAAA"
+],
+"u_core/cause_m[2]_i_4": [
+"LUT2",
+"4'hE"
+]
+},
+"mmcm": 0,
+"muxf7": 0,
+"muxf8": 0,
+"net": 5.026,
+"part": "xc7a35tcsg324-1",
+"period": 5.5,
+"slices": 588,
+"srl": 0,
+"to": "u_core/g_csr.u_csr/instret_reg[15]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.118,
+"wns": -1.917
+},
+"step6@6.5": {
+"bram": 4.0,
+"bram18": 0,
+"bram36": 4,
+"bufg": 0,
+"carry4": 121,
+"delay": 7.384,
+"dsp": 4,
+"ff": 1094,
+"fmax": 130.9,
+"from": "u_core/data_w_reg[2]/C",
+"gen": {},
+"latch": 0,
+"levels": 11,
+"logic": 2.216,
+"lut": 1821,
+"lut_cells": 1956,
+"lut_logic": 1777,
+"lut_mem": 44,
+"lutram": 10,
+"luts": {
+"u_core/cause_m[0]_i_2": [
+"LUT3",
+"8'hFE"
+],
+"u_core/cause_m[0]_i_3": [
+"LUT6",
+"64'h0000000000100000"
+],
+"u_core/cause_m[0]_i_5": [
+"LUT2",
+"4'h2"
+],
+"u_core/cause_m[0]_i_7": [
+"LUT2",
+"4'h7"
+],
+"u_core/cause_m[1]_i_2": [
+"LUT6",
+"64'hEFEEFEEEAAAAAAAA"
+],
+"u_core/cause_m[2]_i_4": [
+"LUT2",
+"4'hE"
+]
+},
+"mmcm": 0,
+"muxf7": 0,
+"muxf8": 0,
+"net": 5.168,
+"part": "xc7a35tcsg324-1",
+"period": 6.5,
+"slices": 589,
+"srl": 0,
+"to": "u_core/g_csr.u_csr/instret_reg[16]/CE",
+"warnings": [
+"[DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.",
+"[Synth 8-3332] Sequential element (m1_reg[17]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[17]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[18]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[19]__0) is unused and will be removed from module rv_muldiv.",
+"[Synth 8-3332] Sequential element (m1_reg[20]) is unused and will be removed from module rv_muldiv."
+],
+"whs": 0.099,
+"wns": -1.137
+}
+}

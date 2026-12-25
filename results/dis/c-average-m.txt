@@ -1,0 +1,98 @@
+Disassembly of section .text:
+
+00000000 <_start>:
+0: 00020117  auipc sp,0x20
+4: 00010113  mv sp,sp
+8: 15c00293  li t0,348
+c: 00010317  auipc t1,0x10
+10: ff430313  addi t1,t1,-12 # 10000 <_bss_end>
+14: 00010397  auipc t2,0x10
+18: fec38393  addi t2,t2,-20 # 10000 <_bss_end>
+1c: 00730c63  beq t1,t2,34 <_start+0x34>
+20: 0002ae03  lw t3,0(t0)
+24: 01c32023  sw t3,0(t1)
+28: 00428293  addi t0,t0,4
+2c: 00430313  addi t1,t1,4
+30: fedff06f  j 1c <_start+0x1c>
+34: 00010317  auipc t1,0x10
+38: fcc30313  addi t1,t1,-52 # 10000 <_bss_end>
+3c: 00010397  auipc t2,0x10
+40: fc438393  addi t2,t2,-60 # 10000 <_bss_end>
+44: 00730863  beq t1,t2,54 <_start+0x54>
+48: 00032023  sw zero,0(t1)
+4c: 00430313  addi t1,t1,4
+50: ff5ff06f  j 44 <_start+0x44>
+54: 0b8000ef  jal 10c <main>
+58: 00151513  slli a0,a0,0x1
+5c: 00156513  ori a0,a0,1
+60: 400002b7  lui t0,0x40000
+64: 00a2a023  sw a0,0(t0) # 40000000 <_stack_top+0x3ffe0000>
+68: 0000006f  j 68 <_start+0x68>
+
+0000006c <put>:
+6c: 400007b7  lui a5,0x40000
+70: 00a7a223  sw a0,4(a5) # 40000004 <_stack_top+0x3ffe0004>
+74: 00008067  ret
+
+00000078 <print_u32>:
+78: fe010113  addi sp,sp,-32 # 1ffe0 <_bss_end+0xffe0>
+7c: 00912a23  sw s1,20(sp)
+80: 00112e23  sw ra,28(sp)
+84: 00812c23  sw s0,24(sp)
+88: 00000713  li a4,0
+8c: 00410493  addi s1,sp,4
+90: 00a00693  li a3,10
+94: 00900593  li a1,9
+98: 02d577b3  remu a5,a0,a3
+9c: 00170713  addi a4,a4,1
+a0: 00e48433  add s0,s1,a4
+a4: 00050613  mv a2,a0
+a8: 03078793  addi a5,a5,48
+ac: fef40fa3  sb a5,-1(s0)
+b0: 02d55533  divu a0,a0,a3
+b4: fec5e2e3  bltu a1,a2,98 <print_u32+0x20>
+b8: fff44503  lbu a0,-1(s0)
+bc: fff40413  addi s0,s0,-1
+c0: fadff0ef  jal 6c <put>
+c4: fe849ae3  bne s1,s0,b8 <print_u32+0x40>
+c8: 01c12083  lw ra,28(sp)
+cc: 01812403  lw s0,24(sp)
+d0: 01412483  lw s1,20(sp)
+d4: 02010113  addi sp,sp,32
+d8: 00008067  ret
+
+000000dc <average>:
+dc: 02b05463  blez a1,104 <average+0x28>
+e0: 00159693  slli a3,a1,0x1
+e4: 00d506b3  add a3,a0,a3
+e8: 00000793  li a5,0
+ec: 00051703  lh a4,0(a0)
+f0: 00250513  addi a0,a0,2
+f4: 00e787b3  add a5,a5,a4
+f8: fea69ae3  bne a3,a0,ec <average+0x10>
+fc: 02b7c533  div a0,a5,a1
+100: 00008067  ret
+104: 00000513  li a0,0
+108: 00008067  ret
+
+0000010c <main>:
+10c: ff010113  addi sp,sp,-16
+110: 00800593  li a1,8
+114: 14c00513  li a0,332
+118: 00112623  sw ra,12(sp)
+11c: 00812423  sw s0,8(sp)
+120: fbdff0ef  jal dc <average>
+124: 00050413  mv s0,a0
+128: f51ff0ef  jal 78 <print_u32>
+12c: 00a00513  li a0,10
+130: f3dff0ef  jal 6c <put>
+134: 00c12083  lw ra,12(sp)
+138: ff140513  addi a0,s0,-15
+13c: 00812403  lw s0,8(sp)
+140: 00a03533  snez a0,a0
+144: 01010113  addi sp,sp,16
+148: 00008067  ret
+
+0000014c <samples>:
+ 14c: ffec0064 003c0023 00000007 001cffa6     d...#.<.........
+

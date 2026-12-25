@@ -1,0 +1,2 @@
+start 1 with 1500 rpm
+start 2 with 3000 rpm

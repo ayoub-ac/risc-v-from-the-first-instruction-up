@@ -1,0 +1,33 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Design       : corex_top
+| Device       : xc7a35tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------+-----------+------------+------------+---------+------+------+--------+--------+------------+
+|     Instance    |   Module  | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-----------------+-----------+------------+------------+---------+------+------+--------+--------+------------+
+| corex_top       |     (top) |       2042 |       1998 |      44 |    0 | 1226 |      4 |      0 |          4 |
+|   (corex_top)   |     (top) |          0 |          0 |       0 |    0 |   36 |      0 |      0 |          0 |
+|   u_core        |  rv_corex |       1617 |       1573 |      44 |    0 | 1060 |      0 |      0 |          4 |
+|     (u_core)    |  rv_corex |        577 |        533 |      44 |    0 |  563 |      0 |      0 |          0 |
+|     g_csr.u_csr |    rv_csr |        649 |        649 |       0 |    0 |  291 |      0 |      0 |          0 |
+|     g_md.u_md   | rv_muldiv |        392 |        392 |       0 |    0 |  206 |      0 |      0 |          4 |
+|   u_dot         |    rv_dot |        297 |        297 |       0 |    0 |  130 |      0 |      0 |          0 |
+|   u_mem         |  mem_sync |        129 |        129 |       0 |    0 |    0 |      4 |      0 |          0 |
++-----------------+-----------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

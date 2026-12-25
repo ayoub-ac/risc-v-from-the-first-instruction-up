@@ -1,0 +1,105 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Design       : core_top
+| Device       : 7a35t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -4.182ns  (required time - arrival time)
+  Source:                 u_core/res_m_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.750ns period=5.500ns})
+  Destination:            u_core/pc_f_reg[29]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.750ns period=5.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.500ns  (clk rise@5.500ns - clk rise@0.000ns)
+  Data Path Delay:        9.660ns  (logic 3.724ns (38.550%)  route 5.936ns (61.450%))
+  Logic Levels:           18  (CARRY4=10 LUT4=1 LUT5=2 LUT6=5)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 6.424 - 5.500 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=966, unset)          0.973     0.973    u_core/clk
+    SLICE_X42Y28         FDRE                                         r  u_core/res_m_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y28         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  u_core/res_m_reg[3]/Q
+                         net (fo=5, routed)           1.161     2.652    u_core/g_csr.u_csr/res_m[1]
+    SLICE_X29Y30         LUT5 (Prop_lut5_I2_O)        0.124     2.776 r  u_core/g_csr.u_csr/m10__0_i_14/O
+                         net (fo=10, routed)          0.826     3.601    u_core/g_csr.u_csr/a[3]
+    SLICE_X28Y29         LUT4 (Prop_lut4_I2_O)        0.124     3.725 r  u_core/g_csr.u_csr/cause_r[1]_i_88/O
+                         net (fo=1, routed)           0.000     3.725    u_core/g_csr.u_csr/cause_r[1]_i_88_n_0
+    SLICE_X28Y29         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     4.275 r  u_core/g_csr.u_csr/cause_r_reg[1]_i_65/CO[3]
+                         net (fo=1, routed)           0.000     4.275    u_core/g_csr.u_csr/cause_r_reg[1]_i_65_n_0
+    SLICE_X28Y30         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.389 r  u_core/g_csr.u_csr/cause_r_reg[1]_i_43/CO[3]
+                         net (fo=1, routed)           0.000     4.389    u_core/g_csr.u_csr/cause_r_reg[1]_i_43_n_0
+    SLICE_X28Y31         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.503 r  u_core/g_csr.u_csr/cause_r_reg[1]_i_20/CO[3]
+                         net (fo=1, routed)           0.000     4.503    u_core/g_csr.u_csr/cause_r_reg[1]_i_20_n_0
+    SLICE_X28Y32         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.617 r  u_core/g_csr.u_csr/cause_r_reg[1]_i_6/CO[3]
+                         net (fo=3, routed)           1.295     5.913    u_core/g_csr.u_csr/cause_r_reg[1]_i_6_n_0
+    SLICE_X28Y36         LUT6 (Prop_lut6_I1_O)        0.124     6.037 f  u_core/g_csr.u_csr/mpie_i_17/O
+                         net (fo=1, routed)           0.675     6.712    u_core/g_csr.u_csr/mpie_i_17_n_0
+    SLICE_X13Y36         LUT6 (Prop_lut6_I1_O)        0.124     6.836 f  u_core/g_csr.u_csr/mpie_i_6/O
+                         net (fo=2, routed)           0.164     6.999    u_core/g_csr.u_csr/mpie_i_6_n_0
+    SLICE_X13Y36         LUT6 (Prop_lut6_I0_O)        0.124     7.123 f  u_core/g_csr.u_csr/mpie_i_3/O
+                         net (fo=145, routed)         0.739     7.862    u_core/g_csr.u_csr/t_e[trap]
+    SLICE_X8Y37          LUT6 (Prop_lut6_I2_O)        0.124     7.986 r  u_core/g_csr.u_csr/mpie_i_4/O
+                         net (fo=30, routed)          0.583     8.570    u_core/g_csr.u_csr/mret
+    SLICE_X10Y36         LUT5 (Prop_lut5_I3_O)        0.124     8.694 r  u_core/g_csr.u_csr/pc_f[11]_i_17/O
+                         net (fo=1, routed)           0.493     9.187    u_core/g_csr.u_csr/pc_f[11]_i_17_n_0
+    SLICE_X11Y36         LUT6 (Prop_lut6_I3_O)        0.124     9.311 r  u_core/g_csr.u_csr/pc_f[11]_i_9/O
+                         net (fo=1, routed)           0.000     9.311    u_core/g_csr.u_csr/pc_f[11]_i_9_n_0
+    SLICE_X11Y36         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     9.843 r  u_core/g_csr.u_csr/pc_f_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.843    u_core/g_csr.u_csr/pc_f_reg[11]_i_1_n_0
+    SLICE_X11Y37         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.957 r  u_core/g_csr.u_csr/pc_f_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.957    u_core/g_csr.u_csr/pc_f_reg[15]_i_1_n_0
+    SLICE_X11Y38         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.071 r  u_core/g_csr.u_csr/pc_f_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.071    u_core/g_csr.u_csr/pc_f_reg[19]_i_1_n_0
+    SLICE_X11Y39         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.185 r  u_core/g_csr.u_csr/pc_f_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.185    u_core/g_csr.u_csr/pc_f_reg[23]_i_1_n_0
+    SLICE_X11Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.299 r  u_core/g_csr.u_csr/pc_f_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.299    u_core/g_csr.u_csr/pc_f_reg[27]_i_1_n_0
+    SLICE_X11Y41         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    10.633 r  u_core/g_csr.u_csr/pc_f_reg[31]_i_2/O[1]
+                         net (fo=1, routed)           0.000    10.633    u_core/g_csr.u_csr_n_133
+    SLICE_X11Y41         FDRE                                         r  u_core/pc_f_reg[29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.500     5.500 r  
+                                                      0.000     5.500 r  clk (IN)
+                         net (fo=966, unset)          0.924     6.424    u_core/clk
+    SLICE_X11Y41         FDRE                                         r  u_core/pc_f_reg[29]/C
+                         clock pessimism              0.000     6.424    
+                         clock uncertainty           -0.035     6.389    
+    SLICE_X11Y41         FDRE (Setup_fdre_C_D)        0.062     6.451    u_core/pc_f_reg[29]
+  -------------------------------------------------------------------
+                         required time                          6.451    
+                         arrival time                         -10.633    
+  -------------------------------------------------------------------
+                         slack                                 -4.182    
+
+
+
+

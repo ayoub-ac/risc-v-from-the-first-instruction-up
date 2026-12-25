@@ -1,0 +1,58 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Design       : corex_top
+| Device       : 7a35t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.151ns  (arrival time - required time)
+  Source:                 u_core/g_md.u_md/m1_reg[16]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.750ns period=5.500ns})
+  Destination:            u_core/g_md.u_md/m2_reg[33]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.750ns period=5.500ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.306ns  (logic 0.252ns (82.325%)  route 0.054ns (17.675%))
+  Logic Levels:           2  (CARRY4=1 LUT2=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1339, unset)         0.410     0.410    u_core/g_md.u_md/clk
+    SLICE_X13Y59         FDRE                                         r  u_core/g_md.u_md/m1_reg[16]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X13Y59         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  u_core/g_md.u_md/m1_reg[16]/Q
+                         net (fo=1, routed)           0.054     0.605    u_core/g_md.u_md/m1_reg_n_0_[16]
+    SLICE_X12Y59         LUT2 (Prop_lut2_I1_O)        0.045     0.650 r  u_core/g_md.u_md/m2[35]_i_4/O
+                         net (fo=1, routed)           0.000     0.650    u_core/g_md.u_md/m2[35]_i_4_n_0
+    SLICE_X12Y59         CARRY4 (Prop_carry4_S[1]_O[1])
+                                                      0.066     0.716 r  u_core/g_md.u_md/m2_reg[35]_i_1/O[1]
+                         net (fo=1, routed)           0.000     0.716    u_core/g_md.u_md/m1_reg__1[33]
+    SLICE_X12Y59         FDRE                                         r  u_core/g_md.u_md/m2_reg[33]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1339, unset)         0.432     0.432    u_core/g_md.u_md/clk
+    SLICE_X12Y59         FDRE                                         r  u_core/g_md.u_md/m2_reg[33]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X12Y59         FDRE (Hold_fdre_C_D)         0.134     0.566    u_core/g_md.u_md/m2_reg[33]
+  -------------------------------------------------------------------
+                         required time                         -0.566    
+                         arrival time                           0.716    
+  -------------------------------------------------------------------
+                         slack                                  0.151    
+
+
+
+

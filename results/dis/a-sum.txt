@@ -1,0 +1,22 @@
+Disassembly of section .text:
+
+00000000 <_start>:
+0: 00a00093  li x1,10
+4: 00000113  li x2,0
+
+00000008 <loop>:
+8: 00110133  add x2,x2,x1
+c: fff08093  addi x1,x1,-1
+10: fe009ce3  bnez x1,8 <loop>
+14: 03700193  li x3,55
+18: 00300213  li x4,3
+1c: 00311463  bne x2,x3,24 <end>
+20: 00100213  li x4,1
+
+00000024 <end>:
+24: 400002b7  lui x5,0x40000
+28: 0042a023  sw x4,0(x5) # 40000000 <_end+0x3fffffd0>
+
+0000002c <stop>:
+2c: 0000006f  j 2c <stop>
+

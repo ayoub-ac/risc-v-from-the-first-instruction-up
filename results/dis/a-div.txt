@@ -1,0 +1,15 @@
+Disassembly of section .text:
+
+00000000 <_start>:
+0: 06400093  li x1,100
+4: 00700113  li x2,7
+8: 0220c1b3  div x3,x1,x2
+c: 0220e233  rem x4,x1,x2
+10: ff318293  addi x5,x3,-13
+14: 40520333  sub x6,x4,x5
+18: 400003b7  lui x7,0x40000
+1c: 0063a023  sw x6,0(x7) # 40000000 <_end+0x3fffffd0>
+
+00000020 <stop>:
+20: 0000006f  j 20 <stop>
+

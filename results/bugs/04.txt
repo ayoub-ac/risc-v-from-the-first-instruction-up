@@ -1,0 +1,5 @@
+round 6: the sum is 3065
+round 7: the sum is 66772
+round 12: the sum is465
+round 15: the sum is $2503047
+65 of 300 sums arå

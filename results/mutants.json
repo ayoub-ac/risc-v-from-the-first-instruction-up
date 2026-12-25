@@ -1,0 +1,424 @@
+{
+"cache-1": {
+"name": "the tag is one bit too short",
+"programs": 4,
+"random": 30
+},
+"cache-2": {
+"name": "the line is ready after its first word",
+"programs": 5,
+"random": 30
+},
+"cache-3": {
+"name": "the word is not read again",
+"programs": 5,
+"random": 30
+},
+"cache-4": {
+"name": "a load takes a word of the cache line",
+"programs": 2,
+"random": 0
+},
+"cache-5": {
+"name": "a jump changes the line that is loaded",
+"programs": 4,
+"random": 25
+},
+"core-1": {
+"far": 8,
+"name": "no forwarding from memory stage",
+"official": 49,
+"own": 1,
+"random": 120
+},
+"core-10": {
+"far": 0,
+"name": "a wait stops a jump",
+"official": 0,
+"own": 0,
+"random": 36
+},
+"core-11": {
+"far": 0,
+"name": "a waiting branch guesses",
+"official": 0,
+"own": 0,
+"random": 16
+},
+"core-12": {
+"far": 0,
+"name": "mulhsu takes b with its sign",
+"official": 2,
+"own": 0,
+"random": 8
+},
+"core-13": {
+"far": 0,
+"name": "a negative number / 0 gives 1",
+"official": 1,
+"own": 0,
+"random": 8
+},
+"core-14": {
+"far": 0,
+"name": "remainder with the sign of the quotient",
+"official": 1,
+"own": 0,
+"random": 2
+},
+"core-15": {
+"far": 0,
+"name": "nobody waits for the divider",
+"official": 4,
+"own": 0,
+"random": 60
+},
+"core-2": {
+"far": 8,
+"name": "no forwarding from write back",
+"official": 49,
+"own": 1,
+"random": 120
+},
+"core-3": {
+"far": 0,
+"name": "x0 is forwarded",
+"official": 20,
+"own": 0,
+"random": 97
+},
+"core-4": {
+"far": 0,
+"name": "register read before it is written",
+"official": 40,
+"own": 1,
+"random": 120
+},
+"core-5": {
+"far": 0,
+"name": "no wait after a load",
+"official": 6,
+"own": 0,
+"random": 115
+},
+"core-6": {
+"far": 0,
+"name": "older value wins",
+"official": 34,
+"own": 1,
+"random": 89
+},
+"core-7": {
+"far": 8,
+"name": "one instruction behind a jump runs",
+"official": 48,
+"own": 1,
+"random": 120
+},
+"core-8": {
+"far": 0,
+"name": "a wrong guess is not corrected",
+"official": 39,
+"own": 0,
+"random": 120
+},
+"core-9": {
+"far": 0,
+"name": "jalr keeps bit 0",
+"official": 0,
+"own": 1,
+"random": 83
+},
+"own-1": {
+"corex.programs": 1,
+"corex.random": 4,
+"corexw.programs": 1,
+"corexw.random": 1,
+"name": "the wait for a load forgets rs2"
+},
+"own-2": {
+"corex.programs": 1,
+"corex.random": 26,
+"corexw.programs": 1,
+"corexw.random": 11,
+"name": "the operands are copied one cycle later"
+},
+"own-3": {
+"corex.programs": 1,
+"corex.random": 0,
+"corexw.programs": 1,
+"corexw.random": 0,
+"name": "the sum of two products has 16 bits"
+},
+"own-4": {
+"corex.programs": 0,
+"corex.random": 0,
+"corexw.programs": 0,
+"corexw.random": 0,
+"name": "the result does not wait until it is taken"
+},
+"own-5": {
+"corex.programs": 0,
+"corex.random": 20,
+"corexw.programs": 0,
+"corexw.random": 18,
+"name": "the divider starts too"
+},
+"rare-1": {
+"core.official": 0,
+"core.others": 0,
+"core.random": 7,
+"corew.official": 0,
+"corew.others": 0,
+"corew.random": 7,
+"name": "beq compares 31 bits",
+"runs": 742
+},
+"rare-2": {
+"core.official": 0,
+"core.others": 0,
+"core.random": 0,
+"corew.official": 0,
+"corew.others": 0,
+"corew.random": 0,
+"name": "pc + 4 has a carry only up to bit 15",
+"runs": 742
+},
+"single-1": {
+"far": 8,
+"name": "x0 can be written",
+"official": 21,
+"own": 1,
+"random": 60
+},
+"single-2": {
+"far": 0,
+"name": "addi with bit 30 subtracts",
+"official": 40,
+"own": 1,
+"random": 60
+},
+"single-3": {
+"far": 0,
+"name": "sra shifts zeros in",
+"official": 3,
+"own": 0,
+"random": 32
+},
+"single-4": {
+"far": 0,
+"name": "bltu compares signed",
+"official": 2,
+"own": 0,
+"random": 50
+},
+"single-5": {
+"far": 0,
+"name": "lb without sign",
+"official": 4,
+"own": 0,
+"random": 24
+},
+"single-6": {
+"far": 0,
+"name": "sb in the wrong lane",
+"official": 3,
+"own": 0,
+"random": 57
+},
+"single-7": {
+"far": 8,
+"name": "B format: bit 11 forgotten",
+"official": 0,
+"own": 0,
+"random": 0
+},
+"single-8": {
+"far": 0,
+"name": "sltiu compares signed",
+"official": 2,
+"own": 0,
+"random": 60
+},
+"single-9": {
+"far": 0,
+"name": "jalr keeps bit 0",
+"official": 0,
+"own": 1,
+"random": 44
+},
+"soc-1": {
+"alone": [],
+"name": "a request counts while the bus is busy",
+"programs": 1
+},
+"soc-2": {
+"alone": [],
+"name": "the answer is chosen by the next address",
+"programs": 3
+},
+"soc-3": {
+"alone": [],
+"name": "a write stays until the next request",
+"programs": 3
+},
+"soc-4": {
+"alone": [],
+"name": "one byte writes a whole register",
+"programs": 1
+},
+"soc-5": {
+"alone": [
+"uart"
+],
+"name": "all sent: only the transmitter is asked",
+"programs": 0
+},
+"soc-6": {
+"alone": [
+"uart"
+],
+"name": "nobody looks if there was room for a byte",
+"programs": 0
+},
+"soc-7": {
+"alone": [
+"timer"
+],
+"name": "only the lower half of the time is compared",
+"programs": 0
+},
+"soc-8": {
+"alone": [
+"gpio"
+],
+"name": "set replaces the other bits",
+"programs": 0
+},
+"trap-1": {
+"irqs": 60,
+"name": "an interrupt saves the next address",
+"official": 0,
+"traps": 0
+},
+"trap-10": {
+"irqs": 53,
+"name": "a misaligned store is sent",
+"official": 1,
+"traps": 25
+},
+"trap-2": {
+"irqs": 12,
+"name": "the interrupted instruction finishes",
+"official": 0,
+"traps": 0
+},
+"trap-3": {
+"irqs": 29,
+"name": "the interrupted store is sent",
+"official": 0,
+"traps": 0
+},
+"trap-4": {
+"irqs": 2,
+"name": "the interrupted CSR instruction writes",
+"official": 0,
+"traps": 0
+},
+"trap-5": {
+"irqs": 41,
+"name": "an interrupt breaks off a division",
+"official": 0,
+"traps": 0
+},
+"trap-6": {
+"irqs": 60,
+"name": "mret leaves interrupts off",
+"official": 0,
+"traps": 1
+},
+"trap-7": {
+"irqs": 60,
+"name": "a trap leaves interrupts on",
+"official": 0,
+"traps": 0
+},
+"trap-8": {
+"irqs": 60,
+"name": "timer before external",
+"official": 0,
+"traps": 0
+},
+"trap-9": {
+"irqs": 60,
+"name": "a trap behind a jump counts",
+"official": 54,
+"traps": 60
+},
+"wait-1": {
+"core.far": 0,
+"core.official": 0,
+"core.own": 0,
+"core.random": 0,
+"corew.far": 0,
+"corew.official": 16,
+"corew.own": 0,
+"corew.random": 240,
+"name": "nobody waits for the data"
+},
+"wait-2": {
+"core.far": 0,
+"core.official": 0,
+"core.own": 0,
+"core.random": 0,
+"corew.far": 8,
+"corew.official": 63,
+"corew.own": 1,
+"corew.random": 240,
+"name": "decode does not wait for its word"
+},
+"wait-3": {
+"core.far": 0,
+"core.official": 0,
+"core.own": 0,
+"core.random": 0,
+"corew.far": 8,
+"corew.official": 57,
+"corew.own": 1,
+"corew.random": 240,
+"name": "a jump waits for the memory"
+},
+"wait-4": {
+"core.far": 0,
+"core.official": 0,
+"core.own": 0,
+"core.random": 0,
+"corew.far": 0,
+"corew.official": 0,
+"corew.own": 0,
+"corew.random": 11,
+"name": "a CSR is written more than once"
+},
+"wait-5": {
+"core.far": 0,
+"core.official": 0,
+"core.own": 0,
+"core.random": 0,
+"corew.far": 0,
+"corew.official": 0,
+"corew.own": 0,
+"corew.random": 47,
+"name": "mret is executed more than once"
+},
+"wait-6": {
+"core.far": 0,
+"core.official": 0,
+"core.own": 0,
+"core.random": 0,
+"corew.far": 0,
+"corew.official": 0,
+"corew.own": 0,
+"corew.random": 30,
+"name": "waiting instructions are counted"
+}
+}

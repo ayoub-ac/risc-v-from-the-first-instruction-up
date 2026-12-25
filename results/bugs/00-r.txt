@@ -1,0 +1,3 @@
+hour 1: average 22
+hour 2: average 21
+hour 3: no value

@@ -1,0 +1,42 @@
+Disassembly of section .text:
+
+00000000 <_start>:
+0: 0a000113  li x2,160
+4: 00000297  auipc x5,0x0
+8: 04428293  addi x5,x5,68 # 48 <tick>
+c: 30529073  csrw mtvec,x5
+10: 08000293  li x5,128
+14: 3042a073  csrs mie,x5
+18: 30046073  csrsi mstatus,8
+1c: 08000413  li x8,128
+20: 01400093  li x1,20
+
+00000024 <loop>:
+24: fff08093  addi x1,x1,-1
+28: 00142023  sw x1,0(x8)
+2c: fe009ce3  bnez x1,24 <loop>
+30: 30047073  csrci mstatus,8
+34: 0a002083  lw x1,160(x0) # a0 <ticks>
+38: 001030b3  snez x1,x1
+3c: 400002b7  lui x5,0x40000
+40: 0012a023  sw x1,0(x5) # 40000000 <_end+0x3fffff5c>
+
+00000044 <stop>:
+44: 0000006f  j 44 <stop>
+
+00000048 <tick>:
+48: ff010113  addi x2,x2,-16
+4c: 00512623  sw x5,12(x2)
+50: 00612423  sw x6,8(x2)
+54: 400002b7  lui x5,0x40000
+58: 00700313  li x6,7
+5c: 0062a423  sw x6,8(x5) # 40000008 <_end+0x3fffff64>
+60: 0a000293  li x5,160
+64: 0002a303  lw x6,0(x5)
+68: 00130313  addi x6,x6,1
+6c: 0062a023  sw x6,0(x5)
+70: 00812303  lw x6,8(x2)
+74: 00c12283  lw x5,12(x2)
+78: 01010113  addi x2,x2,16
+7c: 30200073  mret
+

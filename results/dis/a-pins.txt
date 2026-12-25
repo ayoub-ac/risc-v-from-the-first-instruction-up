@@ -1,0 +1,16 @@
+Disassembly of section .text:
+
+00000000 <_start>:
+0: 100002b7  lui t0,0x10000
+4: 30000337  lui t1,0x30000
+8: 08100393  li t2,129
+c: 0072a423  sw t2,8(t0) # 10000008 <_end+0xfffffd8>
+10: 0042a403  lw s0,4(t0)
+14: 00032483  lw s1,0(t1) # 30000000 <_end+0x2fffffd0>
+18: 00100513  li a0,1
+1c: 400002b7  lui t0,0x40000
+20: 00a2a023  sw a0,0(t0) # 40000000 <_end+0x3fffffd0>
+
+00000024 <stop>:
+24: 0000006f  j 24 <stop>
+

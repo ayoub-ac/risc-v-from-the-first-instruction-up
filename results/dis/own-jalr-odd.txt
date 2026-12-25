@@ -1,0 +1,40 @@
+Disassembly of section .text:
+
+00000000 <_start>:
+0: 00000193  li gp,0
+4: 00200193  li gp,2
+8: 00000317  auipc t1,0x0
+c: 01030313  addi t1,t1,16 # 18 <target>
+10: 001303e7  jalr t2,1(t1)
+14: 0480006f  j 5c <fail>
+
+00000018 <target>:
+18: 00000e17  auipc t3,0x0
+1c: 000e0e13  mv t3,t3
+20: ffce0e13  addi t3,t3,-4 # 14 <_start+0x14>
+24: 03c39c63  bne t2,t3,5c <fail>
+28: 00300193  li gp,3
+2c: 00000317  auipc t1,0x0
+30: 01130313  addi t1,t1,17 # 3d <second+0x1>
+34: 00030067  jr t1
+38: 0240006f  j 5c <fail>
+
+0000003c <second>:
+3c: 00000e97  auipc t4,0x0
+40: 00000f17  auipc t5,0x0
+44: ffcf0f13  addi t5,t5,-4 # 3c <second>
+48: 01ee9a63  bne t4,t5,5c <fail>
+
+0000004c <pass>:
+4c: 00100513  li a0,1
+50: 400002b7  lui t0,0x40000
+54: 00a2a023  sw a0,0(t0) # 40000000 <_end+0x3fffff90>
+58: 0000006f  j 58 <pass+0xc>
+
+0000005c <fail>:
+5c: 00119513  slli a0,gp,0x1
+60: 00156513  ori a0,a0,1
+64: 400002b7  lui t0,0x40000
+68: 00a2a023  sw a0,0(t0) # 40000000 <_end+0x3fffff90>
+6c: 0000006f  j 6c <fail+0x10>
+

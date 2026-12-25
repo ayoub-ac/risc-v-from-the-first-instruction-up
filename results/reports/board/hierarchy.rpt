@@ -1,0 +1,45 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Fri Dec 25 04:39:09 2026
+| Host         : (removed)
+| Command      : report_utilization -hierarchical -file results/reports/board/hierarchy.rpt
+| Design       : board_top
+| Device       : xc7a35ticsg324-1L
+| Speed File   : -1L
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------+------------+------------+------------+---------+------+------+--------+--------+------------+
+|         Instance        |   Module   | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------+------------+------------+------------+---------+------+------+--------+--------+------------+
+| board_top               |      (top) |       2737 |       2663 |      74 |    0 | 1957 |     16 |      1 |          4 |
+|   (board_top)           |      (top) |          0 |          0 |       0 |    0 |   16 |      0 |      0 |          0 |
+|   u_soc                 |   socf_top |       2736 |       2662 |      74 |    0 | 1939 |     16 |      1 |          4 |
+|     u_regs              |   axi_regs |         33 |         33 |       0 |    0 |  130 |      0 |      0 |          0 |
+|     u_soc               |    rv_socf |       2703 |       2629 |      74 |    0 | 1809 |     16 |      1 |          4 |
+|       (u_soc)           |    rv_socf |         25 |         25 |       0 |    0 |   67 |      0 |      0 |          0 |
+|       g_core.u_core     |   rv_corex |       1686 |       1642 |      44 |    0 | 1061 |      0 |      0 |          4 |
+|         (g_core.u_core) |   rv_corex |        598 |        554 |      44 |    0 |  564 |      0 |      0 |          0 |
+|         g_csr.u_csr     |     rv_csr |        766 |        766 |       0 |    0 |  291 |      0 |      0 |          0 |
+|         g_md.u_md       |  rv_muldiv |        326 |        326 |       0 |    0 |  206 |      0 |      0 |          4 |
+|       g_core.u_dot      |     rv_dot |        296 |        296 |       0 |    0 |  130 |      0 |      0 |          0 |
+|       u_axi             |    rv_axil |         84 |         84 |       0 |    0 |   74 |      0 |      0 |          0 |
+|       u_flash           |   rv_flash |        330 |        312 |      18 |    0 |  204 |      0 |      1 |          0 |
+|         (u_flash)       |   rv_flash |        208 |        190 |      18 |    0 |  147 |      0 |      1 |          0 |
+|         u_read          | flash_read |        122 |        122 |       0 |    0 |   57 |      0 |      0 |          0 |
+|       u_timer           |   rv_timer |        131 |        131 |       0 |    0 |  129 |      0 |      0 |          0 |
+|       u_uart            |    rv_uart |         90 |         78 |      12 |    0 |   88 |      0 |      0 |          0 |
++-------------------------+------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

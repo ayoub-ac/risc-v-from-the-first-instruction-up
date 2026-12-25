@@ -1,0 +1,74 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Fri Dec 25 04:39:10 2026
+| Host         : (removed)
+| Command      : report_timing -to [get_ports qspi_mosi] -file results/reports/board/mosi.rpt
+| Design       : board_top
+| Device       : 7a35ti-csg324
+| Speed File   : -1L  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             11.052ns  (required time - arrival time)
+  Source:                 u_soc/u_soc/u_flash/u_read/sr_reg[31]_lopt_replica/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            qspi_mosi
+                            (output port clocked by sck  {rise@7.500ns fall@27.500ns period=40.000ns})
+  Path Group:             sck
+  Path Type:              Max at Slow Process Corner
+  Requirement:            27.500ns  (sck rise@7.500ns - clk rise@-20.000ns)
+  Data Path Delay:        6.255ns  (logic 4.056ns (64.832%)  route 2.200ns (35.168%))
+  Logic Levels:           1  (OBUF=1)
+  Output Delay:           10.500ns
+  Clock Path Skew:        0.343ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.188ns = ( 12.688 - 7.500 ) 
+    Source Clock Delay      (SCD):    5.118ns
+    Clock Pessimism Removal (CPR):    0.273ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       MultiCycle Path   Setup -start 3
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)      -20.000   -20.000 r  
+    E3                                                0.000   -20.000 r  clk (IN)
+                         net (fo=0)                   0.000   -20.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.489   -18.511 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.967   -16.545    clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096   -16.449 r  clk_IBUF_BUFG_inst/O
+                         net (fo=2125, routed)        1.566   -14.882    u_soc/u_soc/u_flash/u_read/clk_IBUF_BUFG
+    SLICE_X8Y35          FDRE                                         r  u_soc/u_soc/u_flash/u_read/sr_reg[31]_lopt_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X8Y35          FDRE (Prop_fdre_C_Q)         0.518   -14.364 r  u_soc/u_soc/u_flash/u_read/sr_reg[31]_lopt_replica/Q
+                         net (fo=1, routed)           2.200   -12.164    lopt
+    K17                  OBUF (Prop_obuf_I_O)         3.538    -8.627 r  qspi_mosi_OBUF_inst/O
+                         net (fo=0)                   0.000    -8.627    qspi_mosi
+    K17                                                               r  qspi_mosi (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sck rise edge)        7.500     7.500 r  
+    E3                                                0.000     7.500 r  clk (IN)
+                         net (fo=0)                   0.000     7.500    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.418     8.918 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.862    10.780    clk_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    10.871 r  clk_IBUF_BUFG_inst/O
+                         net (fo=2125, routed)        1.449    12.321    u_soc/u_soc/u_flash/u_read/clk_IBUF_BUFG
+    SLICE_X9Y37          FDRE (Prop_fdre_C_Q)         0.367    12.688 r  u_soc/u_soc/u_flash/u_read/high_reg/Q
+                         clock pessimism              0.273    12.961    
+                         clock uncertainty           -0.035    12.925    
+                         output delay               -10.500     2.425    
+  -------------------------------------------------------------------
+                         required time                          2.425    
+                         arrival time                           8.627    
+  -------------------------------------------------------------------
+                         slack                                 11.052    
+
+
+
+

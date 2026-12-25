@@ -1,0 +1,54 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Design       : core_top
+| Device       : 7a35t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.084ns  (arrival time - required time)
+  Source:                 u_core/rd_w_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.000ns period=6.000ns})
+  Destination:            u_core/regs_reg_r1_0_31_18_23/RAMA/WADR0
+                            (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@3.000ns period=6.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.416ns  (logic 0.141ns (33.916%)  route 0.275ns (66.084%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=862, unset)          0.410     0.410    u_core/clk
+    SLICE_X11Y18         FDRE                                         r  u_core/rd_w_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X11Y18         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  u_core/rd_w_reg[0]/Q
+                         net (fo=94, routed)          0.275     0.826    u_core/regs_reg_r1_0_31_18_23/ADDRD0
+    SLICE_X10Y19         RAMD32                                       r  u_core/regs_reg_r1_0_31_18_23/RAMA/WADR0
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=862, unset)          0.432     0.432    u_core/regs_reg_r1_0_31_18_23/WCLK
+    SLICE_X10Y19         RAMD32                                       r  u_core/regs_reg_r1_0_31_18_23/RAMA/CLK
+                         clock pessimism              0.000     0.432    
+    SLICE_X10Y19         RAMD32 (Hold_ramd32_CLK_WADR0)
+                                                      0.310     0.742    u_core/regs_reg_r1_0_31_18_23/RAMA
+  -------------------------------------------------------------------
+                         required time                         -0.742    
+                         arrival time                           0.826    
+  -------------------------------------------------------------------
+                         slack                                  0.084    
+
+
+
+
